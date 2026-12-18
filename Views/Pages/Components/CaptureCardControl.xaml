@@ -1,0 +1,141 @@
+﻿<UserControl x:Class="TrustSP.Views.Pages.Components.CaptureCardControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:helpers="clr-namespace:TrustSP.Helpers">
+    <ui:CardExpander helpers:Searchable.Id="start.capture" Margin="0,12,0,12" ContentPadding="0" Icon="{ui:SymbolIcon Play24}" IsExpanded="{Binding IsCaptureExpanderExpanded, Mode=TwoWay}">
+        <ui:CardExpander.Header>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ui:TextBlock Grid.Row="0" Grid.Column="0" FontTypography="Body" Text="{helpers:Trans 'TrustSP 截图器，启动！'}" Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}" />
+                <ui:TextBlock Grid.Row="1" Grid.Column="0" FontTypography="Caption" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}" Text="{helpers:Trans '截图器启动后才能使用各项功能。'}" />
+                <StackPanel Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="0,0,24,0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- 固定宽度占位：转圈只在容器内显隐，外部占位恒定，启动按钮位置不被挤动 -->
+                    <Grid Width="30" VerticalAlignment="Center">
+                        <ui:ProgressRing IsIndeterminate="True" Width="20" Height="20" HorizontalAlignment="Left" Visibility="{Binding IsRunning, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    </Grid>
+                    <ui:Button Command="{Binding ToggleCaptureCommand}" Content="{Binding StartButtonText}" Appearance="{Binding IsRunning, Converter={StaticResource ButtonAppearanceConverter}}">
+                        <ui:Button.Icon>
+                            <ui:SymbolIcon Symbol="{Binding IsRunning, Converter={StaticResource ButtonIconConverter}}" Filled="True" />
+                        </ui:Button.Icon>
+                    </ui:Button>
+                </StackPanel>
+            </Grid>
+        </ui:CardExpander.Header>
+        <StackPanel>
+            <!-- 截图引擎选择 -->
+            <Separator Margin="-18,0" BorderThickness="0,1,0,0" />
+            <Grid Margin="16" helpers:Searchable.Id="start.capture.engine">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <ui:TextBlock FontTypography="Body" Text="{helpers:Trans '截图引擎选择'}" Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}" />
+                    <ui:TextBlock FontTypography="Caption" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}" Text="{helpers:Trans '默认即可！当无画面时选择其他'}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,36,0" VerticalAlignment="Center">
+                    <ui:HyperlinkButton Content="{helpers:Trans '文档'}" Command="{Binding ShowCaptureHelpCommand}" Icon="{ui:SymbolIcon BookQuestionMark24}" Margin="0,0,16,0" ToolTip="{helpers:Trans '点击查看截图引擎选择指南'}"/>
+                    <ComboBox Width="180" ItemsSource="{Binding CaptureModes}" SelectedItem="{Binding SelectedCaptureMode}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+            <!-- 抓帧间隔 -->
+            <Separator Margin="-18,0" BorderThickness="0,1,0,0" />
+            <Grid Margin="16" helpers:Searchable.Id="start.capture.interval">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <ui:TextBlock FontTypography="Body" Text="{helpers:Trans '抓帧间隔（毫秒）'}" Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}" />
+                    <ui:TextBlock FontTypography="Caption" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}" Text="{helpers:Trans '默认50即可。支持运行中实时改，千万别低于10！'}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,36,0" VerticalAlignment="Center">
+                    <ui:HyperlinkButton Content="{helpers:Trans '文档'}" Command="{Binding ShowTriggerIntervalHelpCommand}" Icon="{ui:SymbolIcon BookQuestionMark24}" Margin="0,0,16,0" ToolTip="{helpers:Trans '点击查看抓帧指南'}"/>
+                    <ui:TextBox Width="180" Text="{Binding TriggerInterval, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+            <!-- 同时启用抓包工具：启动引擎时顺带开启 Npcap 网卡抓包（定位/录制数据来源），默认启用 -->
+            <Separator Margin="-18,0" BorderThickness="0,1,0,0" />
+            <Grid Margin="16" helpers:Searchable.Id="start.capture.network">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <ui:TextBlock FontTypography="Body" Text="{helpers:Trans '同时启用抓包工具'}" Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}" />
+                    <ui:TextBlock FontTypography="Caption" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}" Text="{helpers:Trans '实时开启或关闭网卡抓包，切换即刻生效，无需重启截图引擎'}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,36,0" VerticalAlignment="Center">
+                    <ui:Button Command="{Binding ShowNetworkSettingsCommand}" Icon="{ui:SymbolIcon Settings24}"
+                               ToolTip="{helpers:Trans '网卡设置（Npcap 抓包）'}" Margin="0,0,12,0"
+                               VerticalAlignment="Center" />
+                    <ui:HyperlinkButton Content="{helpers:Trans '文档'}" Click="OpenCaptureWithEngineDoc_Click"
+                                        Icon="{ui:SymbolIcon BookQuestionMark24}" Margin="0,0,16,0"
+                                        ToolTip="{helpers:Trans '点击查看抓包与网卡设置指南'}" />
+                    <ComboBox Width="180" ItemsSource="{Binding CaptureWithEngineOptions}"
+                              SelectedItem="{Binding SelectedCaptureWithEngine, Mode=TwoWay}" VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+            <!-- 键鼠驱动 -->
+            <Separator Margin="-18,0" BorderThickness="0,1,0,0" />
+            <Grid Margin="16" helpers:Searchable.Id="start.capture.mouse">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <ui:TextBlock FontTypography="Body" Text="{helpers:Trans '键鼠驱动'}" Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}" />
+                    <ui:TextBlock FontTypography="Caption" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}" Text="{helpers:Trans '最好前往下方测试后再来选择'}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,36,0" VerticalAlignment="Center">
+                    <ui:HyperlinkButton Content="{helpers:Trans '文档'}" Command="{Binding ShowMouseDriveHelpCommand}" Icon="{ui:SymbolIcon BookQuestionMark24}" Margin="0,0,16,0" ToolTip="{helpers:Trans '点击查看键鼠驱动选择指南'}"/>
+                    <ComboBox Width="180" ItemsSource="{Binding MouseDriveTypes}" SelectedItem="{Binding MouseDriveType, Mode=TwoWay}" VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+            <!-- 截图画面预览：画中画开关 / 打开预览 / 文档 / 显示位置 -->
+            <Separator Margin="-18,0" BorderThickness="0,1,0,0" />
+            <Grid Margin="16" helpers:Searchable.Id="start.capture.preview">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <ui:TextBlock FontTypography="Body" Text="{helpers:Trans '截图画面预览与画中画'}" Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}" />
+                    <ui:TextBlock FontTypography="Caption" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}" Text="{helpers:Trans '不理解？查看文档'}" />
+                </StackPanel>
+                <!-- 右侧三列网格：所有控件同一水平，文档与下拉框与其它行对齐；显示位置说明放 ToolTip（省标签宽度以同时满足对齐） -->
+                <Grid Grid.Column="1" Margin="0,0,36,0" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="180" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <ui:Button Content="{Binding PreviewButtonText}" Command="{Binding TogglePreviewWindowCommand}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                        <ui:TextBlock Text="{helpers:Trans '画中画窗口'}" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}" />
+                        <ui:ToggleSwitch IsChecked="{Binding IsPipEnabled, Mode=TwoWay}" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <ui:HyperlinkButton Grid.Column="1" Content="{helpers:Trans '文档'}" Click="OpenPipDoc_Click" Icon="{ui:SymbolIcon BookQuestionMark24}" Margin="0,0,16,0" VerticalAlignment="Center"
+                                        ToolTip="{helpers:Trans '点击查看截图画面预览与画中画说明'}" />
+
+                    <ComboBox Grid.Column="2" Width="180" VerticalAlignment="Center" SelectedIndex="{Binding SelectedPipPositionIndex, Mode=TwoWay}" ToolTip="{helpers:Trans '画中画窗口显示在屏幕的哪个角落'}">
+                        <ComboBoxItem Content="{helpers:Trans '左下角'}" />
+                        <ComboBoxItem Content="{helpers:Trans '右下角'}" />
+                        <ComboBoxItem Content="{helpers:Trans '左上角'}" />
+                        <ComboBoxItem Content="{helpers:Trans '右上角'}" />
+                    </ComboBox>
+                </Grid>
+            </Grid>
+        </StackPanel>
+    </ui:CardExpander>
+</UserControl>

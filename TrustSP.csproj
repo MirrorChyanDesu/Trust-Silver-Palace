@@ -1,0 +1,204 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- 把调试信息嵌入 exe-->
+		<DebugType>embedded</DebugType>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows10.0.22621.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<UseWindowsForms>true</UseWindowsForms>
+		<Platforms>x64</Platforms>
+		<PlatformTarget>x64</PlatformTarget>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<!-- 版本信息 -->
+		<Version>0.0.12</Version>
+		<!-- WFAC010：WinForms 分析器建议「删 manifest 高 DPI 设置，改用 Application.SetHighDpiMode / ApplicationHighDpiMode」。
+		     但本项目是 WPF 主应用（UseWindowsForms 仅为剪贴板/对话框等互操作），WPF 入口不执行 WinForms 的
+		     Application.SetHighDpiMode 引导；实测即便设置 ApplicationHighDpiMode 也不会生成任何相关调用。
+		     照建议删除会让 PerMonitorV2 声明丢失且无人补位，高 DPI 下截图/窗口坐标会错位。
+		     故 PerMonitorV2 必须继续由 TrustSP.manifest 声明，此警告对本混合项目不适用，予以抑制。
+		     勿删 manifest 内的 dpiAware / dpiAwareness / requireAdministrator / longPathAware。 -->
+		<NoWarn>$(NoWarn);CA1416;NU1605;WFAC010</NoWarn>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<ApplicationManifest>TrustSP.manifest</ApplicationManifest>
+		<ApplicationIcon>Assets\titlelogo.ico</ApplicationIcon>
+		<!-- 更新器 SHA256：CI 构建期先编更新器、算哈希，再通过 -p:UpdaterSha256=... 注入。
+		     本地开发不带该参数（留空），运行时跳过更新器哈希校验。 -->
+		<UpdaterSha256 Condition="'$(UpdaterSha256)' == ''"></UpdaterSha256>
+	</PropertyGroup>
+
+	<!-- 把 CI 注入的哈希写入程序集元数据，UpdateService 运行时读取。
+	     仅在非空时生成该特性：本地构建没有这个特性，本身就是「跳过校验」的明确标志。 -->
+	<ItemGroup Condition="'$(UpdaterSha256)' != ''">
+		<AssemblyMetadata Include="UpdaterSha256" Value="$(UpdaterSha256)" />
+	</ItemGroup>
+
+	<!-- 回放工具/回归测试复用 internal 解码器(PositionDecoder.Transport/WireProfile)，不改解码逻辑 -->
+	<ItemGroup>
+		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+			<_Parameter1>TrustSP.Tests</_Parameter1>
+		</AssemblyAttribute>
+	</ItemGroup>
+
+	<!-- 排除不需要编译的子项目 -->
+	<ItemGroup>
+		<Compile Remove="TrustSP.update\**\*.cs" />
+		<EmbeddedResource Remove="TrustSP.update\**\*" />
+		<None Remove="TrustSP.update\**\*" />
+		<Compile Remove="TrustSP.Tests\**\*.cs" />
+		<EmbeddedResource Remove="TrustSP.Tests\**\*" />
+		<None Remove="TrustSP.Tests\**\*" />
+	</ItemGroup>
+
+	<!-- 排除与 UI 复刻无关的游戏资源工具目录（源项目中不存在这些目录） -->
+	<ItemGroup>
+		<Compile Remove="jiebao\**" />
+		<Compile Remove="ZHUABAO\**" />
+		<Page Remove="jiebao\**" />
+		<Page Remove="ZHUABAO\**" />
+		<None Remove="jiebao\**" />
+		<None Remove="ZHUABAO\**" />
+		<EmbeddedResource Remove="jiebao\**" />
+		<EmbeddedResource Remove="ZHUABAO\**" />
+		<Resource Remove="jiebao\**" />
+		<Resource Remove="ZHUABAO\**" />
+		<Content Remove="jiebao\**" />
+		<Content Remove="ZHUABAO\**" />
+	</ItemGroup>
+
+	<!-- JS脚本资源文件 -->
+	<ItemGroup>
+		<None Include="UserData\**\*.*">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<!-- 外部资源拷贝 -->
+	<ItemGroup>
+		<None Update="Assets\Nte_Uid\**\*.*">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="Assets\Nte_Launcher\**\*.*">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="Assets\Nte_Data\**\*.*">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="Assets\NTE-Ocr_Models\**\*.*">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+
+		<!--用 None 防止单文件模式找图崩溃。-->
+		<None Include="Views\Pages\TaskModules\Assets\**\*.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="Views\Pages\TaskModules\Assets\*.bmp">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+
+		<None Update="Assets\Translations\*.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+
+		<!-- 强制拷贝 Docs 和所有 Assets 里的外部文件（用 Content 保证绝对拷过去） -->
+		<None Remove="Assets\Docs\**\*.*" />
+		<Content Include="Assets\Docs\**\*.*">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\**\*.*">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- 排除更新器文件夹，防止主项目编译时去解析更新器的 XAML -->
+		<Compile Remove="TrustSP.update\**" />
+		<Page Remove="TrustSP.update\**" />
+		<None Remove="TrustSP.update\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Remove="Assets\Psd\**\*.*" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Remove="Assets\Data_Json\PendingIssues_DeveloperTools.json" />
+	</ItemGroup>
+
+	<!-- UI 界面资源嵌入 -->
+	<ItemGroup>
+		<Resource Include="Assets\*.png" />
+		<Resource Include="Assets\*.jpg" />
+		<Resource Include="Assets\*.jpeg" />
+		<Resource Include="Assets\*.gif" />
+		<Resource Include="Assets\*.ico" />
+
+		<Resource Include="Views\**\*.png" />
+		<Resource Include="Views\**\*.jpg" />
+		<Resource Include="Views\**\*.jpeg" />
+		<Resource Include="Views\**\*.bmp" />
+		<Resource Include="Views\**\*.gif" />
+		<Resource Include="Views\**\*.ico" />
+
+	</ItemGroup>
+
+	<!-- NuGet 包依赖 -->
+	<ItemGroup>
+		<PackageReference Include="SharpPcap" Version="6.3.1" />
+		<!-- WGC / DWM 共享表面截图引擎（移植自 Fischless.GameCapture）：D3D11 设备与纹理操作 -->
+		<PackageReference Include="SharpDX.Direct3D11" Version="4.2.0" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="Markdig" Version="1.5.1" />
+		<PackageReference Include="MarkdView" Version="1.0.12" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="8.0.0" />
+		<PackageReference Include="Microsoft.ML.OnnxRuntime.DirectML" Version="1.24.4" />
+		<PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+		<PackageReference Include="MouseKeyHook" Version="5.7.1" />
+		<PackageReference Include="Microsoft.ClearScript.V8" Version="7.5.1.1" />
+		<PackageReference Include="Microsoft.ClearScript.V8.Native.win-x64" Version="7.5.1.1" />
+		<PackageReference Include="OpenCvSharp4.runtime.win" Version="4.13.0.20260627" />
+		<PackageReference Include="OpenCvSharp4.Windows" Version="4.13.0.20260627" />
+		<PackageReference Include="OpenCvSharp4.Extensions" Version="4.13.0.20260627" />
+		<PackageReference Include="WPF-UI" Version="4.3.0" />
+		<PackageReference Include="WPF-UI.DependencyInjection" Version="4.3.0" />
+		<PackageReference Include="WPF-UI.Tray" Version="4.3.0" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+	</ItemGroup>
+
+	<!-- 抓包字典等 JSON 资源 -->
+	<ItemGroup>
+		<None Include="Assets\Maps\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Assets\VersionActivities\" />
+	</ItemGroup>
+
+	<PropertyGroup>
+		<PublishSingleFile>false</PublishSingleFile>
+	</PropertyGroup>
+
+	<!-- CI fail-closed 守卫：GitHub Actions 默认注入环境变量 CI=true。
+	     CI 环境若漏传 -p:UpdaterSha256，这里直接让构建失败，杜绝「静默跳过更新器校验」的发布包。
+	     本地开发没有 CI 变量，允许无注入构建（运行时跳过校验），开发体验不变。 -->
+	<Target Name="RequireUpdaterSha256InCI" BeforeTargets="Build"
+	        Condition="'$(CI)' == 'true' And '$(UpdaterSha256)' == ''">
+		<Error Text="[CI 守卫] CI 构建必须传 -p:UpdaterSha256=&lt;更新器SHA256&gt;，否则发布包会跳过更新器校验。请检查 publish.yml 的哈希注入步骤。" />
+	</Target>
+
+	<!-- CI 注入 UpdaterSha256 时跳过：第一阶段已编好更新器并算出哈希，
+	     此处若再编译一次会因构建参数/路径差异产生不同哈希，导致注入值与产物不匹配。
+	     本地构建（无注入）仍由本 Target 产出更新器。 -->
+	<Target Name="BuildAndCopyUpdater" AfterTargets="Publish" Condition="'$(UpdaterSha256)' == '' And Exists('$(MSBuildThisFileDirectory)TrustSP.update\TrustSP.update.csproj')">
+		<!-- 更新器是稳定引导器，不随主程序版本重建。
+		     CI 的 -p:Version=$v 是全局属性，默认会继承到子项目，使 update.exe 每次哈希都变，
+		     从而击穿 UpdateService.cs 的更新器哈希校验，导致新版主程序拒绝启动自己的更新器。
+		     显式固定 Version，保证本地/无注入构建产出的更新器二进制一致。 -->
+		<MSBuild Projects="$(MSBuildThisFileDirectory)TrustSP.update\TrustSP.update.csproj" Targets="Publish" Properties="Configuration=$(Configuration);Platform=x64;RuntimeIdentifier=win-x64;SelfContained=true;PublishSingleFile=true;EnableCompressionInSingleFile=true;Version=0.0.10;PublishDir=$(MSBuildThisFileDirectory)TrustSP.update\publish\" />
+		<ItemGroup>
+			<UpdaterFiles Include="$(MSBuildThisFileDirectory)TrustSP.update\publish\**\*.*" Exclude="$(MSBuildThisFileDirectory)TrustSP.update\publish\**\*.pdb" />
+		</ItemGroup>
+		<Copy SourceFiles="@(UpdaterFiles)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+	</Target>
+
+</Project>

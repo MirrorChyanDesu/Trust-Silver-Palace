@@ -1,0 +1,94 @@
+<UserControl x:Class="TrustSP.Views.Pages.Dps.DpsSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="DpsShared.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <conv:InverseBoolToVisibilityConverter xmlns:conv="clr-namespace:TrustSP.Views.Pages.Dps" x:Key="InverseBoolVis"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!-- 顶栏：返回 + 标题 -->
+        <Border Background="{StaticResource DpsPanelBg}" BorderBrush="{StaticResource DpsBorderColor}"
+                BorderThickness="0,0,0,1" Padding="12,8">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="←" Command="{Binding CloseCommand}" Style="{StaticResource DpsGhostButton}"/>
+                <TextBlock Text="设置" FontSize="14" FontWeight="Bold" Foreground="{StaticResource DpsTextBrush}"
+                           VerticalAlignment="Center" Margin="8,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 透明度 -->
+        <Grid Margin="18,16,18,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="52"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="透明度" Style="{StaticResource DpsRowText}"/>
+            <Slider Grid.Column="1" Minimum="0.2" Maximum="1" Value="{Binding Opacity, Mode=TwoWay}"
+                    TickFrequency="0.05" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="2" Style="{StaticResource DpsRowTextMuted}" HorizontalAlignment="Right">
+                <Run Text="{Binding Opacity, Mode=OneWay, StringFormat=P0}"/>
+            </TextBlock>
+        </Grid>
+
+        <!-- 显示单位 -->
+        <Grid Margin="18,14,18,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="显示单位" Style="{StaticResource DpsRowText}"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <RadioButton Style="{StaticResource DpsTabPill}" Content="万"
+                             IsChecked="{Binding IsUnitWan, Mode=TwoWay}"/>
+                <RadioButton Style="{StaticResource DpsTabPill}" Content="K/M/G"
+                             IsChecked="{Binding IsUnitKmg, Mode=TwoWay}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- 脱战重置 -->
+        <Grid Margin="18,14,18,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="脱战重置" Style="{StaticResource DpsRowText}"/>
+            <ComboBox Grid.Column="1" ItemsSource="{Binding ResetModes}" SelectedItem="{Binding ResetMode, Mode=TwoWay}"
+                      HorizontalAlignment="Left" MinWidth="160"
+                      Background="{StaticResource DpsPanelBg}" Foreground="{StaticResource DpsTextBrush}"
+                      BorderBrush="{StaticResource DpsBorderColor}" Padding="8,6"/>
+        </Grid>
+
+        <!-- 历史记录保存方式 -->
+        <Grid Margin="18,14,18,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="历史记录保存" Style="{StaticResource DpsRowText}"/>
+            <ComboBox Grid.Column="1" ItemsSource="{Binding HistoryModes}" SelectedItem="{Binding HistoryMode, Mode=TwoWay}"
+                      HorizontalAlignment="Left" MinWidth="160"
+                      Background="{StaticResource DpsPanelBg}" Foreground="{StaticResource DpsTextBrush}"
+                      BorderBrush="{StaticResource DpsBorderColor}" Padding="8,6"/>
+        </Grid>
+
+        <!-- 抓包状态（只读） -->
+        <Border Margin="18,18,18,16" Padding="12,10" CornerRadius="8"
+                Background="{StaticResource DpsPanelBg}"
+                BorderBrush="{StaticResource DpsBorderColor}" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Style="{StaticResource DpsRowTextMuted}">
+                    <Run Text="捕获网卡："/><Run Text="{Binding DeviceInfoText, Mode=OneWay}"/>
+                </TextBlock>
+                <TextBlock Style="{StaticResource DpsRowTextMuted}" Margin="0,4,0,0">
+                    <Run Text="状态："/><Run Text="{Binding StatusInfoText, Mode=OneWay}"/>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

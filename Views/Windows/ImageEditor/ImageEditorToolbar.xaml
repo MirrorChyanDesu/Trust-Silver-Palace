@@ -1,0 +1,91 @@
+<UserControl x:Class="TrustSP.Views.Windows.ImageEditor.ImageEditorToolbar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:helpers="clr-namespace:TrustSP.Helpers">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ImageEditorStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- 左工具条（PS 图标） -->
+    <StackPanel HorizontalAlignment="Center">
+        <RadioButton Style="{StaticResource ToolRadio}" GroupName="edTool" IsChecked="{Binding IsMoveTool}" ToolTip="{helpers:Trans '移动画布'}">
+            <Image Source="/Assets/Nte_DeveloperTools/01_Move.png" Width="24" Height="24"/>
+        </RadioButton>
+        <!-- 02/03 在图集画布上也可用：框选后双击/裁剪按钮 = 裁剪当前图层 -->
+        <RadioButton Style="{StaticResource ToolRadio}" GroupName="edTool" IsChecked="{Binding IsMoveSelectionTool}" ToolTip="{helpers:Trans '移动选区'}">
+            <Image Source="/Assets/Nte_DeveloperTools/02_MoveSelection.png" Width="24" Height="24"/>
+        </RadioButton>
+        <RadioButton Style="{StaticResource ToolRadio}" GroupName="edTool" IsChecked="{Binding IsRectTool}" ToolTip="{helpers:Trans '矩形选框（图集画布：框选后双击=裁剪当前图层）'}">
+            <Image Source="/Assets/Nte_DeveloperTools/03_MarqueeRect.png" Width="24" Height="24"/>
+        </RadioButton>
+        <RadioButton Style="{StaticResource ToolRadio}" GroupName="edTool" IsChecked="{Binding IsCircleTool}" ToolTip="{helpers:Trans '圆形选框'}" IsEnabled="{Binding IsGameCanvas}">
+            <Image Source="/Assets/Nte_DeveloperTools/04_MarqueeEllipse.png" Width="24" Height="24"/>
+        </RadioButton>
+        <RadioButton Style="{StaticResource ToolRadio}" GroupName="edTool" IsChecked="{Binding IsMagicWandTool}" ToolTip="{helpers:Trans '魔术棒'}" IsEnabled="{Binding IsGameCanvas}">
+            <Image Source="/Assets/Nte_DeveloperTools/05_MagicWand.png" Width="24" Height="24"/>
+        </RadioButton>
+        <RadioButton Style="{StaticResource ToolRadio}" GroupName="edTool" IsChecked="{Binding IsBrushTool}" ToolTip="{helpers:Trans '画笔工具'}" IsEnabled="{Binding IsGameCanvas}">
+            <Image Source="/Assets/Nte_DeveloperTools/06_Brush.png" Width="24" Height="24"/>
+        </RadioButton>
+        <RadioButton Style="{StaticResource ToolRadio}" GroupName="edTool" IsChecked="{Binding IsFillTool}" ToolTip="{helpers:Trans '油漆桶'}" IsEnabled="{Binding IsGameCanvas}">
+            <Image Source="/Assets/Nte_DeveloperTools/07_Bucket.png" Width="24" Height="24"/>
+        </RadioButton>
+        <RadioButton Style="{StaticResource ToolRadio}" GroupName="edTool" IsChecked="{Binding IsPickTool}" ToolTip="{helpers:Trans '吸管'}" IsEnabled="{Binding IsGameCanvas}">
+            <Image Source="/Assets/Nte_DeveloperTools/08_Eyedropper.png" Width="24" Height="24"/>
+        </RadioButton>
+        <Separator Width="48" Margin="0,4,0,6" Opacity="0.35" HorizontalAlignment="Center"/>
+        <ui:Button Style="{StaticResource PsToolButton}" Command="{Binding ZoomInCommand}" ToolTip="{helpers:Trans '放大'}">
+            <Image Source="/Assets/Nte_DeveloperTools/09_ZoomIn.png" Width="24" Height="24"/>
+        </ui:Button>
+        <ui:Button Style="{StaticResource PsToolButton}" Command="{Binding ZoomOutCommand}" ToolTip="{helpers:Trans '缩小'}">
+            <Image Source="/Assets/Nte_DeveloperTools/10_ZoomOut.png" Width="24" Height="24"/>
+        </ui:Button>
+        <ui:Button Style="{StaticResource PsToolButton}" Command="{Binding ZoomActualSizeCommand}" ToolTip="{helpers:Trans '恢复 1:1 大小'}">
+            <Image Source="/Assets/Nte_DeveloperTools/11_OneToOne.png" Width="24" Height="24"/>
+        </ui:Button>
+        <ui:Button Style="{StaticResource PsToolButton}" Command="{Binding AutoCropCommand}" Margin="0,0,0,10" ToolTip="{helpers:Trans '剪裁'}" IsEnabled="{Binding IsGameCanvas}">
+            <Image Source="/Assets/Nte_DeveloperTools/12_Crop.png" Width="24" Height="24"/>
+        </ui:Button>
+        <!-- 删除选区 + 删除选区外：相邻排列，两个都可撤销 -->
+        <ui:Button Style="{StaticResource PsToolButton}" Command="{Binding DeleteSelectedCommand}" ToolTip="{helpers:Trans '删除选区（填充背景色，可撤销）'}" IsEnabled="{Binding IsGameCanvas}">
+            <Image Source="/Assets/Nte_DeveloperTools/13_DeleteSelection.png" Width="24" Height="24"/>
+        </ui:Button>
+        <ui:Button Style="{StaticResource PsToolButton}" Command="{Binding DeleteOutsideCommand}" ToolTip="{helpers:Trans '删除选区外（变透明，保存 PNG 保留，可撤销）'}" IsEnabled="{Binding IsGameCanvas}">
+            <Image Source="/Assets/Nte_DeveloperTools/14_DeleteOutside.png" Width="24" Height="24"/>
+        </ui:Button>
+        <ui:Button Style="{StaticResource PsToolButton}" Command="{Binding ClearSelCommand}" Margin="0,0,0,10" ToolTip="{helpers:Trans '取消选区'}">
+            <Image Source="/Assets/Nte_DeveloperTools/15_CancelSelection.png" Width="24" Height="24"/>
+        </ui:Button>
+        <!-- 前景色/背景色控件（PS 同款）：两个错开叠放的色块 + 右上交换箭头 -->
+        <Grid Width="46" Height="44" Margin="0,4,0,0" HorizontalAlignment="Center">
+            <!-- 背景色块（右下，先声明 → 下层） -->
+            <Button Click="ChooseBackgroundColor_Click" Cursor="Hand" Width="26" Height="26" Padding="0" Background="Transparent" BorderThickness="0" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,3,1" ToolTip="{helpers:Trans '背景色（删除选区时填充）'}">
+                <Border Width="24" Height="24" Background="{Binding BackgroundSwatch}" BorderBrush="{DynamicResource TextFillColorPrimaryBrush}" BorderThickness="1"/>
+            </Button>
+            <!-- 前景色块（左上，后声明 → 上层盖住背景块一角） -->
+            <Button Click="ChooseForegroundColor_Click" Cursor="Hand" Width="26" Height="26" Padding="0" Background="Transparent" BorderThickness="0" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="3,1,0,0" ToolTip="{helpers:Trans '前景色（画笔/油漆桶）'}">
+                <Border Width="24" Height="24" Background="{Binding RgbSwatch}" BorderBrush="{DynamicResource TextFillColorPrimaryBrush}" BorderThickness="1"/>
+            </Button>
+            <!-- 交换箭头（右上，PS 同款位置） -->
+            <Button Click="SwapColors_Click" Cursor="Hand" Width="14" Height="14" Padding="0" Background="Transparent" BorderThickness="0" HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="{helpers:Trans '交换前景色/背景色 (X)'}">
+                <Image Source="/Assets/Nte_DeveloperTools/16_3_Swapper.png" Width="12" Height="12"/>
+            </Button>
+        </Grid>
+        <!-- 前景色 RGB 值（画笔/油漆桶/色块实时同步） -->
+        <TextBox Text="{Binding RgbInput, UpdateSourceTrigger=PropertyChanged}" Width="48" Height="28" Margin="0,4,0,0" HorizontalAlignment="Center" FontFamily="Consolas" FontSize="10" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip="{helpers:Trans '前景色 RGB(#RRGGBB)，可直接修改'}"/>
+        <!-- 撤销 + 重做（并排，PS 同款） -->
+        <StackPanel Orientation="Horizontal" Margin="0,6,0,6" HorizontalAlignment="Center">
+            <ui:Button Style="{StaticResource PsToolButton}" Command="{Binding UndoCommand}" Width="32" Margin="0,0,4,0" ToolTip="{helpers:Trans '撤销 (Ctrl+Z)'}" IsEnabled="{Binding CanUndo}">
+                <Image Source="/Assets/Nte_DeveloperTools/17_Undo.png" Width="18" Height="18"/>
+            </ui:Button>
+            <ui:Button Style="{StaticResource PsToolButton}" Command="{Binding RedoCommand}" Width="32" Margin="0" ToolTip="{helpers:Trans '重做 (Ctrl+Y)'}" IsEnabled="{Binding CanRedo}">
+                <Image Source="/Assets/Nte_DeveloperTools/19_Redo.png" Width="18" Height="18"/>
+            </ui:Button>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

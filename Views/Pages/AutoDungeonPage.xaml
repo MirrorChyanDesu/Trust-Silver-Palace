@@ -1,0 +1,33 @@
+<UserControl x:Class="TrustSP.Views.Pages.AutoDungeonPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:modules="clr-namespace:TrustSP.Views.Pages.DungeonModules"
+             xmlns:helpers="clr-namespace:TrustSP.Helpers"
+             Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}">
+    <Grid Margin="42,16,0,12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TextBlock Grid.Row="0"
+                      FontTypography="Subtitle"
+                      Text="{helpers:Trans '自动副本'}"
+                      Margin="0,0,0,12" />
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,42,0">
+                <modules:DungeonSettingsView helpers:Searchable.Id="dungeon.settings" DataContext="{Binding Settings}" />
+                <modules:ExperienceDungeonView helpers:Searchable.Id="dungeon.exp" DataContext="{Binding Experience}" />
+                <modules:AbilityMaterialDungeonView helpers:Searchable.Id="dungeon.ability" DataContext="{Binding AbilityMaterial}" />
+                <modules:ArcPlateDungeonView helpers:Searchable.Id="dungeon.arcplate" DataContext="{Binding ArcPlate}" />
+                <modules:EmptyCurtainDungeonView helpers:Searchable.Id="dungeon.emptycurtain" DataContext="{Binding EmptyCurtain}" />
+                <modules:PilgrimageDungeonView helpers:Searchable.Id="dungeon.pilgrimage" DataContext="{Binding Pilgrimage}" />
+                <modules:HuntDungeonView helpers:Searchable.Id="dungeon.hunt" DataContext="{Binding Hunt}" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,78 @@
+﻿<ui:FluentWindow x:Class="TrustSP.Views.MapMatchDebugWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:helpers="clr-namespace:TrustSP.Helpers"
+             xmlns:controls="clr-namespace:TrustSP.Views.Controls"
+                 Title="{helpers:Trans '大地图坐标调试'}" Height="800" Width="1000"
+                 WindowStartupLocation="CenterScreen"
+                 WindowBackdropType="Mica"
+                 ExtendsContentIntoTitleBar="True"
+                 Background="{ui:ThemeResource ApplicationBackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="{helpers:Trans '大地图坐标调试'}" ShowMaximize="True" ShowMinimize="True">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="/Assets/titlelogo.ico" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <Border Grid.Row="1" Background="#1A000000" Padding="10" Margin="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ui:TextBlock Grid.Column="0" Text="{Binding StatusText}" FontTypography="BodyStrong" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ui:ThemeResource SystemFillColorSuccessBrush}"/>
+                <ui:Button Grid.Column="1" Content="{Binding FollowLabel}" Command="{Binding ToggleFollowCommand}" Appearance="Secondary" Padding="12,6" Margin="0,0,8,0" ToolTip="开启后红点固定在视口中央，地图自动跟随滚动（仅 1:1 模式生效）"/>
+                <ui:Button Grid.Column="2" Content="{Binding ResolutionLabel}" Command="{Binding ToggleResolutionCommand}" Appearance="Secondary" Padding="12,6"/>
+            </Grid>
+        </Border>
+
+        <!-- 1:1 = 26112² 原生瓦片（虚拟加载 Only 视口内）；缩略图 = 2048² 整图自适应。红点坐标与底图同一坐标系。 -->
+        <ScrollViewer x:Name="MapScrollViewer" Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10"
+                      ScrollChanged="MapScrollViewer_ScrollChanged" SizeChanged="MapScrollViewer_SizeChanged">
+            <Viewbox Stretch="{Binding MapStretch}">
+                <Grid Width="{Binding MapCanvasSize}" Height="{Binding MapCanvasSize}">
+                    <!-- 1:1 模式：虚拟瓦片画布 -->
+                    <controls:TileMapCanvas x:Name="TileCanvas"
+                                            TileDirectory="{Binding TileDirectory}"
+                                            IsActive="{Binding IsOneToOne}"/>
+
+                    <!-- 缩略图模式：2048² 整图，Viewbox 等比适应窗口 -->
+                    <Image Source="{Binding MapImage}" Stretch="None" RenderOptions.BitmapScalingMode="HighQuality"
+                           Visibility="{Binding IsPreviewVisible, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+
+                    <!-- 红点层：Canvas.Left/Top = 当前显示坐标系（1:1 原图像素 / 缩略图缩放后像素） -->
+                    <Canvas>
+                        <!-- 运动方向箭头：Data 以 (0,0) 为旋转中心，从红点中心指向右(0°)，旋转 MarkerAngle -->
+                        <Path Data="M 4,-8 L 30,0 L 4,8 L 10,0 Z"
+                              Fill="#FFD40000" Stroke="White" StrokeThickness="1.5" StrokeLineJoin="Round"
+                              Canvas.Left="{Binding MarkerX}"
+                              Canvas.Top="{Binding MarkerY}"
+                              Visibility="{Binding IsMarkerVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Path.RenderTransform>
+                                <RotateTransform Angle="{Binding MarkerAngle}" CenterX="0" CenterY="0"/>
+                            </Path.RenderTransform>
+                        </Path>
+
+                        <Ellipse Width="20" Height="20" Fill="Red" Opacity="0.9"
+                                 Canvas.Left="{Binding MarkerX}"
+                                 Canvas.Top="{Binding MarkerY}"
+                                 Visibility="{Binding IsMarkerVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Ellipse.RenderTransform>
+                                <TranslateTransform X="-10" Y="-10"/>
+                            </Ellipse.RenderTransform>
+                        </Ellipse>
+                    </Canvas>
+                </Grid>
+            </Viewbox>
+        </ScrollViewer>
+    </Grid>
+</ui:FluentWindow>

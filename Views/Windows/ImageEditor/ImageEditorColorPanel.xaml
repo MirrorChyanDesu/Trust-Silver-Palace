@@ -1,0 +1,38 @@
+<UserControl x:Class="TrustSP.Views.Windows.ImageEditor.ImageEditorColorPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:helpers="clr-namespace:TrustSP.Helpers">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ImageEditorStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- 游戏画布右栏：颜色面板（全部绑定到 ScreenshotEditorViewModel，零逻辑） -->
+    <StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <Border Width="22" Height="22" CornerRadius="4" Background="{Binding RgbSwatch}" BorderThickness="1" BorderBrush="{ui:ThemeResource ControlStrokeColorDefaultBrush}" VerticalAlignment="Center"/>
+            <TextBox Text="{Binding RgbInput, UpdateSourceTrigger=PropertyChanged}" Width="100" Margin="8,0,0,0" FontFamily="Consolas" FontSize="12"/>
+        </StackPanel>
+        <TextBlock Text="{helpers:Trans '色块 / HEX'}" FontWeight="SemiBold" Margin="0,0,0,4" FontSize="12"/>
+        <DataGrid ItemsSource="{Binding Colors}" SelectedItem="{Binding SelectedColor}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False" SelectionMode="Single" HeadersVisibility="Column" RowHeight="26" GridLinesVisibility="Horizontal" Background="Transparent" FontSize="11" Height="300">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="{helpers:Trans '色块'}" Width="40">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Width="18" Height="18" CornerRadius="3" Background="{Binding Swatch}" BorderThickness="1" BorderBrush="{ui:ThemeResource ControlStrokeColorDefaultBrush}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="HEX" Binding="{Binding Hex}" IsReadOnly="True" Width="*"/>
+            </DataGrid.Columns>
+            <DataGrid.InputBindings>
+                <MouseBinding MouseAction="LeftDoubleClick" Command="{Binding LoadSelectedColorCommand}"/>
+            </DataGrid.InputBindings>
+        </DataGrid>
+        <TextBlock Text="{Binding StatusText}" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{ui:ThemeResource TextFillColorTertiaryBrush}"/>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,51 @@
+<UserControl x:Class="TrustSP.Views.Pages.RealTimePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:TrustSP.Views.Controls"
+             xmlns:helpers="clr-namespace:TrustSP.Helpers"
+             Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}">
+
+    <Grid Margin="42,16,0,12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <ui:TextBlock Grid.Row="0" FontTypography="Subtitle" Text="{helpers:Trans '实时触发'}" Margin="0,0,0,12"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,42,0">
+                <!-- 自动剧情 -->
+                <ui:CardExpander Margin="0,0,0,12" ContentPadding="0" IsExpanded="False">
+                    <ui:CardExpander.Header>
+                        <controls:TaskCardHeader Title="{helpers:Trans '自动剧情'}"
+                                                 Description="{helpers:Trans '识别到跳过 / 跳过剧情 / 结束观察时自动点击'}"
+                                                 Icon="Chat24">
+                            <controls:TaskCardHeader.HeaderContent>
+                                <ui:ToggleSwitch IsChecked="{Binding AutoStoryEnabled, Mode=TwoWay}" VerticalAlignment="Center" />
+                            </controls:TaskCardHeader.HeaderContent>
+                        </controls:TaskCardHeader>
+                    </ui:CardExpander.Header>
+                    <StackPanel Margin="16">
+                        <ui:TextBlock TextWrapping="Wrap"
+                                      Text="{helpers:Trans '开启后实时识别剧情画面中的「跳过」「跳过剧情」「结束观察」按钮并自动点击（需先启动截图引擎，点击方式跟随启动页的键鼠驱动）'}"
+                                      Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+                </ui:CardExpander>
+
+                <!-- 自动战斗（仅保留标签，功能待编写） -->
+                <ui:CardExpander Margin="0,0,0,12" ContentPadding="0" IsExpanded="False">
+                    <ui:CardExpander.Header>
+                        <controls:TaskCardHeader Title="{helpers:Trans '自动战斗'}"
+                                                 Description="{helpers:Trans '该功能目前尚未完善，敬请期待'}"
+                                                 Icon="Bot24" />
+                    </ui:CardExpander.Header>
+                    <StackPanel Margin="16">
+                        <ui:TextBlock Text="{helpers:Trans '该功能目前尚未完善，敬请期待！'}" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+                </ui:CardExpander>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

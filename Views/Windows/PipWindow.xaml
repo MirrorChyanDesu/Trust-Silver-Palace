@@ -1,0 +1,26 @@
+﻿<Window x:Class="TrustSP.Views.Windows.PipWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" ResizeMode="NoResize"
+        Title="TrustSP 画中画" Width="480" Height="270"
+        WindowStartupLocation="Manual" Left="-30000" Top="-30000"
+        ShowInTaskbar="False" ShowActivated="False" Topmost="True"
+        Focusable="False" SnapsToDevicePixels="True"
+        BorderBrush="#80FFFFFF" BorderThickness="1" Background="#1A1A1A">
+    <Grid>
+        <Image Source="{Binding ScreenSource}" Stretch="Uniform"
+               RenderOptions.BitmapScalingMode="Linear" />
+        <!-- 没有画面时兜住一块黑底，避免透明/空白 -->
+        <Border Background="#1A1A1A" Visibility="{Binding PipPlaceholderVisibility}" />
+        <!-- 左下角：标题；右下角：FPS -->
+        <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8"
+                Padding="8,3" CornerRadius="4" Background="#99000000">
+            <TextBlock Text="{Binding PipTitleText}" FontSize="12" Foreground="#DDDDDD" />
+        </Border>
+        <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="8"
+                Padding="8,3" CornerRadius="4" Background="#99000000">
+            <TextBlock Text="{Binding FpsText}" FontFamily="Consolas, Microsoft YaHei"
+                       FontWeight="Bold" FontSize="12" Foreground="#4ADE80" />
+        </Border>
+    </Grid>
+</Window>

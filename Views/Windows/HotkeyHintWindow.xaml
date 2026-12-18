@@ -1,0 +1,53 @@
+<Window x:Class="TrustSP.Views.Windows.HotkeyHintWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TrustSP 快捷键提示" Width="450" SizeToContent="Height"
+        WindowStyle="None" ResizeMode="NoResize"
+        WindowStartupLocation="Manual" Left="-30000" Top="-30000"
+        AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" ShowActivated="False" Topmost="True" Focusable="False">
+    <Window.Resources>
+        <!-- 一行：左边功能名，右边按键 -->
+        <DataTemplate x:Key="HintItemTemplate">
+            <Grid Height="22" Margin="2,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="#E6FFFFFF"
+                           FontFamily="Cascadia Code, Consolas, Microsoft YaHei" FontSize="13"
+                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Text="{Binding Key}" Foreground="#FFD866" Margin="16,0,0,0" MinWidth="46"
+                           TextAlignment="Right" FontWeight="Bold"
+                           FontFamily="Cascadia Code, Consolas, Microsoft YaHei" FontSize="13"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </DataTemplate>
+    </Window.Resources>
+    <Border x:Name="MainBorder" Background="#1A121212" CornerRadius="8" BorderThickness="1" BorderBrush="#33FFFFFF" Padding="10,8">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="TitleText" Grid.Row="0" Margin="2,0,0,6" Foreground="#A0FFFFFF"
+                       FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+
+            <!-- 固定行高的可视区；内容是一份列表加它的副本，整体向上平移，滚完一份回到起点即为无缝循环。
+                 可视区用 Canvas：它按内容的完整高度排布子元素，再靠自身裁切出窗口。
+                 （不能用 Border/Grid：子元素比可视区高时会被按可视区高度裁切，且裁切范围跟着内容一起移动，
+                 结果只有最前面几行能画出来，后面的行永远不显示。） -->
+            <Canvas x:Name="Viewport" Grid.Row="1" Height="88" ClipToBounds="True">
+                <StackPanel x:Name="Roll" Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Canvas}}">
+                    <StackPanel.RenderTransform>
+                        <TranslateTransform x:Name="RollShift"/>
+                    </StackPanel.RenderTransform>
+                    <ItemsControl x:Name="HintList" ItemTemplate="{StaticResource HintItemTemplate}" Focusable="False"/>
+                    <ItemsControl x:Name="HintListRepeat" ItemTemplate="{StaticResource HintItemTemplate}" Focusable="False"
+                                  Visibility="Collapsed"/>
+                </StackPanel>
+            </Canvas>
+        </Grid>
+    </Border>
+</Window>

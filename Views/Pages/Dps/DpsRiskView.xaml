@@ -1,0 +1,114 @@
+﻿<UserControl x:Class="TrustSP.Views.Pages.Dps.DpsRiskView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="DpsShared.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel Margin="18" MaxWidth="560">
+        <TextBlock Text="启动抓包" FontSize="15" FontWeight="Bold"
+                   Foreground="{StaticResource DpsTextBrush}" Margin="0,0,0,4"/>
+        <TextBlock Text="实时 DPS 数据来自本机网卡抓包，仅解析战斗结算数据，不修改游戏。"
+                   Style="{StaticResource DpsRowTextMuted}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+
+        <!-- ① 驱动依赖 -->
+        <Border Padding="12,10" CornerRadius="8" Background="{StaticResource DpsPanelBg}"
+                BorderBrush="{StaticResource DpsBorderColor}" BorderThickness="1" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Style="{StaticResource DpsRowText}">
+                    <Run Text="① 抓包驱动："/><Run Text="需要 Npcap" Foreground="{StaticResource DpsGoldBrush}" FontWeight="SemiBold"/>
+                </TextBlock>
+                <TextBlock Margin="0,4,0,0">
+                    <Hyperlink NavigateUri="https://npcap.com/#download" RequestNavigate="OnNpcapLinkClick"
+                               Foreground="#7FB8FF" TextDecorations="Underline">
+                        <Run Text="前往 Npcap 官网下载安装"/>
+                    </Hyperlink>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!-- ② 选择网卡 -->
+        <Border Padding="12,10" CornerRadius="8" Background="{StaticResource DpsPanelBg}"
+                BorderBrush="{StaticResource DpsBorderColor}" BorderThickness="1" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="② 选择网卡" Style="{StaticResource DpsRowText}" Margin="0,0,0,8"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ComboBox ItemsSource="{Binding Devices}"
+                              SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
+                              DisplayMemberPath="DisplayName"
+                              Padding="8,6" MinHeight="30"
+                              Background="{StaticResource DpsWindowBg}" Foreground="{StaticResource DpsTextBrush}"
+                              BorderBrush="{StaticResource DpsBorderColor}"/>
+                    <Button Grid.Column="1" Content="↻" Margin="8,0,0,0" FontSize="14"
+                            Command="{Binding DetectCommand}" Style="{StaticResource DpsGhostButton}"
+                            ToolTip="重新探测网卡"/>
+                </Grid>
+                <TextBlock Text="{Binding ProbeText}" Style="{StaticResource DpsRowTextMuted}" Margin="0,8,0,0"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ③ 风险告知 + 启动 -->
+        <Border Padding="12,10" CornerRadius="8" Background="{StaticResource DpsPanelBg}"
+                BorderBrush="{StaticResource DpsBorderColor}" BorderThickness="1">
+            <StackPanel>
+                <CheckBox IsChecked="{Binding RiskAgreed, Mode=TwoWay}"
+                          Foreground="{StaticResource DpsTextBrush}" FontSize="12">
+                    <TextBlock TextWrapping="Wrap"
+                               Text="我已了解：抓包工具存在被判定为第三方工具的风险，产生的后果由本人承担。"/>
+                </CheckBox>
+
+                <TextBlock Text="{Binding ErrorText}" Foreground="{StaticResource DpsDangerBrush}"
+                           FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ErrorText}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <Button Content="启动抓包" Command="{Binding StartCommand}"
+                        HorizontalAlignment="Right" Margin="0,12,0,0" Padding="24,7"
+                        FontSize="13" FontWeight="Bold" Cursor="Hand">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Background" Value="{StaticResource DpsAccentBrush}"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                                            </Trigger>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter TargetName="bd" Property="Opacity" Value="0.35"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

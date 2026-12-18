@@ -1,0 +1,69 @@
+<UserControl x:Class="TrustSP.Views.Windows.ImageEditor.ImageEditorLayerPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:helpers="clr-namespace:TrustSP.Helpers">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ImageEditorStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- 图集画布右栏：图层列表面板。双击图层 = 原地改名（PS 同款，Enter 确认 / Esc 取消） -->
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{helpers:Trans '图层列表'}" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,6"/>
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap" Foreground="{ui:ThemeResource TextFillColorTertiaryBrush}"/>
+
+        <!-- 2 行 × 3 列固定网格：第一行 新建/删除/重命名，第二行 裁剪/上移/下移 -->
+        <UniformGrid DockPanel.Dock="Bottom" Rows="2" Columns="3" HorizontalAlignment="Center" Margin="0,8,0,2">
+            <ui:Button Style="{StaticResource PsToolButton}" Width="48" Height="40" Margin="2" Command="{Binding NewLayerCommand}" ToolTip="{helpers:Trans '新建图层 (Ctrl+J)'}">
+                <Image Source="/Assets/Nte_DeveloperTools/21_NewLayer.png" Width="24" Height="24"/>
+            </ui:Button>
+            <ui:Button Style="{StaticResource PsToolButton}" Width="48" Height="40" Margin="2" Command="{Binding DeleteLayerCommand}" ToolTip="{helpers:Trans '删除图层'}">
+                <Image Source="/Assets/Nte_DeveloperTools/22_DeleteLayer.png" Width="24" Height="24"/>
+            </ui:Button>
+            <ui:Button Style="{StaticResource PsToolButton}" Width="48" Height="40" Margin="2" Command="{Binding RenameLayerCommand}" ToolTip="{helpers:Trans '重命名图层（弹窗；也可直接双击图层名原地改）'}">
+                <Image Source="/Assets/Nte_DeveloperTools/23_RenameLayer.png" Width="24" Height="24"/>
+            </ui:Button>
+            <!-- 裁剪当前图层：有选区=裁到选区（也可在画布上双击）；无选区=去掉透明边 -->
+            <ui:Button Style="{StaticResource PsToolButton}" Width="48" Height="40" Margin="2" Command="{Binding CropLayerCommand}"
+                       ToolTip="{helpers:Trans '裁剪当前图层：有选区=裁到选区；无选区=去掉四周透明边（Ctrl+Z 可撤销）'}">
+                <Image Source="/Assets/Nte_DeveloperTools/12_Crop.png" Width="24" Height="24"/>
+            </ui:Button>
+            <ui:Button Style="{StaticResource PsToolButton}" Width="48" Height="40" Margin="2" Command="{Binding LayerUpCommand}" ToolTip="{helpers:Trans '上移图层（靠上=导出更靠前）'}">
+                <ui:SymbolIcon Symbol="ChevronUp24" FontSize="18" Foreground="#FF1A1A1A"/>
+            </ui:Button>
+            <ui:Button Style="{StaticResource PsToolButton}" Width="48" Height="40" Margin="2" Command="{Binding LayerDownCommand}" ToolTip="{helpers:Trans '下移图层'}">
+                <ui:SymbolIcon Symbol="ChevronDown24" FontSize="18" Foreground="#FF1A1A1A"/>
+            </ui:Button>
+        </UniformGrid>
+
+        <ListBox ItemsSource="{Binding ActiveCanvas.Layers}" SelectedItem="{Binding ActiveCanvas.ActiveLayer, Mode=TwoWay}"
+                 MouseDoubleClick="LayerList_MouseDoubleClick"
+                 BorderThickness="1" BorderBrush="{ui:ThemeResource ControlStrokeColorDefaultBrush}" Background="Transparent" FontSize="11">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <CheckBox IsChecked="{Binding IsVisible}" VerticalAlignment="Center" ToolTip="{helpers:Trans '显示/隐藏（隐藏图层不会导出）'}"/>
+                        <Border Grid.Column="1" Width="24" Height="24" Background="#33FFFFFF" CornerRadius="2" Margin="4,0">
+                            <Image Source="{Binding Thumbnail}" Stretch="Uniform" Margin="1"/>
+                        </Border>
+                        <!-- 图层名：平时显示文本；双击后文本隐藏、输入框显示（PS 同款内联编辑） -->
+                        <Grid Grid.Column="2" Margin="4,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                            <TextBox Visibility="Collapsed" FontSize="11" Padding="1" BorderThickness="1"
+                                     KeyDown="NameEdit_KeyDown" LostFocus="NameEdit_LostFocus"/>
+                        </Grid>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</UserControl>

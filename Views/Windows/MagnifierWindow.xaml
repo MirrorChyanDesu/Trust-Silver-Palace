@@ -1,0 +1,37 @@
+<Window x:Class="TrustSP.Views.MagnifierWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:helpers="clr-namespace:TrustSP.Helpers"
+        Title="{helpers:Trans '放大镜'}"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight" ShowActivated="False" Focusable="False">
+    <Border x:Name="DragBorder" CornerRadius="10" BorderThickness="2" Padding="8" Cursor="SizeAll"
+            Background="#FF202020"
+            BorderBrush="{ui:ThemeResource ControlStrokeColorDefaultBrush}">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.4" Direction="315"/>
+        </Border.Effect>
+        <ToolTipService.ToolTip>
+            <ToolTip Content="按住Ctrl+左键 可以自由移动"/>
+        </ToolTipService.ToolTip>
+        <StackPanel>
+            <!-- 垫近黑底:放大透明 PNG 时透明像素显示为黑,不再透出桌面 -->
+            <Grid Width="220" Height="220" Background="#FF0D0D0D">
+                <Image Source="{Binding ZoomImage}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                <Canvas IsHitTestVisible="False">
+                    <Line X1="110" Y1="0" X2="110" Y2="220" Stroke="#FF4040" StrokeThickness="1"/>
+                    <Line X1="0" Y1="110" X2="220" Y2="110" Stroke="#FF4040" StrokeThickness="1"/>
+                </Canvas>
+            </Grid>
+            <TextBlock Text="{Binding Info}" Margin="0,6,0,0" FontSize="11" FontFamily="Consolas"
+                       TextAlignment="Center" Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}"/>
+            <!-- 黄色感叹号操作提示 -->
+            <TextBlock Margin="0,4,0,0" FontSize="10" TextAlignment="Center" Opacity="0.9"
+                       Foreground="{ui:ThemeResource TextFillColorTertiaryBrush}">
+                <Run Text="⚠ " FontFamily="Segoe UI Emoji" Foreground="#FFD54F"/><Run Text="按住Ctrl+左键 可以自由移动"/>
+            </TextBlock>
+        </StackPanel>
+    </Border>
+</Window>

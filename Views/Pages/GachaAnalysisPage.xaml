@@ -1,0 +1,766 @@
+﻿<UserControl x:Class="TrustSP.Views.Pages.GachaAnalysisPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helpers="clr-namespace:TrustSP.Helpers">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+        <!-- ═══ 设计基调:与 DPS 统计同套深空石板风格,金色保留给抽卡语义 ═══ -->
+        <SolidColorBrush x:Key="GcBg" Color="#0B0D13"/>
+        <SolidColorBrush x:Key="GcCard" Color="#12151D"/>
+        <SolidColorBrush x:Key="GcCard2" Color="#171B26"/>
+        <SolidColorBrush x:Key="GcLine" Color="#232A3A"/>
+        <SolidColorBrush x:Key="GcCyan" Color="#4FD8EB"/>
+        <SolidColorBrush x:Key="GcGreen" Color="#4ADE80"/>
+        <SolidColorBrush x:Key="GcGold" Color="#F5C044"/>
+        <SolidColorBrush x:Key="GcPurple" Color="#A78BFA"/>
+        <SolidColorBrush x:Key="GcRed" Color="#F26D6D"/>
+        <SolidColorBrush x:Key="GcText" Color="#E8EAF0"/>
+        <SolidColorBrush x:Key="GcDim" Color="#8A91A5"/>
+        <SolidColorBrush x:Key="GcFaint" Color="#5E6577"/>
+
+        <FontFamily x:Key="Mono">Cascadia Mono, Consolas</FontFamily>
+
+        <RadialGradientBrush x:Key="HeroGlow" Center="0.5,0.32" GradientOrigin="0.5,0.32" RadiusX="0.75" RadiusY="0.75">
+            <GradientStop Color="#1E1A10" Offset="0"/>
+            <GradientStop Color="#0B0D13" Offset="1"/>
+        </RadialGradientBrush>
+
+        <Style x:Key="NeoCard" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource GcCard}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource GcLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="16"/>
+        </Style>
+
+        <!-- ═══ 按钮 ═══ -->
+        <Style x:Key="NeoBtn" TargetType="Button">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#C6CBD8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bg" Background="#1A2029" BorderBrush="#2A3242"
+                                BorderThickness="1" CornerRadius="7" Padding="20,9">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#222A37"/>
+                                <Setter TargetName="bg" Property="BorderBrush" Value="#3A4557"/>
+                                <Setter Property="Foreground" Value="#E8EAF0"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#1A2029"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.35"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 主行动按钮:金色实底,启动页唯一高亮(抽卡模块以金为主色) -->
+        <Style x:Key="PrimaryBtn" TargetType="Button" BasedOn="{StaticResource NeoBtn}">
+            <Setter Property="Foreground" Value="#2A1E06"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bg" Background="#E8B33C" BorderBrush="#E8B33C"
+                                BorderThickness="1" CornerRadius="8" Padding="20,12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#F5C044"/>
+                                <Setter TargetName="bg" Property="BorderBrush" Value="#F5C044"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#D19E2E"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.35"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 危险操作:红色描边幽灵按钮 -->
+        <Style x:Key="NeoBtnDanger" TargetType="Button" BasedOn="{StaticResource NeoBtn}">
+            <Setter Property="Foreground" Value="#E5798B"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bg" Background="Transparent" BorderBrush="#5C2A33"
+                                BorderThickness="1" CornerRadius="7" Padding="20,9">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#2A161C"/>
+                                <Setter TargetName="bg" Property="BorderBrush" Value="#8A3A46"/>
+                                <Setter Property="Foreground" Value="#F2909F"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.35"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="HudLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource GcDim}"/>
+        </Style>
+
+        <Style x:Key="CounterNum" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource GcText}"/>
+        </Style>
+
+        <!-- 卡池汇总卡(可点选,选中金边) -->
+        <Style x:Key="PoolCardBtn" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{StaticResource GcCard}" BorderBrush="{StaticResource GcLine}"
+                                BorderThickness="1" CornerRadius="10" Padding="16,12">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#151924"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#3A4557"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#8A6B24"/>
+                                <Setter TargetName="bd" Property="Background" Value="#1C1712"/>
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 欧非进度条:圆角自绘,按档位变色 -->
+        <Style x:Key="NeoBar" TargetType="ProgressBar">
+            <Setter Property="Height" Value="6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="#0F1219"/>
+            <Setter Property="Foreground" Value="{StaticResource GcGold}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="3" ClipToBounds="True">
+                            <Grid>
+                                <Border x:Name="PART_Track"/>
+                                <Border x:Name="PART_Indicator" HorizontalAlignment="Left"
+                                        Background="{TemplateBinding Foreground}" CornerRadius="3"/>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ═══ 深色 ComboBox ═══ -->
+        <Style x:Key="DarkComboItem" TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="#C6CBD8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="bd" Background="Transparent" CornerRadius="5" Padding="{TemplateBinding Padding}" Margin="4,1">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#222A37"/>
+                                <Setter Property="Foreground" Value="#E8EAF0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="DarkCombo" TargetType="ComboBox">
+            <Setter Property="Foreground" Value="#E8EAF0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource DarkComboItem}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="tb" Focusable="False" ClickMode="Press"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="bd" Background="#1A2029" BorderBrush="#2A3242" BorderThickness="1" CornerRadius="7">
+                                            <Path Data="M0,0 L4,4 L8,0" Stroke="#8A91A5" StrokeThickness="1.5"
+                                                  HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="BorderBrush" Value="#3A4557"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              Margin="12,0,30,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                            <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True"
+                                   PopupAnimation="Fade" VerticalOffset="4">
+                                <Border Background="#171B26" BorderBrush="#2A3242" BorderThickness="1" CornerRadius="8"
+                                        MinWidth="{TemplateBinding ActualWidth}" MaxHeight="260" Margin="0,0,0,8">
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="Black" BlurRadius="16" ShadowDepth="4" Opacity="0.5"/>
+                                    </Border.Effect>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <ItemsPresenter Margin="0,4"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ═══ 深色 CheckBox ═══ -->
+        <Style x:Key="DarkCheck" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#C6CBD8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <Border x:Name="box" Width="18" Height="18" CornerRadius="5" Background="#1A2029"
+                                    BorderBrush="#2A3242" BorderThickness="1" VerticalAlignment="Center">
+                                <Path x:Name="tick" Data="M3,8 L7,12 L14,4" Stroke="#2A1E06" StrokeThickness="2"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="box" Property="BorderBrush" Value="#3A4557"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="box" Property="Background" Value="#E8B33C"/>
+                                <Setter TargetName="box" Property="BorderBrush" Value="#E8B33C"/>
+                                <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="{StaticResource GcBg}">
+        <Grid Margin="20,14,20,14">
+
+            <!-- ══════════ 视图① 风险提示层(启动页):居中引导卡 + 步骤化布局 ══════════ -->
+            <Grid Visibility="{Binding IsRiskLayerVisible, Converter={StaticResource BoolToVis}}" Margin="-20,-14">
+                <Grid Background="{StaticResource HeroGlow}"/>
+                <Border MaxWidth="640" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24,0,24,24"
+                        Background="{StaticResource GcCard}" BorderBrush="{StaticResource GcLine}" BorderThickness="1"
+                        CornerRadius="14" Padding="32,28">
+                    <Border.Effect>
+                        <DropShadowEffect Color="Black" BlurRadius="32" ShadowDepth="8" Opacity="0.45"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <!-- 头部 -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                            <Border Width="44" Height="44" CornerRadius="11" Background="#2A2114">
+                                <TextBlock Text="✦" FontSize="20" Foreground="{StaticResource GcGold}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{helpers:Trans 'TrustSP抽卡分析'}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource GcText}"/>
+                                <TextBlock Text="{helpers:Trans '抽卡记录不在本地文件中。'}" FontSize="12" Foreground="{StaticResource GcDim}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- 风险告知块 -->
+                        <Border Background="#1C1712" BorderBrush="#4A3A1A" BorderThickness="1" CornerRadius="9" Padding="14,12" Margin="0,0,0,18">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Width="3" CornerRadius="1.5" Background="{StaticResource GcGold}" Margin="0,1,12,1"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{helpers:Trans '风险告知'}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource GcGold}" Margin="0,0,0,6"/>
+                                    <TextBlock Foreground="#C6CBD8" FontSize="12" LineHeight="20" TextWrapping="Wrap">
+                                        <Run Text="{helpers:Trans '启动后，本工具将'}"/><Run Text="{helpers:Trans '截获本机与游戏服务器之间的游戏数据包，并解析其中的抽卡记录'}" Foreground="{StaticResource GcCyan}" FontWeight="SemiBold"/><Run Text="{helpers:Trans '。该操作涉及网络流量监听，存在被杀毒软件拦截或误报的可能，请确认你了解并自愿承担相关风险。'}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- 步骤 1:依赖 -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <Border Width="20" Height="20" CornerRadius="10" Background="#1A2029" BorderBrush="#2A3242" BorderThickness="1">
+                                <TextBlock Text="1" FontSize="10" FontWeight="Bold" Foreground="{StaticResource GcDim}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{StaticResource Mono}"/>
+                            </Border>
+                            <TextBlock Text="{helpers:Trans '📥 抓包依赖：'}" FontSize="12" Foreground="{StaticResource GcText}" VerticalAlignment="Center" Margin="9,0,0,0"/>
+                            <TextBlock VerticalAlignment="Center" FontSize="12">
+                                <Hyperlink NavigateUri="https://npcap.com/#download" RequestNavigate="OnNpcapLink_Click"
+                                           Foreground="{StaticResource GcCyan}" TextDecorations="{x:Null}">
+                                    <Run Text="{helpers:Trans '下载 Npcap（官方地址）↗'}"/>
+                                </Hyperlink>
+                            </TextBlock>
+                        </StackPanel>
+                        <TextBlock Text="{helpers:Trans 'Windows 10 2004+ 通常已内置 pktmon 引擎，无需下载即可尝试启动——工具会自动选择可用后端。'}"
+                                   FontSize="11" Foreground="{StaticResource GcFaint}" Margin="29,0,0,0" TextWrapping="Wrap"/>
+
+                        <!-- 步骤 2:网卡 -->
+                        <StackPanel Orientation="Horizontal" Margin="0,14,0,10">
+                            <Border Width="20" Height="20" CornerRadius="10" Background="#1A2029" BorderBrush="#2A3242" BorderThickness="1">
+                                <TextBlock Text="2" FontSize="10" FontWeight="Bold" Foreground="{StaticResource GcDim}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{StaticResource Mono}"/>
+                            </Border>
+                            <TextBlock Text="{helpers:Trans '🌐 监听网卡：'}" FontSize="12" Foreground="{StaticResource GcText}" VerticalAlignment="Center" Margin="9,0,0,0"/>
+                        </StackPanel>
+                        <Grid Margin="29,0,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <ComboBox ItemsSource="{Binding NicOptions}" SelectedItem="{Binding SelectedNic}"
+                                      Style="{StaticResource DarkCombo}"/>
+                            <Button Grid.Column="1" Content="{helpers:Trans '↻ 刷新'}" Style="{StaticResource NeoBtn}"
+                                    Margin="10,0,0,0" Height="36" Command="{Binding RefreshNicsCommand}"/>
+                        </Grid>
+                        <TextBlock Text="{Binding NicStatusText}" FontSize="11" Foreground="{StaticResource GcFaint}"
+                                   Margin="29,6,0,0" TextWrapping="Wrap"/>
+
+                        <!-- 步骤 3:确认并启动 -->
+                        <StackPanel Orientation="Horizontal" Margin="0,16,0,10">
+                            <Border Width="20" Height="20" CornerRadius="10" Background="#1A2029" BorderBrush="#2A3242" BorderThickness="1">
+                                <TextBlock Text="3" FontSize="10" FontWeight="Bold" Foreground="{StaticResource GcDim}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{StaticResource Mono}"/>
+                            </Border>
+                            <CheckBox Content="{helpers:Trans '我已了解风险，并自愿承担一切后果'}" IsChecked="{Binding IsRiskAccepted}"
+                                      Style="{StaticResource DarkCheck}" VerticalAlignment="Center" Margin="9,0,0,0"/>
+                        </StackPanel>
+                        <Button Content="{helpers:Trans '▶  启动抓包'}" Style="{StaticResource PrimaryBtn}" Margin="29,4,0,0"
+                                FontSize="14" Height="44" IsEnabled="{Binding IsRiskAccepted}" Command="{Binding StartCaptureCommand}"/>
+
+                        <TextBlock Text="{Binding StatusText}" Margin="0,12,0,0" FontSize="11.5"
+                                   Foreground="{StaticResource GcGold}" TextWrapping="Wrap" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ══════════ 视图② 抓包工作层 ══════════ -->
+            <Grid Visibility="{Binding IsWorkLayerVisible, Converter={StaticResource BoolToVis}}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- 状态行:引擎徽章 + 计时 -->
+                <Grid Grid.Row="0" Margin="0,0,0,12">
+                    <Border HorizontalAlignment="Left" CornerRadius="8" BorderThickness="1"
+                            Padding="12,7" Background="#12261C" BorderBrush="#235238">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" Fill="{StaticResource GcGreen}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="{Binding EngineTag}" FontFamily="{StaticResource Mono}" FontSize="12"
+                                       Foreground="{StaticResource GcGreen}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <Border HorizontalAlignment="Right" Background="{StaticResource GcCard}" BorderBrush="{StaticResource GcLine}"
+                            BorderThickness="1" CornerRadius="8" Padding="12,7">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⏱" FontSize="11" Foreground="{StaticResource GcDim}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBlock Text="{Binding ElapsedText}" FontFamily="{StaticResource Mono}" FontSize="13"
+                                       Foreground="{StaticResource GcText}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- 计数器:细色条 + 大数字 -->
+                <Grid Grid.Row="1" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Style="{StaticResource NeoCard}" Padding="14,12">
+                        <StackPanel>
+                            <Rectangle Height="2" Width="24" HorizontalAlignment="Left" Fill="{StaticResource GcCyan}" RadiusX="1" RadiusY="1" Margin="0,0,0,10"/>
+                            <TextBlock Text="{helpers:Trans '捕获包'}" Style="{StaticResource HudLabel}"/>
+                            <TextBlock Text="{Binding CapturedPackets}" Style="{StaticResource CounterNum}" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource NeoCard}" Padding="14,12">
+                        <StackPanel>
+                            <Rectangle Height="2" Width="24" HorizontalAlignment="Left" Fill="{StaticResource GcGreen}" RadiusX="1" RadiusY="1" Margin="0,0,0,10"/>
+                            <TextBlock Text="{helpers:Trans '解码包'}" Style="{StaticResource HudLabel}"/>
+                            <TextBlock Text="{Binding DecodedPackets}" Style="{StaticResource CounterNum}" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="4" Style="{StaticResource NeoCard}" Padding="14,12">
+                        <StackPanel>
+                            <Rectangle Height="2" Width="24" HorizontalAlignment="Left" Fill="{StaticResource GcGold}" RadiusX="1" RadiusY="1" Margin="0,0,0,10"/>
+                            <TextBlock Text="{helpers:Trans '抽卡记录'}" Style="{StaticResource HudLabel}"/>
+                            <TextBlock Text="{Binding RecordCount}" Style="{StaticResource CounterNum}" Foreground="{StaticResource GcGold}" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- 卡池汇总(总抽数/出卡数/S级平均,点选切换) -->
+                <Grid Grid.Row="2" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Style="{StaticResource PoolCardBtn}" DataContext="{Binding PoolSummaries[0]}"
+                            Command="{Binding DataContext.SelectPoolCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource GcText}"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,4">
+                                <TextBlock Text="{Binding TotalPulls}" FontFamily="{StaticResource Mono}" FontSize="26"
+                                           FontWeight="SemiBold" Foreground="{StaticResource GcGold}"/>
+                                <TextBlock Text="{helpers:Trans ' 抽'}" FontSize="12" Foreground="{StaticResource GcDim}" VerticalAlignment="Bottom" Margin="0,0,0,4"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{helpers:Trans '出卡数 '}" FontSize="11" Foreground="{StaticResource GcDim}"/>
+                                <TextBlock Text="{Binding FiveStars}" FontSize="11" Foreground="{StaticResource GcCyan}" FontFamily="{StaticResource Mono}"/>
+                                <TextBlock Text="{helpers:Trans '   S级平均 '}" FontSize="11" Foreground="{StaticResource GcDim}"/>
+                                <TextBlock Text="{Binding AvgPerFive}" FontSize="11" Foreground="{StaticResource GcCyan}" FontFamily="{StaticResource Mono}"/>
+                            </StackPanel>
+                            <TextBlock FontSize="10" Foreground="{StaticResource GcFaint}" Margin="0,4,0,0">
+                                <Run Text="{Binding HardPity}"/><Run Text="{helpers:Trans ' 抽保底'}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="2" Style="{StaticResource PoolCardBtn}" DataContext="{Binding PoolSummaries[1]}"
+                            Command="{Binding DataContext.SelectPoolCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource GcText}"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,4">
+                                <TextBlock Text="{Binding TotalPulls}" FontFamily="{StaticResource Mono}" FontSize="26"
+                                           FontWeight="SemiBold" Foreground="{StaticResource GcGold}"/>
+                                <TextBlock Text="{helpers:Trans ' 抽'}" FontSize="12" Foreground="{StaticResource GcDim}" VerticalAlignment="Bottom" Margin="0,0,0,4"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{helpers:Trans '出卡数 '}" FontSize="11" Foreground="{StaticResource GcDim}"/>
+                                <TextBlock Text="{Binding FiveStars}" FontSize="11" Foreground="{StaticResource GcCyan}" FontFamily="{StaticResource Mono}"/>
+                                <TextBlock Text="{helpers:Trans '   S级平均 '}" FontSize="11" Foreground="{StaticResource GcDim}"/>
+                                <TextBlock Text="{Binding AvgPerFive}" FontSize="11" Foreground="{StaticResource GcCyan}" FontFamily="{StaticResource Mono}"/>
+                            </StackPanel>
+                            <TextBlock FontSize="10" Foreground="{StaticResource GcFaint}" Margin="0,4,0,0">
+                                <Run Text="{Binding HardPity}"/><Run Text="{helpers:Trans ' 抽保底'}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="4" Style="{StaticResource PoolCardBtn}" DataContext="{Binding PoolSummaries[2]}"
+                            Command="{Binding DataContext.SelectPoolCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource GcText}"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,4">
+                                <TextBlock Text="{Binding TotalPulls}" FontFamily="{StaticResource Mono}" FontSize="26"
+                                           FontWeight="SemiBold" Foreground="{StaticResource GcGold}"/>
+                                <TextBlock Text="{helpers:Trans ' 抽'}" FontSize="12" Foreground="{StaticResource GcDim}" VerticalAlignment="Bottom" Margin="0,0,0,4"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{helpers:Trans '出卡数 '}" FontSize="11" Foreground="{StaticResource GcDim}"/>
+                                <TextBlock Text="{Binding FiveStars}" FontSize="11" Foreground="{StaticResource GcCyan}" FontFamily="{StaticResource Mono}"/>
+                                <TextBlock Text="{helpers:Trans '   S级平均 '}" FontSize="11" Foreground="{StaticResource GcDim}"/>
+                                <TextBlock Text="{Binding AvgPerFive}" FontSize="11" Foreground="{StaticResource GcCyan}" FontFamily="{StaticResource Mono}"/>
+                            </StackPanel>
+                            <TextBlock FontSize="10" Foreground="{StaticResource GcFaint}" Margin="0,4,0,0">
+                                <Run Text="{Binding HardPity}"/><Run Text="{helpers:Trans ' 抽保底'}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <!-- 记录流 + S级出货 + 操作 -->
+                <Grid Grid.Row="3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="320"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- 实时记录流 -->
+                    <Border Grid.Column="0" Style="{StaticResource NeoCard}" Padding="0" ClipToBounds="True">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" BorderBrush="{StaticResource GcLine}" BorderThickness="0,0,0,1"
+                                    Background="{StaticResource GcCard2}" Padding="16,11">
+                                <TextBlock Style="{StaticResource HudLabel}" xml:space="preserve"><Run Foreground="{StaticResource GcText}" FontWeight="SemiBold" Text="{helpers:Trans '实时记录流'}"/><Run Foreground="{StaticResource GcCyan}" FontFamily="Cascadia Mono, Consolas" FontSize="10"> LIVE</Run></TextBlock>
+                            </Border>
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding Records}" AutoGenerateColumns="False"
+                                      IsReadOnly="True" CanUserAddRows="False" CanUserSortColumns="False"
+                                      HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                                      HorizontalGridLinesBrush="#1C2130"
+                                      RowHeight="32" Background="Transparent" BorderThickness="0"
+                                      RowBackground="Transparent" AlternatingRowBackground="Transparent"
+                                      Foreground="#C6CBD8" FontSize="12.5">
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Foreground" Value="{StaticResource GcDim}"/>
+                                        <Setter Property="FontSize" Value="11"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="Padding" Value="14,9"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+                                <DataGrid.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="DataGridCell">
+                                                    <Border Padding="14,0" Background="Transparent">
+                                                        <ContentPresenter VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGrid.CellStyle>
+                                <DataGrid.RowStyle>
+                                    <Style TargetType="DataGridRow">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#171B26"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGrid.RowStyle>
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{helpers:Trans '时间'}" Binding="{Binding Time, StringFormat=HH:mm:ss.fff}" Width="110">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+                                                <Setter Property="Foreground" Value="{StaticResource GcDim}"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="{helpers:Trans '卡池'}" Binding="{Binding PoolName}" Width="140">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTemplateColumn Header="{helpers:Trans '物品'}" Width="*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border Width="26" Height="26" CornerRadius="13" ClipToBounds="True" Margin="0,0,8,0"
+                                                            Background="#1A2029">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding AvatarPath}" Value="{x:Null}">
+                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <Image Source="{Binding AvatarPath}" Stretch="UniformToFill"
+                                                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                                                    </Border>
+                                                    <TextBlock Text="{Binding ItemName}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="#C6CBD8"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Rarity}" Value="5">
+                                                                        <Setter Property="Foreground" Value="{StaticResource GcGold}"/>
+                                                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding Rarity}" Value="4">
+                                                                        <Setter Property="Foreground" Value="{StaticResource GcPurple}"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="{helpers:Trans '星级'}" Width="60">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Rarity}" FontWeight="SemiBold" HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" FontFamily="{StaticResource Mono}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="{StaticResource GcCyan}"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Rarity}" Value="5">
+                                                                    <Setter Property="Foreground" Value="{StaticResource GcGold}"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Rarity}" Value="4">
+                                                                    <Setter Property="Foreground" Value="{StaticResource GcPurple}"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="{helpers:Trans '数量'}" Binding="{Binding Count}" Width="60">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+
+                    <!-- 右栏:S级出货 + 操作 -->
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Border Style="{StaticResource NeoCard}" Padding="16" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                                    <TextBlock Style="{StaticResource HudLabel}" xml:space="preserve"><Run Foreground="{StaticResource GcText}" FontWeight="SemiBold" Text="{helpers:Trans 'S级出货一览'}"/><Run Foreground="{StaticResource GcGold}" FontFamily="Cascadia Mono, Consolas" FontSize="10"> S-RANK</Run></TextBlock>
+                                    <TextBlock FontSize="11" Foreground="{StaticResource GcDim}" Margin="0,4,0,0">
+                                        <Run Text="{helpers:Trans '当前池：'}"/><Run Text="{Binding SelectedPool.Name}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                        <ItemsControl ItemsSource="{Binding SRankDrops}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="{StaticResource GcCard2}" CornerRadius="8"
+                                                            Padding="11,9" Margin="0,0,0,7">
+                                                        <StackPanel>
+                                                            <Grid>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Border Width="32" Height="32" CornerRadius="16"
+                                                                            BorderBrush="#8A6B24" BorderThickness="1.5"
+                                                                            Background="#1A2029" ClipToBounds="True"
+                                                                            VerticalAlignment="Center">
+                                                                        <Image Source="{Binding Avatar}" Stretch="UniformToFill"
+                                                                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                                                                    </Border>
+                                                                    <StackPanel Margin="9,0,0,0" VerticalAlignment="Center">
+                                                                        <TextBlock Text="{Binding ItemName}" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource GcGold}" TextTrimming="CharacterEllipsis" MaxWidth="120"/>
+                                                                        <TextBlock Text="{Binding DateText}" FontFamily="{StaticResource Mono}"
+                                                                                   FontSize="10" Foreground="{StaticResource GcFaint}" Margin="0,2,0,0"/>
+                                                                    </StackPanel>
+                                                                </StackPanel>
+                                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                                    <Border CornerRadius="4" Background="#2A161C" BorderBrush="#8A3A46" BorderThickness="1"
+                                                                            Padding="6,2" Margin="0,0,8,0"
+                                                                            Visibility="{Binding IsDanger, Converter={StaticResource BoolToVis}}">
+                                                                        <TextBlock Text="{helpers:Trans '超非'}" FontSize="10" FontWeight="Bold" Foreground="{StaticResource GcRed}"/>
+                                                                    </Border>
+                                                                    <TextBlock Text="{Binding Pulls}" FontFamily="{StaticResource Mono}"
+                                                                               FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource GcGold}" VerticalAlignment="Center"/>
+                                                                    <TextBlock Text="{helpers:Trans ' 抽'}" FontSize="11" Foreground="{StaticResource GcDim}" VerticalAlignment="Center"/>
+                                                                </StackPanel>
+                                                            </Grid>
+                                                            <!-- 进度条按欧非档位变色:good 金 / warn 橙 / danger 红 -->
+                                                            <ProgressBar Maximum="{Binding HardPity}" Value="{Binding Pulls}" Margin="0,8,0,0">
+                                                                <ProgressBar.Style>
+                                                                    <Style TargetType="ProgressBar" BasedOn="{StaticResource NeoBar}">
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding PityTone}" Value="warn">
+                                                                                <Setter Property="Foreground" Value="#F08C3A"/>
+                                                                            </DataTrigger>
+                                                                            <DataTrigger Binding="{Binding PityTone}" Value="danger">
+                                                                                <Setter Property="Foreground" Value="{StaticResource GcRed}"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </ProgressBar.Style>
+                                                            </ProgressBar>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <TextBlock Text="{helpers:Trans '暂无数据 · 启动抓包后自动汇总'}" FontSize="11.5" Foreground="{StaticResource GcFaint}"
+                                                   HorizontalAlignment="Center" Margin="0,14,0,6">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding SRankDrops.Count}" Value="0">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                        <StackPanel Grid.Row="1">
+                            <Button Content="{helpers:Trans '⤓  导出 JSON'}" Style="{StaticResource NeoBtn}" Margin="0,0,0,8"
+                                    Command="{Binding ExportJsonCommand}"/>
+                            <Button Content="{helpers:Trans '■  停止抓包'}" Style="{StaticResource NeoBtnDanger}"
+                                    Command="{Binding StopCaptureCommand}"/>
+                            <TextBlock Text="{Binding StatusText}" Margin="0,10,0,0" FontSize="11"
+                                       Foreground="{StaticResource GcGold}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

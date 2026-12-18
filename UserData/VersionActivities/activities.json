@@ -1,0 +1,16 @@
+{
+  "currentVersion": "1.5",
+  "activities": [
+    {
+      "id": "fishing-catch-battle",
+      "title": "鱼获大作战",
+      "version": "1.5",
+      "stage": "Current",
+      "route": "FishingCatchBattle",
+      "description": "简介占位：正式文案后补",
+      "tags": [ "钓鱼" ],
+      "sortOrder": 1,
+      "enabled": true
+    }
+  ]
+}

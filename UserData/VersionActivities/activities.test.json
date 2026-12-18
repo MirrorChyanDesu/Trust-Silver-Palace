@@ -1,0 +1,27 @@
+{
+  "currentVersion": "1.5",
+  "activities": [
+    {
+      "id": "test.mock-rhythm",
+      "title": "【测试】节拍达人（假）",
+      "version": "1.5",
+      "stage": "Current",
+      "route": "",
+      "description": "仅开发者模式可见：验证 Current 分类、排序与空 route 的详情禁用",
+      "tags": [ "测试" ],
+      "sortOrder": 99,
+      "enabled": true
+    },
+    {
+      "id": "test.mock-lantern",
+      "title": "【测试】花灯巡游（假）",
+      "version": "1.4",
+      "stage": "History",
+      "route": "",
+      "description": "仅开发者模式可见：验证 History 分类与版本倒序",
+      "tags": [ "测试" ],
+      "sortOrder": 1,
+      "enabled": true
+    }
+  ]
+}

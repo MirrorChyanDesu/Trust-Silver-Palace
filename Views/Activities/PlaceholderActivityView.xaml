@@ -1,0 +1,23 @@
+<UserControl x:Class="TrustSP.Views.Activities.PlaceholderActivityView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:TrustSP.Views.Controls"
+             xmlns:helpers="clr-namespace:TrustSP.Helpers"
+             Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}">
+
+    <ui:CardExpander Margin="0,0,0,12" ContentPadding="0" IsExpanded="False">
+        <ui:CardExpander.Header>
+            <controls:TaskCardHeader Title="{Binding DisplayName}"
+                                     Description="{helpers:Trans '该功能目前尚未完善，敬请期待'}"
+                                     Icon="TaskListSquareLtr24">
+                <controls:TaskCardHeader.HeaderContent>
+                    <ui:ToggleSwitch IsChecked="False" IsEnabled="False"/>
+                </controls:TaskCardHeader.HeaderContent>
+            </controls:TaskCardHeader>
+        </ui:CardExpander.Header>
+        <StackPanel Margin="16">
+            <ui:TextBlock Text="{helpers:Trans '该功能目前尚未完善，敬请期待！'}" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}"/>
+        </StackPanel>
+    </ui:CardExpander>
+</UserControl>

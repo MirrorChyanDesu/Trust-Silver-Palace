@@ -1,0 +1,136 @@
+<UserControl x:Class="TrustSP.Views.Pages.Dps.DpsCharacterDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:TrustSP.Views.Pages.Dps">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="DpsShared.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <conv:RatioWidthConverter x:Key="RatioWidth"/>
+            <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolVis"/>
+            <conv:NullToUnsetConverter x:Key="NullToUnset"/>
+            <BooleanToVisibilityConverter x:Key="BoolVis"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶栏：返回 + 角色 -->
+        <Border Grid.Row="0" Background="{StaticResource DpsPanelBg}"
+                BorderBrush="{StaticResource DpsBorderColor}" BorderThickness="0,0,0,1" Padding="12,8">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="←" Command="{Binding CloseCommand}" Style="{StaticResource DpsGhostButton}"/>
+                <Border Style="{StaticResource DpsAvatarBorder}" Margin="10,0,0,0">
+                    <Grid>
+                        <TextBlock Text="{Binding Initial}" Foreground="White" FontWeight="SemiBold" FontSize="13"
+                                   Visibility="{Binding HasAvatar, Converter={StaticResource InverseBoolVis}, FallbackValue=Visible}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Image Source="{Binding AvatarPath, Converter={StaticResource NullToUnset}}" Stretch="UniformToFill"
+                               Visibility="{Binding HasAvatar, Converter={StaticResource BoolVis}, FallbackValue=Collapsed}"/>
+                    </Grid>
+                </Border>
+                <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding HeaderName}" FontSize="14" FontWeight="Bold"
+                                   Foreground="{StaticResource DpsTextBrush}"/>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,0,0">
+                            <Image Source="{Binding AttributeIconPath, Converter={StaticResource NullToUnset}}" Width="16" Height="16" Margin="0,0,4,0"
+                                   VerticalAlignment="Center" Stretch="Uniform"/>
+                            <TextBlock Text="{Binding AttributeText}" FontSize="12"
+                                       Foreground="{StaticResource DpsMutedBrush}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource DpsRowTextMuted}">
+                        <Run Text="角色ID "/><Run Text="{Binding HeaderCharId, Mode=OneWay}"/>
+                    </TextBlock>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- 表头 -->
+        <Grid Grid.Row="1" Margin="6,8,6,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="36"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="64"/>
+                <ColumnDefinition Width="96"/>
+                <ColumnDefinition Width="88"/>
+                <ColumnDefinition Width="96"/>
+                <ColumnDefinition Width="72"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="#" Style="{StaticResource DpsHeaderCell}" HorizontalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="技能名称" Style="{StaticResource DpsHeaderCell}"/>
+            <TextBlock Grid.Column="2" Text="命中" Style="{StaticResource DpsHeaderCell}" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="3" Text="总伤害" Style="{StaticResource DpsHeaderCell}" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="4" Text="秒伤" Style="{StaticResource DpsHeaderCell}" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="5" Text="平均伤害" Style="{StaticResource DpsHeaderCell}" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="6" Text="占比" Style="{StaticResource DpsHeaderCell}" HorizontalAlignment="Right"/>
+        </Grid>
+
+        <!-- 技能表 -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" MinHeight="220">
+            <Grid>
+                <TextBlock Text="暂无该角色技能数据"
+                           Visibility="{Binding HasData, Converter={StaticResource InverseBoolVis}}"
+                           Foreground="{StaticResource DpsDimBrush}" FontSize="13"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,60"/>
+                <ItemsControl ItemsSource="{Binding Skills}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Height="42">
+                                <!-- 技能占比条（相对第一技能） -->
+                                <Rectangle RadiusX="5" RadiusY="5" Opacity="0.16"
+                                           HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4,5,0,5"
+                                           Fill="#5A78C8">
+                                    <Rectangle.Width>
+                                        <MultiBinding Converter="{StaticResource RatioWidth}">
+                                            <Binding Path="ActualWidth" RelativeSource="{RelativeSource AncestorType=Grid}"/>
+                                            <Binding Path="BarRatio"/>
+                                        </MultiBinding>
+                                    </Rectangle.Width>
+                                </Rectangle>
+                                <Grid Margin="8,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="36"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="64"/>
+                                        <ColumnDefinition Width="96"/>
+                                        <ColumnDefinition Width="88"/>
+                                        <ColumnDefinition Width="96"/>
+                                        <ColumnDefinition Width="72"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="22" Height="22" CornerRadius="11"
+                                            Background="#26FFFFFF" HorizontalAlignment="Center">
+                                        <TextBlock Text="{Binding Rank}" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource DpsTextBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="1" Text="{Binding Name}" Style="{StaticResource DpsRowTextStrong}"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Hits}" Style="{StaticResource DpsRowText}" HorizontalAlignment="Right"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding DamageText}" Style="{StaticResource DpsRowTextStrong}" HorizontalAlignment="Right"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding DpsText}" Style="{StaticResource DpsRowText}" HorizontalAlignment="Right"/>
+                                    <TextBlock Grid.Column="5" Text="{Binding AvgDamageText}" Style="{StaticResource DpsRowText}" HorizontalAlignment="Right"/>
+                                    <TextBlock Grid.Column="6" Text="{Binding ShareText}" Style="{StaticResource DpsRowTextStrong}" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- 底栏 -->
+        <Border Grid.Row="3" Padding="14,8" Background="#33000000"
+                BorderBrush="{StaticResource DpsBorderColor}" BorderThickness="0,1,0,0">
+            <TextBlock Text="{Binding SummaryText}" Style="{StaticResource DpsRowTextMuted}"/>
+        </Border>
+    </Grid>
+</UserControl>
