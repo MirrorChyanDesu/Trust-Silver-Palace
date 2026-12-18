@@ -325,7 +325,8 @@ namespace TrustSP.Services
             int x = matchRect.X + matchRect.Width / 2;
             int y = matchRect.Y + matchRect.Height / 2;
             NativeMethods.SetForegroundWindow(lh);
-            _router.Click(lh, x, y, true);
+            // 启动器窗口不是 1080P 基准，matchRect 已是它的真实坐标，必须用不换算的入口
+            _router.ClickClient(lh, x, y, true);
         }
 
         // ================================================================
@@ -659,7 +660,7 @@ namespace TrustSP.Services
                 // 抢到前台后再置顶一次，然后立刻物理点击（UE5 只认前台 + 真实鼠标，通用点击点不动）
                 RaiseTopMost(hwnd);
                 _log.Log($"[游戏首屏] 前台已确认，调用物理点击 ({clientX},{clientY})");
-                _router.ClickWith(InputDriveType.Physical, hwnd, clientX, clientY, true);
+                _router.ClickClientWith(InputDriveType.Physical, hwnd, clientX, clientY, true);
                 Thread.Sleep(150);
                 return true;
             }

@@ -13,27 +13,43 @@ namespace TrustSP.Services.Interfaces
         InputDriveType CurrentDrive { get; }
 
         // ===== 鼠标 =====
-        /// <summary>
-        /// 按配置驱动点击（1080P 逻辑坐标，内部归一化到当前视口）。
-        /// 返回实际物理客户区坐标，供调用方打日志。
-        /// </summary>
-        (int Px, int Py) ClickLogical(IntPtr hwnd, int logicalX, int logicalY, bool isLeft = true);
+        // 坐标约定：本接口的点击方法默认接收 1080P 逻辑坐标，内部自动换算到窗口当前的实际分辨率，
+        //           模块在 1080P 标准帧上识别到什么坐标，就原样传入，不需要自己做换算。
+        //           只有方法名带 Client 的才接收窗口的真实像素坐标且不换算。
 
         /// <summary>
-        /// 按配置驱动点击（物理客户区坐标，不做归一化）。
+        /// 按配置驱动点击。传入 1080P 逻辑坐标，内部换算到窗口当前的实际分辨率。
+        /// 返回实际点击的客户区坐标，供调用方打日志。
         /// </summary>
-        void Click(IntPtr hwnd, int clientX, int clientY, bool isLeft = true);
+        (int Px, int Py) Click(IntPtr hwnd, int logicalX, int logicalY, bool isLeft = true);
 
         /// <summary>
-        /// 中键单击（战斗锁定目标）。1080P 逻辑坐标，按配置驱动路由。
-        /// 返回实际物理客户区坐标，供调用方打日志。
+        /// 按配置驱动点击（窗口真实客户区坐标，不换算）。
+        /// 仅用于坐标系不是 1080P 基准的窗口，例如启动器——它的尺寸不归截图引擎记录，
+        /// 传入的坐标必须已经是该窗口的真实像素位置。
         /// </summary>
-        (int Px, int Py) MiddleClickLogical(IntPtr hwnd, int logicalX, int logicalY);
+        void ClickClient(IntPtr hwnd, int clientX, int clientY, bool isLeft = true);
 
         /// <summary>
-        /// 中键单击（物理客户区坐标，不做归一化）。
+        /// 与 <see cref="Click"/> 等价，保留给已有调用方。
         /// </summary>
-        void MiddleClick(IntPtr hwnd, int clientX, int clientY);
+        (int Px, int Py) ClickLogical(IntPtr hwnd, int logicalX, int logicalY, bool isLeft = true) => Click(hwnd, logicalX, logicalY, isLeft);
+
+        /// <summary>
+        /// 中键单击（战斗锁定目标）。传入 1080P 逻辑坐标。
+        /// 返回实际点击的客户区坐标，供调用方打日志。
+        /// </summary>
+        (int Px, int Py) MiddleClick(IntPtr hwnd, int logicalX, int logicalY);
+
+        /// <summary>
+        /// 中键单击（窗口真实客户区坐标，不换算）。适用范围同 <see cref="ClickClient"/>。
+        /// </summary>
+        void MiddleClickClient(IntPtr hwnd, int clientX, int clientY);
+
+        /// <summary>
+        /// 与 <see cref="MiddleClick"/> 等价，保留给已有调用方。
+        /// </summary>
+        (int Px, int Py) MiddleClickLogical(IntPtr hwnd, int logicalX, int logicalY) => MiddleClick(hwnd, logicalX, logicalY);
 
         // ===== 鼠标按住（重击/蓄力场景，  v1.4）=====
         /// <summary>
@@ -59,19 +75,30 @@ namespace TrustSP.Services.Interfaces
         void KeyUp(IntPtr hwnd, int virtualKey);
 
         // ===== 强制指定驱动（测试页/特殊场景，无视配置）=====
-        void ClickWith(InputDriveType drive, IntPtr hwnd, int clientX, int clientY, bool isLeft = true);
-        /// <summary>中键单击
-        /// （物理客户区坐标，不做归一化）。
-        /// 实现类已有此方法，
-        /// 此处补接口声明。
+        /// <summary>
+        /// 强制指定驱动点击（1080P 逻辑坐标，内部换算到窗口当前的实际分辨率）。
+        /// 返回实际点击的客户区坐标，供调用方打日志。
         /// </summary>
-        void MiddleClickWith(InputDriveType drive, IntPtr hwnd, int clientX, int clientY);
+        (int Px, int Py) ClickWith(InputDriveType drive, IntPtr hwnd, int logicalX, int logicalY, bool isLeft = true);
+
+        /// <summary>
+        /// 强制指定驱动点击（窗口真实客户区坐标，不换算）。适用范围同 <see cref="ClickClient"/>。
+        /// </summary>
+        void ClickClientWith(InputDriveType drive, IntPtr hwnd, int clientX, int clientY, bool isLeft = true);
+
+        /// <summary>
+        /// 强制指定驱动中键单击（窗口真实客户区坐标，不换算）。适用范围同 <see cref="ClickClient"/>。
+        /// </summary>
+        void MiddleClickClientWith(InputDriveType drive, IntPtr hwnd, int clientX, int clientY);
+
+        /// <summary>强制指定驱动中键单击（1080P 逻辑坐标）。返回实际点击的客户区坐标。</summary>
+        (int Px, int Py) MiddleClickWith(InputDriveType drive, IntPtr hwnd, int logicalX, int logicalY);
 
         void KeyPressWith(InputDriveType drive, IntPtr hwnd, int virtualKey, int holdMs = 50);
 
-        // 带逻辑坐标的强制驱动方法
-        void ClickLogicalWith(InputDriveType drive, IntPtr hwnd, int logicalX, int logicalY, bool isLeft = true);
-        (int Px, int Py) MiddleClickLogicalWith(InputDriveType drive, IntPtr hwnd, int logicalX, int logicalY);
+        // 与上面同义的旧名称，保留给已有调用方
+        void ClickLogicalWith(InputDriveType drive, IntPtr hwnd, int logicalX, int logicalY, bool isLeft = true) => ClickWith(drive, hwnd, logicalX, logicalY, isLeft);
+        (int Px, int Py) MiddleClickLogicalWith(InputDriveType drive, IntPtr hwnd, int logicalX, int logicalY) => MiddleClickWith(drive, hwnd, logicalX, logicalY);
 
         // ===== 文本注入（WM_CHAR 直注，与驱动无关）=====
         Task InjectTextAsync(IntPtr hwnd, string text, int delayMs, CancellationToken ct);

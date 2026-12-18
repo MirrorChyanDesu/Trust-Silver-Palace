@@ -36,18 +36,24 @@ namespace TrustSP.Services
         public InputDriveType CurrentDrive => InputDriveTypeExtensions.Parse(_configService.Load().MouseDriveType);
 
         // ==================== 鼠标 ====================
+        // 坐标约定见 IInputRouter：不带 Client 的方法接收 1080P 逻辑坐标，并在这里统一换算成
+        // 窗口真实坐标；带 Client 的方法接收窗口真实坐标且不换算。
+        // 换算只写在这一处：模块在 1080P 标准帧上识别到什么坐标就传什么，不必各自关心分辨率。
 
-        public (int Px, int Py) ClickLogical(IntPtr hwnd, int logicalX, int logicalY, bool isLeft = true)
+        public (int Px, int Py) Click(IntPtr hwnd, int logicalX, int logicalY, bool isLeft = true)
+            => ClickWith(CurrentDrive, hwnd, logicalX, logicalY, isLeft);
+
+        public void ClickClient(IntPtr hwnd, int clientX, int clientY, bool isLeft = true)
+            => ClickClientWith(CurrentDrive, hwnd, clientX, clientY, isLeft);
+
+        public (int Px, int Py) ClickWith(InputDriveType drive, IntPtr hwnd, int logicalX, int logicalY, bool isLeft = true)
         {
             var (px, py) = _mapper.LogicalToClient(hwnd, logicalX, logicalY);
-            Click(hwnd, px, py, isLeft);
+            ClickClientWith(drive, hwnd, px, py, isLeft);
             return (px, py);
         }
 
-        public void Click(IntPtr hwnd, int clientX, int clientY, bool isLeft = true)
-            => ClickWith(CurrentDrive, hwnd, clientX, clientY, isLeft);
-
-        public void ClickWith(InputDriveType drive, IntPtr hwnd, int clientX, int clientY, bool isLeft = true)
+        public void ClickClientWith(InputDriveType drive, IntPtr hwnd, int clientX, int clientY, bool isLeft = true)
         {
             if (hwnd == IntPtr.Zero) return;
 #if DEBUG
@@ -68,26 +74,22 @@ namespace TrustSP.Services
             }
         }
 
-        //带逻辑坐标的强制左键点击
-        public void ClickLogicalWith(InputDriveType drive, IntPtr hwnd, int logicalX, int logicalY, bool isLeft = true)
-        {
-            var (px, py) = _mapper.LogicalToClient(hwnd, logicalX, logicalY);
-            ClickWith(drive, hwnd, px, py, isLeft);
-        }
-
         // ==================== 中键（战斗锁定目标） ====================
 
-        public (int Px, int Py) MiddleClickLogical(IntPtr hwnd, int logicalX, int logicalY)
+        public (int Px, int Py) MiddleClick(IntPtr hwnd, int logicalX, int logicalY)
+            => MiddleClickWith(CurrentDrive, hwnd, logicalX, logicalY);
+
+        public void MiddleClickClient(IntPtr hwnd, int clientX, int clientY)
+            => MiddleClickClientWith(CurrentDrive, hwnd, clientX, clientY);
+
+        public (int Px, int Py) MiddleClickWith(InputDriveType drive, IntPtr hwnd, int logicalX, int logicalY)
         {
             var (px, py) = _mapper.LogicalToClient(hwnd, logicalX, logicalY);
-            MiddleClick(hwnd, px, py);
+            MiddleClickClientWith(drive, hwnd, px, py);
             return (px, py);
         }
 
-        public void MiddleClick(IntPtr hwnd, int clientX, int clientY)
-            => MiddleClickWith(CurrentDrive, hwnd, clientX, clientY);
-
-        public void MiddleClickWith(InputDriveType drive, IntPtr hwnd, int clientX, int clientY)
+        public void MiddleClickClientWith(InputDriveType drive, IntPtr hwnd, int clientX, int clientY)
         {
             if (hwnd == IntPtr.Zero) return;
 #if DEBUG
@@ -106,14 +108,6 @@ namespace TrustSP.Services
                     _nte.NteMiddleClick(hwnd, clientX, clientY);
                     break;
             }
-        }
-
-        // 带逻辑坐标的强制中键点击
-        public (int Px, int Py) MiddleClickLogicalWith(InputDriveType drive, IntPtr hwnd, int logicalX, int logicalY)
-        {
-            var (px, py) = _mapper.LogicalToClient(hwnd, logicalX, logicalY);
-            MiddleClickWith(drive, hwnd, px, py);
-            return (px, py);
         }
 
         // ====================   v1.4 鼠标按住（重击/蓄力） ====================
