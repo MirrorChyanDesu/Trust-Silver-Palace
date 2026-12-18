@@ -35,6 +35,7 @@ namespace TrustSP.ViewModels.Pages
         private readonly ILogService _log;
         private readonly IFileDialogService _fileDialogService;
         private readonly TaskLaneCoordinator _lane;
+        private readonly IWindowService _windowService;
 
         public ObservableCollection<SchedulerGroupDoc> Groups { get; } = new();
         public ObservableCollection<TaskRow> TaskRows { get; } = new();
@@ -53,12 +54,13 @@ namespace TrustSP.ViewModels.Pages
         private string _runStatusText = "空闲";
 
         public SchedulerViewModel(SchedulerService runner, ILogService log, IFileDialogService fileDialogService,
-            TaskLaneCoordinator lane)
+            TaskLaneCoordinator lane, IWindowService windowService)
         {
             _runner = runner;
             _log = log;
             _fileDialogService = fileDialogService;
             _lane = lane;
+            _windowService = windowService;
 
             _runner.OnRunningChanged += running =>
             {
@@ -98,7 +100,7 @@ namespace TrustSP.ViewModels.Pages
         private void Reload()
         {
             Groups.Clear();
-            foreach (var g in SchedulerGroupService.List())
+            foreach (var g in SchedulerGroupService.List(message => _log.LogWarning(message)))
                 Groups.Add(g);
             SelectedGroup = Groups.FirstOrDefault();
         }
@@ -404,7 +406,7 @@ namespace TrustSP.ViewModels.Pages
         {
             var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets", "Docs", "SchedulerUsageGuide.md");
             var md = File.Exists(path) ? File.ReadAllText(path) : "# 文档缺失\r\n" + path;
-            new DocViewerWindow("调度器使用指南", md).Show();
+            _windowService.ShowDocViewer("调度器使用指南", md);
         }
     }
 }

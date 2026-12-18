@@ -401,5 +401,29 @@ namespace TrustSP.Services.Implementations
             _autoFishingPreviewWindow = null;
             RestoreMainWindowFocus();
         }
+
+        public bool ShowMirrorDisclaimerDialog() => new MirrorDisclaimerWindow().ShowDialog() == true;
+
+        public string? ShowMirrorCdkInputDialog()
+        {
+            var dialog = new MirrorCdkInputDialog();
+            return dialog.ShowDialog() == true ? dialog.Cdk : null;
+        }
+
+        public void ShowDocViewer(string title, string content) => new DocViewerWindow(title, content).Show();
+
+        public void ShowDocViewerDialog(string title, string content)
+        {
+            var win = new DocViewerWindow(title, content);
+            // 主窗口已加载时作为其子窗口，保证弹在主窗口之上；托盘静默启动等场景下没有可用主窗口则独立居中
+            if (Application.Current?.MainWindow is { IsLoaded: true } owner)
+            {
+                win.Owner = owner;
+            }
+            win.ShowDialog();
+        }
+
+        public void ShowFontDownloadDialog(FontDownloadWindowViewModel viewModel, ILogService logService)
+            => new FontDownloadWindow(viewModel, logService).ShowDialog();
     }
 }

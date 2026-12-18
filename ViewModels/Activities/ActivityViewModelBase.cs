@@ -23,22 +23,26 @@ namespace TrustSP.ViewModels.Activities
         [ObservableProperty] private bool _isRunning;
         [ObservableProperty] private bool _dryRun;
 
-        protected ActivityViewModelBase(IActivityAutomation automation, ILogService log)
+        protected ActivityViewModelBase(IActivityAutomation automation, ILogService log, IDispatcherService dispatcher)
         {
             Automation = automation;
             Log = log;
+            Dispatcher = dispatcher;
             Automation.StatusChanged += OnStatusChanged;
             StatusText = ActivityStatusText.ToDisplay(automation.Status);
         }
 
+        /// <summary>界面线程入口。子类更新界面属性时用它，不要直接取 Application.Current。</summary>
+        protected readonly IDispatcherService Dispatcher;
+
         private void OnStatusChanged(ActivityStatus status, string message)
         {
             // 状态只更新徽章；日志由 Service 侧写进 ILogService
-            System.Windows.Application.Current?.Dispatcher.BeginInvoke(new Action(() =>
+            Dispatcher.BeginInvoke(() =>
             {
                 StatusText = ActivityStatusText.ToDisplay(status);
                 IsRunning = status == ActivityStatus.Running;
-            }));
+            });
         }
 
         /// <summary>子类把 dry-run 开关转发给自己的 Service。</summary>

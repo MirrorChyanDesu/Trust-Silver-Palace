@@ -231,7 +231,6 @@ namespace TrustSP.ViewModels.Pages
         private void UpdateScreenSource(BitmapSource bmp, long shotAtMs)
         {
             if (!PreviewDemand) return;
-            if (System.Windows.Application.Current == null || System.Windows.Application.Current.Dispatcher.HasShutdownStarted) return;
 
             _pendingPreviewShotAtMs = shotAtMs;
             Volatile.Write(ref _pendingPreviewFrame, bmp);
@@ -242,7 +241,8 @@ namespace TrustSP.ViewModels.Pages
 
         private void PostPendingPreview()
         {
-            System.Windows.Application.Current?.Dispatcher.BeginInvoke(DispatcherPriority.Render, new Action(ShowPendingPreview));
+            // 应用正在关闭时 DispatcherService 会直接放弃投递，所以不再需要在这里判断关闭状态
+            _dispatcherService.BeginInvoke(ShowPendingPreview, DispatcherPriority.Render);
         }
 
         /// <summary>UI 线程：把等待中的最新一帧上屏（等待期间来的新帧会覆盖旧帧，只显示最后一张）。</summary>
@@ -463,16 +463,8 @@ namespace TrustSP.ViewModels.Pages
                     content = await System.IO.File.ReadAllTextAsync(path);
                 }
 
-                // 切换到 UI 线程弹出独立的高颜值窗口
-                System.Windows.Application.Current?.Dispatcher.Invoke(() =>
-                {
-                    var win = new TrustSP.Views.Windows.DocViewerWindow(title, content);
-                    if (System.Windows.Application.Current?.MainWindow is { IsLoaded: true } owner)
-                    {
-                        win.Owner = owner;
-                    }
-                    win.ShowDialog();
-                });
+                // 文档窗口的创建、归属主窗口与弹出都在窗口服务里完成
+                _dispatcherService.Invoke(() => _windowService.ShowDocViewerDialog(title, content));
             }
             catch (Exception ex)
             {

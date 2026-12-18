@@ -1,6 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,15 +15,16 @@ namespace TrustSP.ViewModels.Pages.TaskModules
     {
         protected readonly ILogService _logService;
         protected readonly IConfigService _configService; // 配置服务上移到基类
+        protected readonly IDispatcherService _dispatcherService;
         protected readonly string _taskName;
 
         private CancellationTokenSource? _cts;
         private Task? _execTask;
 
-        // 互斥协调器（可选依赖：App 未注册时为 null，自动跳过清场）
-        // 服务定位器改构造注入，本阶段不动
-        private TaskLaneCoordinator? _coordinator;
-        private TaskLaneCoordinator? Coordinator => _coordinator ??= App.ServiceProvider?.GetService<TaskLaneCoordinator>();
+        // 互斥协调器：由构造函数注入，依赖关系在构造函数签名里一目了然。
+        // 允许为 null 是为了兼容没有注册协调器的宿主（如测试），此时自动跳过清场
+        private readonly TaskLaneCoordinator? _coordinator;
+        private TaskLaneCoordinator? Coordinator => _coordinator;
 
         // 配置绑定登记：绑定的配置实例 + 写回委托
         private readonly List<INotifyPropertyChanged> _boundConfigs = new();
@@ -35,10 +35,17 @@ namespace TrustSP.ViewModels.Pages.TaskModules
         [ObservableProperty]
         private bool _isRunning;
 
-        protected TaskModuleViewModelBase(ILogService logService, IConfigService configService, string taskName)
+        protected TaskModuleViewModelBase(
+            ILogService logService,
+            IConfigService configService,
+            IDispatcherService dispatcherService,
+            TaskLaneCoordinator? coordinator,
+            string taskName)
         {
             _logService = logService;
             _configService = configService;
+            _dispatcherService = dispatcherService;
+            _coordinator = coordinator;
             _taskName = taskName;
         }
 
@@ -140,8 +147,9 @@ namespace TrustSP.ViewModels.Pages.TaskModules
                     finally
                     {
                         TaskRuntimeRegistry.Unregister(this);
-                        // 真正的退出才切 UI
-                        System.Windows.Application.Current?.Dispatcher.Invoke(() => { IsRunning = false; });
+                        // 真正的退出才切 UI。经 IDispatcherService 投递：本类由此不再依赖 Application.Current，
+                        // 派生的全部任务模块都能在没有界面的环境里跑启动/停止流程
+                        _dispatcherService.Invoke(() => { IsRunning = false; });
                         cts.Dispose(); // 只释放自己的
                         if (ReferenceEquals(_cts, cts)) _cts = null; // 只清自己的
                     }
@@ -184,10 +192,9 @@ namespace TrustSP.ViewModels.Pages.TaskModules
         public bool TryStart()
         {
             if (IsRunning) return false;
-            var dispatcher = System.Windows.Application.Current?.Dispatcher;
-            if (dispatcher == null) return false;
-
-            return dispatcher.Invoke(() =>
+            // 守护恢复可能来自后台线程；必须在界面线程上串行化“判断是否在运行 → 启动”，
+            // 否则与用户点击启动并发时会起两个任务。返回值取决于界面线程上的判断结果
+            return _dispatcherService.Invoke(() =>
             {
                 if (IsRunning) return false;
                 try

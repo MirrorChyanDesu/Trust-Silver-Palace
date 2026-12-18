@@ -5,61 +5,81 @@ using TrustSP.Services.Interfaces;
 namespace TrustSP.Services.Implementations
 {
     /// <summary>
-    /// 调度器服务实现。
+    /// 界面线程调度服务。所有 ViewModel 切换到界面线程都应经过这里，
+    /// 这样 VM 不依赖 Application.Current，可以在没有 WPF 应用的环境里被测试。
     /// </summary>
     public class DispatcherService : IDispatcherService
     {
+        private readonly ILogService _log;
+
+        public DispatcherService(ILogService log)
+        {
+            _log = log;
+        }
+
         private static System.Windows.Threading.Dispatcher? Dispatcher => Application.Current?.Dispatcher;
 
-        public void Invoke(Action action)
+        public bool CheckAccess()
         {
             var d = Dispatcher;
-            // 如果应用程序正在关闭，或者 Dispatcher 已经关闭，直接返回，防止抛异常
-            if (d == null || d.HasShutdownStarted || d.HasShutdownFinished) return;
+            return d == null || d.CheckAccess();
+        }
+
+        public void Invoke(Action action) => Core(action, synchronous: true, System.Windows.Threading.DispatcherPriority.Normal);
+
+        public void BeginInvoke(Action action) => BeginInvoke(action, System.Windows.Threading.DispatcherPriority.Normal);
+
+        public void BeginInvoke(Action action, System.Windows.Threading.DispatcherPriority priority)
+            => Core(action, synchronous: false, priority);
+
+        public T? Invoke<T>(Func<T> func)
+        {
+            T? result = default;
+            Core(() => result = func(), synchronous: true, System.Windows.Threading.DispatcherPriority.Normal);
+            return result;
+        }
+
+        private void Core(Action action, bool synchronous, System.Windows.Threading.DispatcherPriority priority)
+        {
+            var d = Dispatcher;
+
+            // 没有界面应用（单元测试、无界面宿主）时直接在当前线程执行。
+            // 原先这里是“什么都不做”，被派发的业务逻辑会在测试里凭空消失，断言不到又查不出原因。
+            if (d == null)
+            {
+                RunSafely(action);
+                return;
+            }
+
+            // 应用正在关闭时界面线程已不再处理队列，此时再投递只会抛异常或永远不执行，直接放弃
+            if (d.HasShutdownStarted || d.HasShutdownFinished) return;
 
             if (d.CheckAccess())
             {
-                action();
+                RunSafely(action);
+                return;
             }
-            else
+
+            try
             {
-                try
-                {
-                    d.Invoke(action);
-                }
-                catch (TaskCanceledException)
-                {
-                    // 忽略：通常发生在程序关闭时，UI线程已停止响应同步调用
-                }
-                catch (OperationCanceledException)
-                {
-                    // 忽略：同上
-                }
-                catch (Exception)
-                {
-                    // 忽略其他在关闭阶段可能出现的异常
-                }
+                if (synchronous) d.Invoke(action); else d.BeginInvoke(action, priority);
+            }
+            catch (TaskCanceledException) { }
+            catch (OperationCanceledException) { }
+            // 只放过“应用正在关闭”导致的取消；业务代码自身抛出的异常必须落日志，
+            // 原先这里 catch (Exception) {} 会把它一并吞掉，界面某个功能坏了却查不到任何线索
+            catch (Exception ex)
+            {
+                _log.LogError($"[界面线程] 同步执行界面操作时出错：{ex.GetType().Name}: {ex.Message}");
             }
         }
 
-        public void BeginInvoke(Action action)
+        // 界面线程上的回调抛异常会直接冒泡成未处理的界面异常并中断整个应用，
+        // 这里兜住并记录，保证一个功能出错不影响其它功能继续运行
+        private void RunSafely(Action action)
         {
-            var d = Dispatcher;
-            if (d == null || d.HasShutdownStarted || d.HasShutdownFinished) return;
-
-            if (d.CheckAccess())
-            {
-                action();
-            }
-            else
-            {
-                try
-                {
-                    d.BeginInvoke(action);
-                }
-                catch (TaskCanceledException) { }
-                catch (Exception) { }
-            }
+            try { action(); }
+            catch (Exception ex) { _log.LogError($"[界面线程] 界面操作出错：{ex.GetType().Name}: {ex.Message}"); }
         }
     }
 }

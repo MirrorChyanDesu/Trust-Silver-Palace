@@ -85,10 +85,10 @@ namespace TrustSP.ViewModels.Pages.TaskModules
         public AutoMusicConfig Config { get; }
         public AutoMusicRoiViewModel RoiVm { get; }
 
-        public AutoMusicViewModel(
+        public AutoMusicViewModel(IDispatcherService dispatcherService, TaskLaneCoordinator laneCoordinator, 
             IConfigService configService, ILogService logService, IGameService gameService,
             IWindowService windowService, IInputRouter router, AutomationService automationService, IDialogService dialogService)
-             : base(logService, configService, "自动音游")
+             : base(logService, configService, dispatcherService, laneCoordinator, "自动音游")
         {
             _gameService = gameService; _windowService = windowService;
             _router = router; _automationService = automationService; _dialogService = dialogService;
@@ -160,7 +160,7 @@ namespace TrustSP.ViewModels.Pages.TaskModules
         {
             if (_debugVm == null)
             {
-                _debugVm = new AutoMusicDebugWindowViewModel();
+                _debugVm = new AutoMusicDebugWindowViewModel(_dispatcherService);
                 _debugVm.DebugWindowClosed += (s, e) => StopDebugPreview();
                 _debugVm.Owner = this;
             }

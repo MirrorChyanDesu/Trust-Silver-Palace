@@ -5,6 +5,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using TrustSP.Services.Interfaces;
 
 namespace TrustSP.ViewModels
 {
@@ -82,8 +83,13 @@ namespace TrustSP.ViewModels
         /// <summary>原图坐标 → 当前显示坐标的缩放系数。1:1 瓦片模式 = 1（原生像素），缩略图 = 26112/2048。</summary>
         private double FullToCurrent => IsOneToOne ? 1.0 : FullMapSize / _currentDecodeWidth;
 
-        public MapMatchDebugWindowViewModel()
+        private readonly IDispatcherService _dispatcher;
+
+        // 调度服务由创建它的页面 VM 传入：本类不经过依赖容器创建，
+        // 所以界面线程的入口必须显式给，而不是自己去拿 Application.Current
+        public MapMatchDebugWindowViewModel(IDispatcherService dispatcher)
         {
+            _dispatcher = dispatcher;
             _ = LoadPreviewAsync();
         }
 
@@ -191,12 +197,12 @@ namespace TrustSP.ViewModels
                 if (Math.Sqrt(dx * dx + dy * dy) >= 5)
                 {
                     double angle = Math.Atan2(dy, dx) * 180.0 / Math.PI;
-                    System.Windows.Application.Current?.Dispatcher.BeginInvoke(() => MarkerAngle = angle);
+                    _dispatcher.BeginInvoke(() => MarkerAngle = angle);
                 }
             }
             _fullMarkerX = x;
             _fullMarkerY = y;
-            System.Windows.Application.Current?.Dispatcher.BeginInvoke(() =>
+            _dispatcher.BeginInvoke(() =>
             {
                 RecalcMarker();
                 string mode = IsOneToOne ? "1:1 原生" : $"{_currentDecodeWidth}²";
@@ -206,7 +212,7 @@ namespace TrustSP.ViewModels
 
         public void ClearMarker()
         {
-            System.Windows.Application.Current?.Dispatcher.BeginInvoke(() =>
+            _dispatcher.BeginInvoke(() =>
             {
                 IsMarkerVisible = false;
                 StatusText = "特征不足，匹配失败";

@@ -14,7 +14,7 @@ namespace TrustSP.Services.Implementations
     {
         private readonly HttpClient _httpClient;
         //  redeem-codes.json
-        private const string CodesJsonUrl = "https://raw.githubusercontent.com/TrustSP/TrustSP/main/redeem-codes.json";
+        private const string CodesJsonUrl = "https://raw.githubusercontent.com/TrustNTE/Trust-Silver-Palace/main/redeem-codes.json";
         private static readonly JsonSerializerOptions _jsonOptions = new() { PropertyNameCaseInsensitive = true };
 
         public RedeemCodeService(HttpClient httpClient)

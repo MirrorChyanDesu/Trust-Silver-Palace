@@ -18,6 +18,7 @@ namespace TrustSP.ViewModels.Dps
     public sealed class DpsWindowViewModel : ObservableObject, IDisposable
     {
         private readonly IDpsCoreService _core;
+        private readonly IDispatcherService _dispatcherService;
 
         private object? _currentView;
         private object? _settingsReturn;   // 设置页：记录"从哪个页面进来的"
@@ -41,9 +42,11 @@ namespace TrustSP.ViewModels.Dps
             DpsRiskViewModel risk,
             DpsDashboardViewModel dashboard,
             DpsCharacterDetailViewModel detail,
-            DpsSettingsViewModel settings)
+            DpsSettingsViewModel settings,
+            IDispatcherService dispatcherService)
         {
             _core = core;
+            _dispatcherService = dispatcherService;
             Risk = risk;
             Dashboard = dashboard;
             Detail = detail;
@@ -53,10 +56,10 @@ namespace TrustSP.ViewModels.Dps
             CurrentView = Risk;
 
             // 风险页启动成功 → 主面板
-            Risk.CaptureStarted += () => DpsDispatcher.Run(() => CurrentView = Dashboard);
+            Risk.CaptureStarted += () => DpsDispatcher.Run(_dispatcherService, () => CurrentView = Dashboard);
 
             // 榜单点击角色 → 详情（不记录返回目标，详情的返回规则是固定的）
-            Dashboard.CharacterSelected += charId => DpsDispatcher.Run(() =>
+            Dashboard.CharacterSelected += charId => DpsDispatcher.Run(_dispatcherService, () =>
             {
                 Detail.Load(charId);
                 CurrentView = Detail;
@@ -67,8 +70,8 @@ namespace TrustSP.ViewModels.Dps
             Dashboard.ClearRequested += () => _ = ClearEngineBattleAsync();
 
             // 覆盖层返回
-            Detail.CloseRequested += () => DpsDispatcher.Run(CloseDetail);
-            Settings.CloseRequested += () => DpsDispatcher.Run(CloseSettings);
+            Detail.CloseRequested += () => DpsDispatcher.Run(_dispatcherService, CloseDetail);
+            Settings.CloseRequested += () => DpsDispatcher.Run(_dispatcherService, CloseSettings);
 
             // 引擎状态兜底（异常停止时弹回风险页）
             _core.CaptureStatusReceived += OnCaptureStatusReceived;
@@ -86,7 +89,7 @@ namespace TrustSP.ViewModels.Dps
         public void OnWindowClosed()
         {
             _ = StopCoreAsync();
-            DpsDispatcher.Run(() =>
+            DpsDispatcher.Run(_dispatcherService, () =>
             {
                 _settingsReturn = null;
                 CurrentView = Risk;
@@ -122,7 +125,7 @@ namespace TrustSP.ViewModels.Dps
 
         private void OnCaptureStatusReceived(DpsCaptureStatusDto status)
         {
-            DpsDispatcher.Run(() =>
+            DpsDispatcher.Run(_dispatcherService, () =>
             {
                 var s = status.Status ?? string.Empty;
 

@@ -22,6 +22,7 @@ namespace TrustSP.ViewModels.Pages
 
         private readonly ScriptEngineService _jsEngine;
         private readonly ILogService _log;
+        private readonly IDispatcherService _dispatcherService;
 
         public ObservableCollection<string> Files { get; } = new();
 
@@ -31,10 +32,11 @@ namespace TrustSP.ViewModels.Pages
         [ObservableProperty] private string _title = "未选择文件";
         [ObservableProperty] private bool _isScriptRunning;   //    运行状态：驱动停止按钮亮/灰
 
-        public JsScriptViewModel(ScriptEngineService jsEngine, ILogService log)
+        public JsScriptViewModel(ScriptEngineService jsEngine, ILogService log, IDispatcherService dispatcherService)
         {
             _jsEngine = jsEngine;
             _log = log;
+            _dispatcherService = dispatcherService;
             _jsEngine.OnJsLog += (level, msg) => Append($"[{DateTime.Now:HH:mm:ss}] [{level}] {msg}");
             Refresh();
         }
@@ -53,8 +55,8 @@ namespace TrustSP.ViewModels.Pages
         private void Append(string line)
         {
             void Apply() => ConsoleText += line + Environment.NewLine;
-            var d = Application.Current?.Dispatcher;
-            if (d == null || d.CheckAccess()) Apply(); else d.BeginInvoke(Apply);
+            // 已在界面线程就直接写，避免日志多时每行都排一次队；否则异步投递，不阻塞脚本线程
+            if (_dispatcherService.CheckAccess()) Apply(); else _dispatcherService.BeginInvoke(Apply);
         }
 
         [RelayCommand]

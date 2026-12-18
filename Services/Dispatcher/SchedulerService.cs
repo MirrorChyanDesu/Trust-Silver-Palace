@@ -36,27 +36,40 @@ namespace TrustSP.Services
         /// <summary>键鼠宏目录（Data\Macros），与录制页共用。</summary>
         public static string MacrosDir => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "Macros");
 
-        public static IReadOnlyList<SchedulerGroupDoc> List() =>
+        /// <param name="onSkipped">
+        /// 有分组文件读不出来时回调文件名与原因。读不出来的文件会被改名备份并跳过，
+        /// 不回调的话用户只会看到自己的调度组“凭空消失”，却不知道为什么、也不知道怎么找回。
+        /// </param>
+        public static IReadOnlyList<SchedulerGroupDoc> List(Action<string>? onSkipped = null) =>
             Directory.Exists(Dir)
                 ? Directory.GetFiles(Dir, "*.json")
-                    .Select(LoadFromFile).Where(d => d != null).Cast<SchedulerGroupDoc>()
+                    .Select(p => LoadFromFile(p, onSkipped)).Where(d => d != null).Cast<SchedulerGroupDoc>()
                     .OrderBy(d => d.Name).ToList()
                 : new List<SchedulerGroupDoc>();
 
-        private static SchedulerGroupDoc? LoadFromFile(string path)
+        private static SchedulerGroupDoc? LoadFromFile(string path, Action<string>? onSkipped = null)
         {
             try
             {
                 var doc = JsonSerializer.Deserialize<SchedulerGroupDoc>(File.ReadAllText(path));
                 if (doc is { Schema: 1 }) return doc;
-                try { File.Copy(path, path + ".bak", true); } catch { }
+                BackupAndReport(path, "版本号不是当前支持的 1", onSkipped);
                 return null;
             }
-            catch
+            catch (Exception ex)
             {
-                try { File.Copy(path, path + ".bak", true); } catch { }
+                BackupAndReport(path, ex.Message, onSkipped);
                 return null;
             }
+        }
+
+        // 备份失败本身不能再抛：枚举分组是启动路径，一个坏文件不能连累其它分组都加载不出来
+        private static void BackupAndReport(string path, string reason, Action<string>? onSkipped)
+        {
+            string? backupPath = null;
+            try { backupPath = path + ".corrupt"; File.Move(path, backupPath, true); }
+            catch { backupPath = null; }
+            onSkipped?.Invoke($"调度组文件「{Path.GetFileName(path)}」无法读取（{reason}），已跳过。原文件备份在：{(backupPath != null ? Path.GetFileName(backupPath) : "原位置（备份失败）")}");
         }
 
         public static void Save(SchedulerGroupDoc doc)

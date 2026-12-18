@@ -25,6 +25,7 @@ namespace TrustSP.ViewModels.Pages
         private readonly ILogService _logService;
         private readonly IPositionService _positionService;
         private readonly IHeadingService _headingService;
+        private readonly IDispatcherService _dispatcherService;
         private MapMatchDebugWindowViewModel? _positionMapVm;
         private MinimapPreviewWindowViewModel? _minimapPreviewVm;
 
@@ -64,7 +65,8 @@ namespace TrustSP.ViewModels.Pages
             IMapMatchService mapMatchService,
             ILogService logService,
             IPositionService positionService,
-            IHeadingService headingService)
+            IHeadingService headingService,
+            IDispatcherService dispatcherService)
         {
             _configService = configService;
             _windowService = windowService;
@@ -73,6 +75,7 @@ namespace TrustSP.ViewModels.Pages
             _logService = logService;
             _positionService = positionService;
             _headingService = headingService;
+            _dispatcherService = dispatcherService;
             Config = _configService.Load();
             _automationService.OnRunningStateChanged += OnAutomationRunningStateChanged;
             _positionService.PositionChanged += OnPositionChanged;
@@ -84,18 +87,18 @@ namespace TrustSP.ViewModels.Pages
         // ========= 抓包定位（不变） =========
         private void OnPositionStatus(string text)
         {
-            System.Windows.Application.Current?.Dispatcher.BeginInvoke(() => PositionStatus = text);
+            _dispatcherService.BeginInvoke(() => PositionStatus = text);
         }
 
         private void OnPositionChanged(PositionSample sample)
         {
-            System.Windows.Application.Current?.Dispatcher.BeginInvoke(() =>
+            _dispatcherService.BeginInvoke(() =>
             {
                 PositionCoordinates = $"X: {sample.X:F0}, Y: {sample.Y:F0}, Z: {sample.Z:F0}";
                 PositionStatus = $"已定位 · {sample.AreaName} · w={sample.Width} · 帧 {_positionService.FrameCount}";
                 if (_positionMapVm == null)
                 {
-                    _positionMapVm = new MapMatchDebugWindowViewModel();
+                    _positionMapVm = new MapMatchDebugWindowViewModel(_dispatcherService);
                     _windowService.ShowMapMatchDebugWindow(_positionMapVm);
                 }
                 _positionMapVm.UpdateMarker(sample.MapPx, sample.MapPy);
@@ -131,7 +134,7 @@ namespace TrustSP.ViewModels.Pages
         [RelayCommand]
         private void OpenPositionMap()
         {
-            _positionMapVm ??= new MapMatchDebugWindowViewModel();
+            _positionMapVm ??= new MapMatchDebugWindowViewModel(_dispatcherService);
             _windowService.ShowMapMatchDebugWindow(_positionMapVm);
             var latest = _positionService.Latest;
             if (latest != null)
@@ -141,7 +144,7 @@ namespace TrustSP.ViewModels.Pages
         // ========= 小地图朝向 =========
         private void OnHeadingChanged(HeadingResult r)
         {
-            System.Windows.Application.Current?.Dispatcher.BeginInvoke(() =>
+            _dispatcherService.BeginInvoke(() =>
             {
                 HeadingDegreesText = $"{r.HeadingDegrees:F1}°";
                 HeadingConfidenceText = $"置信度 {r.Confidence:F2}";
@@ -182,7 +185,7 @@ namespace TrustSP.ViewModels.Pages
 
         private void OnHeadingStatus(string text)
         {
-            System.Windows.Application.Current?.Dispatcher.BeginInvoke(() => HeadingStatus = text);
+            _dispatcherService.BeginInvoke(() => HeadingStatus = text);
         }
 
         partial void OnIsHeadingDetectionEnabledChanged(bool value)
@@ -231,7 +234,7 @@ namespace TrustSP.ViewModels.Pages
             }
 
             // 打开预览窗口窗口并置实时模式。
-            _minimapPreviewVm ??= new MinimapPreviewWindowViewModel();
+            _minimapPreviewVm ??= new MinimapPreviewWindowViewModel(_dispatcherService);
             _minimapPreviewVm.IsLivePreview = true;
             _windowService.ShowMinimapPreviewWindow(_minimapPreviewVm);
 
@@ -272,7 +275,7 @@ namespace TrustSP.ViewModels.Pages
         {
             if (!isRunning && IsHeadingDetectionEnabled)
             {
-                System.Windows.Application.Current?.Dispatcher.Invoke(() => { IsHeadingDetectionEnabled = false; });
+                _dispatcherService.Invoke(() => { IsHeadingDetectionEnabled = false; });
             }
         }
 
@@ -308,7 +311,7 @@ namespace TrustSP.ViewModels.Pages
                 HeadingStatus = "失败: 取值区越界，请检查圆心/半径";
                 return;
             }
-            _minimapPreviewVm ??= new MinimapPreviewWindowViewModel();
+            _minimapPreviewVm ??= new MinimapPreviewWindowViewModel(_dispatcherService);
             _minimapPreviewVm.UpdateSample(sample, $"圆心 ({cfg.MinimapCenterX},{cfg.MinimapCenterY})｜半径 {cfg.MinimapRadius}｜尺寸 {sample.Width}x{sample.Height}｜缩放 {cfg.PreviewZoom}x", cfg.PreviewZoom);
             _windowService.ShowMinimapPreviewWindow(_minimapPreviewVm);
             HeadingStatus = "已取值（详见预览窗口）";

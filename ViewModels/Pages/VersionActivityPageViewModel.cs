@@ -113,7 +113,7 @@ namespace TrustSP.ViewModels.Pages
                     !string.IsNullOrWhiteSpace(info.Route)
                     && RouteViewTypes.ContainsKey(info.Route);
 
-                var item = new VersionActivityItemViewModel(info, detailEnabled, _stateService, _logService);
+                var item = new VersionActivityItemViewModel(info, detailEnabled, _stateService, _logService, _spearFishRunner);
 
                 // 行内展开内容：DI 解析视图（自带 DataContext），替代旧详情页
                 if (detailEnabled)

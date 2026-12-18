@@ -1,6 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 using TrustSP.Models.TaskConfigs;
+using TrustSP.Services;
 using TrustSP.Services.Interfaces;
 
 namespace TrustSP.ViewModels.Pages.TaskModules
@@ -9,8 +10,8 @@ namespace TrustSP.ViewModels.Pages.TaskModules
     {
         public AutoPawConfig Config { get; }
 
-        public AutoPawViewModel(IConfigService configService, ILogService logService)
-            : base(logService, configService, "自动粉爪")
+        public AutoPawViewModel(IDispatcherService dispatcherService, TaskLaneCoordinator laneCoordinator, IConfigService configService, ILogService logService)
+            : base(logService, configService, dispatcherService, laneCoordinator, "自动粉爪")
         {
             Config = BindConfig(c => c.Paw, (main, cfg) => main.Paw = cfg);
         }

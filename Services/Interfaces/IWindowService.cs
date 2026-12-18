@@ -52,5 +52,23 @@ namespace TrustSP.Services.Interfaces
 
         Window? ShowAutoFishingPreviewWindow(AutoFishingPreviewViewModel viewModel);
         void CloseAutoFishingPreviewWindow();
+
+        // ===== 以下四项原先由 ViewModel 直接 new 窗口：窗口类型一改，VM 就要跟着改构造参数，
+        //       而且 VM 一旦弹出真窗口就无法在无界面环境下测试。现统一收口到这里 =====
+
+        /// <summary>弹出 Mirror酱 免责声明。用户同意返回 true。</summary>
+        bool ShowMirrorDisclaimerDialog();
+
+        /// <summary>弹出 Mirror酱 CDK 输入框。返回用户输入的 CDK，取消返回 null。</summary>
+        string? ShowMirrorCdkInputDialog();
+
+        /// <summary>非模态打开文档阅读窗口（主窗口仍可操作，适合“边看文档边操作”的场景）。</summary>
+        void ShowDocViewer(string title, string content);
+
+        /// <summary>模态打开文档阅读窗口（关闭后调用方才继续执行）。</summary>
+        void ShowDocViewerDialog(string title, string content);
+
+        /// <summary>模态打开字体下载窗口。下载进度由窗口自行写入日志服务。</summary>
+        void ShowFontDownloadDialog(FontDownloadWindowViewModel viewModel, ILogService logService);
     }
 }

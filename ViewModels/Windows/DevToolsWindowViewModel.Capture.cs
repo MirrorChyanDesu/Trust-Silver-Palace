@@ -162,12 +162,13 @@ namespace TrustSP.ViewModels
         [RelayCommand]
         private void BrowseAutoSavePath()
         {
+            // 目录不存在时由对话框服务回退到系统“图片”目录，这里不必再判断
             string initial;
             try { initial = CurrentImageDir; }
-            catch { initial = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures); }
-            using var dlg = new System.Windows.Forms.FolderBrowserDialog { Description = "选择截图自动保存目录", ShowNewFolderButton = true, SelectedPath = initial };
-            if (dlg.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-                AutoSavePath = dlg.SelectedPath;
+            catch { initial = string.Empty; }
+            string? picked = _fileDialogs.PickFolder("选择截图自动保存目录", initial);
+            if (picked != null)
+                AutoSavePath = picked;
         }
 
         // ============ 手动保存 ============

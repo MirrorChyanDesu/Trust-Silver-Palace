@@ -3,6 +3,7 @@ using OpenCvSharp;
 using System;
 using System.Windows.Media;
 using TrustSP.Helpers;
+using TrustSP.Services.Interfaces;
 
 namespace TrustSP.ViewModels.Windows
 {
@@ -24,6 +25,14 @@ namespace TrustSP.ViewModels.Windows
         /// <summary>窗口是否打开（由 WindowService 在 Show/Closed 时维护；实时推送据此判断是否继续）。</summary>
         public bool IsWindowOpen { get; set; }
 
+        private readonly IDispatcherService _dispatcher;
+
+        // 调度服务由创建它的页面 VM 传入：本类不经过依赖容器创建，不能自己去拿 Application.Current
+        public MinimapPreviewWindowViewModel(IDispatcherService dispatcher)
+        {
+            _dispatcher = dispatcher;
+        }
+
         /// <summary>
         /// 更新预览图与状态信息。
         /// Mat→BitmapSource 转换在调用线程同步完成（BitmapSource 已 Freeze），避免 sample 被调用方释放后仍被 UI 线程读取。
@@ -40,7 +49,7 @@ namespace TrustSP.ViewModels.Windows
             }
 
             var bitmap = ImageHelper.MatToBitmapSource(sample);
-            System.Windows.Application.Current?.Dispatcher.BeginInvoke(() =>
+            _dispatcher.BeginInvoke(() =>
             {
                 MinimapImage = bitmap;
                 StatusText = info;

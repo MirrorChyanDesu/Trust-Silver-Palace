@@ -2,6 +2,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using TrustSP.Models.TaskConfigs;
 using TrustSP.Services.Dungeon;
+using TrustSP.Services;
 using TrustSP.Services.Interfaces;
 using TrustSP.ViewModels.Pages.TaskModules;
 
@@ -15,8 +16,8 @@ namespace TrustSP.ViewModels.Pages.DungeonModules
 
         private readonly AbilityMaterialDungeonFlow _flow;
 
-        public AbilityMaterialDungeonViewModel(IConfigService configService, ILogService logService, AbilityMaterialDungeonFlow flow)
-            : base(logService, configService, "异能升级材料")
+        public AbilityMaterialDungeonViewModel(IDispatcherService dispatcherService, TaskLaneCoordinator laneCoordinator, IConfigService configService, ILogService logService, AbilityMaterialDungeonFlow flow)
+            : base(logService, configService, dispatcherService, laneCoordinator, "异能升级材料")
         {
             Config = BindConfig(c => c.Dungeon, (main, cfg) => main.Dungeon = cfg);
             _flow = flow;

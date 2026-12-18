@@ -17,7 +17,7 @@ namespace TrustSP.Services
     {
         private readonly HttpClient _httpClient;
         private readonly IConfigService _configService;
-        private const string NoticeUrl = "https://raw.githubusercontent.com/TrustSP/TrustSP/main/notice.json";
+        private const string NoticeUrl = "https://raw.githubusercontent.com/TrustNTE/Trust-Silver-Palace/main/notice.json";
 
         // 更新器哈希不再写死在源码里：CI 先编更新器、算哈希，再把哈希作为编译参数
         // (-p:UpdaterSha256) 注入程序集元数据。见 GetPinnedUpdaterHash()。

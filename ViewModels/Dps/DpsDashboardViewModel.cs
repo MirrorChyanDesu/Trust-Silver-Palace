@@ -16,6 +16,7 @@ namespace TrustSP.ViewModels.Dps
     {
         private readonly IDpsCoreService _core;
         private readonly DpsSettingsViewModel _settings;
+        private readonly IDispatcherService _dispatcherService;
 
         private DpsBattleSummaryDto? _lastSummary;
 
@@ -130,10 +131,11 @@ namespace TrustSP.ViewModels.Dps
         }
 
 
-        public DpsDashboardViewModel(IDpsCoreService core, DpsSettingsViewModel settings)
+        public DpsDashboardViewModel(IDpsCoreService core, DpsSettingsViewModel settings, IDispatcherService dispatcherService)
         {
             _core = core;
             _settings = settings;
+            _dispatcherService = dispatcherService;
 
             OpenDetailCommand = new RelayCommand<DpsCharacterRowVm>(
                 row => { if (row != null) CharacterSelected?.Invoke(row.CharId); });
@@ -148,18 +150,18 @@ namespace TrustSP.ViewModels.Dps
 
         private void OnSummaryReceived(DpsBattleSummaryDto dto)
         {
-            DpsDispatcher.Run(() => Rebuild(dto));
+            DpsDispatcher.Run(_dispatcherService, () => Rebuild(dto));
         }
 
         private void OnCaptureStatusReceived(DpsCaptureStatusDto status)
         {
-            DpsDispatcher.Run(() => ApplyStatus(status));
+            DpsDispatcher.Run(_dispatcherService, () => ApplyStatus(status));
         }
 
         private void OnDisplayChanged()
         {
             // 显示单位切换后按当前单位重排所有数字
-            DpsDispatcher.Run(() => { if (_lastSummary != null) Rebuild(_lastSummary); });
+            DpsDispatcher.Run(_dispatcherService, () => { if (_lastSummary != null) Rebuild(_lastSummary); });
         }
 
         private void Rebuild(DpsBattleSummaryDto dto)

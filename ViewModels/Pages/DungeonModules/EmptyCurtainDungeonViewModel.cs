@@ -2,6 +2,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using TrustSP.Models.TaskConfigs;
 using TrustSP.Services.Dungeon;
+using TrustSP.Services;
 using TrustSP.Services.Interfaces;
 using TrustSP.ViewModels.Pages.TaskModules;
 
@@ -15,8 +16,8 @@ namespace TrustSP.ViewModels.Pages.DungeonModules
 
         private readonly EmptyCurtainDungeonFlow _flow;
 
-        public EmptyCurtainDungeonViewModel(IConfigService configService, ILogService logService, EmptyCurtainDungeonFlow flow)
-            : base(logService, configService, "空幕")
+        public EmptyCurtainDungeonViewModel(IDispatcherService dispatcherService, TaskLaneCoordinator laneCoordinator, IConfigService configService, ILogService logService, EmptyCurtainDungeonFlow flow)
+            : base(logService, configService, dispatcherService, laneCoordinator, "空幕")
         {
             Config = BindConfig(c => c.Dungeon, (main, cfg) => main.Dungeon = cfg);
             _flow = flow;

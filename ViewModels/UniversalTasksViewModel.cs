@@ -14,16 +14,16 @@ namespace TrustSP.ViewModels
     {
         public ObservableCollection<ActivityViewModelBase> ActivityCards { get; } = new();
 
-        public UniversalTasksViewModel(CoffeeWorkshopViewModel coffee, ILogService log)
+        public UniversalTasksViewModel(CoffeeWorkshopViewModel coffee, ILogService log, IDispatcherService dispatcher)
         {
             ActivityCards.Add(coffee);
             // 3 个占位活动：无外部依赖，直接构造，避免同类型多实例 DI 歧义
             ActivityCards.Add(new PlaceholderActivityViewModel(
-                new PlaceholderActivityService("RoyalRiding", "皇家骑术竞技赛", log), "皇家骑术竞技赛", log));
+                new PlaceholderActivityService("RoyalRiding", "皇家骑术竞技赛", log), "皇家骑术竞技赛", log, dispatcher));
             ActivityCards.Add(new PlaceholderActivityViewModel(
-                new PlaceholderActivityService("RedVineChess", "红藤秘弈", log), "红藤秘弈", log));
+                new PlaceholderActivityService("RedVineChess", "红藤秘弈", log), "红藤秘弈", log, dispatcher));
             ActivityCards.Add(new PlaceholderActivityViewModel(
-                new PlaceholderActivityService("HighRiskInvestigation", "侦破高危人员", log), "侦破高危人员", log));
+                new PlaceholderActivityService("HighRiskInvestigation", "侦破高危人员", log), "侦破高危人员", log, dispatcher));
         }
     }
 }

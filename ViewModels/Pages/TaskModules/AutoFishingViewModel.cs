@@ -27,7 +27,7 @@ namespace TrustSP.ViewModels.Pages.TaskModules
 
         public int TotalFishCount => Config.SCount + Config.ACount + Config.BCount;
 
-        public AutoFishingViewModel(
+        public AutoFishingViewModel(IDispatcherService dispatcherService, TaskLaneCoordinator laneCoordinator, 
             IConfigService configService,
             ILogService logService,
             AutomationService automationService,
@@ -37,7 +37,7 @@ namespace TrustSP.ViewModels.Pages.TaskModules
             IDialogService dialogService,
             FishingBarController barController,
             AutoFishingPreviewRenderer previewRenderer)
-            : base(logService, configService, "自动钓鱼")
+            : base(logService, configService, dispatcherService, laneCoordinator, "自动钓鱼")
         {
             _automationService = automationService;
             _windowService = windowService;
@@ -148,8 +148,7 @@ namespace TrustSP.ViewModels.Pages.TaskModules
                 onFishCountChanged: (_) => OnPropertyChanged(nameof(TotalFishCount)),
                 onExit: () =>
                 {
-                    System.Windows.Application.Current?.Dispatcher.BeginInvoke(
-                        () => _windowService.CloseAutoFishingPreviewWindow());
+                    _dispatcherService.BeginInvoke(() => _windowService.CloseAutoFishingPreviewWindow());
                 });
         }
 
@@ -161,10 +160,10 @@ namespace TrustSP.ViewModels.Pages.TaskModules
             _previewRenderer.Reset();
             if (_previewVm != null)
             {
-                System.Windows.Application.Current?.Dispatcher.BeginInvoke(new Action(() =>
+                _dispatcherService.BeginInvoke(() =>
                 {
                     try { _previewVm.PreviewImage = null; } catch { }
-                }));
+                });
             }
             base.Dispose();
         }

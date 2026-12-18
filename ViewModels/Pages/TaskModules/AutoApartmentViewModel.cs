@@ -1,10 +1,11 @@
-﻿using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Threading;
 using System.Threading.Tasks;
 using TrustSP.Models.TaskConfigs;
+using TrustSP.Services;
 using TrustSP.Services.Interfaces;
 
 namespace TrustSP.ViewModels.Pages.TaskModules
@@ -13,7 +14,7 @@ namespace TrustSP.ViewModels.Pages.TaskModules
     {
         private const double StaminaWarningCooldownSeconds = 1.5;
 
-        private readonly IDispatcherService _dispatcherService;
+        // 界面线程调度服务由基类 TaskModuleViewModelBase 统一持有，这里不再重复声明
         private readonly IDialogService _dialogService;
         private DateTime _lastStaminaWarningTime = DateTime.MinValue;
 
@@ -31,10 +32,10 @@ namespace TrustSP.ViewModels.Pages.TaskModules
             IConfigService configService,
             ILogService logService,
             IDispatcherService dispatcherService,
-            IDialogService dialogService)
-            : base(logService, configService, "自动公寓")
+            IDialogService dialogService,
+            TaskLaneCoordinator laneCoordinator)
+            : base(logService, configService, dispatcherService, laneCoordinator, "自动公寓")
         {
-            _dispatcherService = dispatcherService;
             _dialogService = dialogService;
             Config = BindConfig(c => c.Apartment, (main, cfg) => main.Apartment = cfg);
         }

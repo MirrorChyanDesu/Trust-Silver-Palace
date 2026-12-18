@@ -169,22 +169,16 @@ namespace TrustSP.ViewModels.Pages
         [RelayCommand]
         private void PickColor(string colorPropertyName)
         {
-            using var dialog = new ColorDialog();
-            dialog.FullOpen = true;
+            string currentHex;
+            try { currentHex = GetColorPropertyValue(colorPropertyName); }
+            catch { currentHex = "#FFFFFF"; }
 
-            try
-            {
-                var currentHex = GetColorPropertyValue(colorPropertyName);
-                dialog.Color = System.Drawing.ColorTranslator.FromHtml(currentHex);
-            }
-            catch { }
+            // 取色对话框在服务里弹出；VM 只拿到结果，取消时不改任何配置
+            string? hex = _fileDialogService.PickColor(currentHex);
+            if (hex == null) return;
 
-            if (dialog.ShowDialog() == DialogResult.OK)
-            {
-                string hex = $"#{dialog.Color.R:X2}{dialog.Color.G:X2}{dialog.Color.B:X2}";
-                SetColorPropertyValue(colorPropertyName, hex);
-                OnLogColorChanged();
-            }
+            SetColorPropertyValue(colorPropertyName, hex);
+            OnLogColorChanged();
         }
 
         private string GetColorPropertyValue(string propName)

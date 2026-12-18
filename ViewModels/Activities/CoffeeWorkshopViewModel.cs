@@ -24,8 +24,8 @@ namespace TrustSP.ViewModels
         /// <summary>已完成挑战次数（统计展示）。</summary>
         [ObservableProperty] private int _runCount;
 
-        public CoffeeWorkshopViewModel(WorkshopAutomationService workshop, ILogService log)
-            : base(workshop, log)
+        public CoffeeWorkshopViewModel(WorkshopAutomationService workshop, ILogService log, IDispatcherService dispatcher)
+            : base(workshop, log, dispatcher)
         {
             _workshop = workshop;
             _workshop.AutoClaimReward = AutoClaimReward;
@@ -37,9 +37,7 @@ namespace TrustSP.ViewModels
 
         private void HandleServiceRunCountChanged(int value)
         {
-            var app = System.Windows.Application.Current;
-            if (app == null) { RunCount = value; return; }
-            app.Dispatcher.BeginInvoke(new Action(() => RunCount = value));
+            Dispatcher.BeginInvoke(() => RunCount = value);
         }
 
         partial void OnAutoClaimRewardChanged(bool value) => _workshop.AutoClaimReward = value;

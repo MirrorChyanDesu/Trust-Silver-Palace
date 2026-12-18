@@ -63,6 +63,7 @@ namespace TrustSP.ViewModels.Pages
         private readonly AutomationService _automationService;
         private readonly IDialogService _dialogService;
         private readonly IFileDialogService _fileDialogService;
+        private readonly IWindowService _windowService;
         private readonly IShellService _shellService;
         private readonly MacroPlayer _macroPlayer;
         private readonly ILogService _log;
@@ -186,6 +187,7 @@ namespace TrustSP.ViewModels.Pages
             AutomationService automationService,
             IDialogService dialogService,
             IFileDialogService fileDialogService,
+            IWindowService windowService,
             IShellService shellService,
             MacroPlayer macroPlayer,
             ILogService log,
@@ -206,6 +208,7 @@ namespace TrustSP.ViewModels.Pages
             _automationService = automationService;
             _dialogService = dialogService;
             _fileDialogService = fileDialogService;
+            _windowService = windowService;
             _shellService = shellService;
             _macroPlayer = macroPlayer;
             _log = log;
@@ -260,7 +263,7 @@ namespace TrustSP.ViewModels.Pages
         {
             var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets", "Docs", "RecordUsageGuide.md");
             var md = File.Exists(path) ? File.ReadAllText(path) : "# 文档缺失\r\n" + path;
-            new DocViewerWindow("宏录制使用指南", md).Show();
+            _windowService.ShowDocViewer("宏录制使用指南", md);
         }
 
         [RelayCommand]

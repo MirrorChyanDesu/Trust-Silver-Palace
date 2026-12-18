@@ -8,8 +8,8 @@ namespace TrustSP.ViewModels.Activities
     {
         public string DisplayName { get; }
 
-        public PlaceholderActivityViewModel(PlaceholderActivityService service, string displayName, ILogService log)
-            : base(service, log)
+        public PlaceholderActivityViewModel(PlaceholderActivityService service, string displayName, ILogService log, IDispatcherService dispatcher)
+            : base(service, log, dispatcher)
         {
             DisplayName = displayName;
         }

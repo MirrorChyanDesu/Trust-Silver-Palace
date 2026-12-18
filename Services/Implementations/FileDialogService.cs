@@ -1,3 +1,4 @@
+using System.Drawing;
 using Microsoft.Win32;
 using TrustSP.Services.Interfaces;
 
@@ -47,17 +48,47 @@ namespace TrustSP.Services.Implementations
             return dialog.FileName;
         }
 
-        public string? PickOpenFile(string filter, string? initialDir = null)
+        public string? PickOpenFile(string filter, string? initialDir = null, string? title = null)
         {
             var dialog = new OpenFileDialog
             {
                 Filter = filter,
             };
+            if (!string.IsNullOrEmpty(title)) dialog.Title = title;
             if (!string.IsNullOrEmpty(initialDir))
             {
                 dialog.InitialDirectory = initialDir;
             }
             return dialog.ShowDialog() == true ? dialog.FileName : null;
+        }
+
+        public string? PickFolder(string description, string? initialDir = null)
+        {
+            // 目录不存在时 FolderBrowserDialog 仍会显示一个无效的选中项，所以先校验再回退到系统“图片”目录
+            string selected = !string.IsNullOrEmpty(initialDir) && System.IO.Directory.Exists(initialDir)
+                ? initialDir
+                : Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
+
+            using var dialog = new System.Windows.Forms.FolderBrowserDialog
+            {
+                Description = description,
+                ShowNewFolderButton = true,
+                SelectedPath = selected,
+            };
+            return dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK ? dialog.SelectedPath : null;
+        }
+
+        public string? PickColor(string currentHex)
+        {
+            using var dialog = new System.Windows.Forms.ColorDialog { FullOpen = true };
+            try
+            {
+                dialog.Color = ColorTranslator.FromHtml(currentHex);
+            }
+            catch { }
+
+            if (dialog.ShowDialog() != System.Windows.Forms.DialogResult.OK) return null;
+            return $"#{dialog.Color.R:X2}{dialog.Color.G:X2}{dialog.Color.B:X2}";
         }
     }
 }

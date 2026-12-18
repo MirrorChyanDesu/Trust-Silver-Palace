@@ -139,7 +139,7 @@ namespace TrustSP.ViewModels
                     new UpdateOption { Trigger = UpdateTrigger.Auto, Channel = UpdateChannel.Stable });
                 if (result == null || !result.NeedPrompt) return;
 
-                var vm = new CheckUpdateWindowViewModel(result, _updateService, _configService, _dialogService);
+                var vm = new CheckUpdateWindowViewModel(result, _updateService, _configService, _dialogService, _windowService);
                 _windowService.ShowUpdateWindow(vm);
             }
             catch (Exception ex)
@@ -171,7 +171,8 @@ namespace TrustSP.ViewModels
                         result,
                         _updateService,
                         _configService,
-                        _dialogService);
+                        _dialogService,
+                        _windowService);
 
                     _windowService.ShowUpdateWindow(vm);
                 }

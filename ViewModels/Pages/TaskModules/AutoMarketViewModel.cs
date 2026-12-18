@@ -1,6 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 using TrustSP.Models.TaskConfigs;
+using TrustSP.Services;
 using TrustSP.Services.Interfaces;
 
 namespace TrustSP.ViewModels.Pages.TaskModules
@@ -9,8 +10,8 @@ namespace TrustSP.ViewModels.Pages.TaskModules
     {
         public AutoMarketConfig Config { get; }
 
-        public AutoMarketViewModel(IConfigService configService, ILogService logService)
-            : base(logService, configService, "福荫集市")
+        public AutoMarketViewModel(IDispatcherService dispatcherService, TaskLaneCoordinator laneCoordinator, IConfigService configService, ILogService logService)
+            : base(logService, configService, dispatcherService, laneCoordinator, "福荫集市")
         {
             Config = BindConfig(c => c.Market, (main, cfg) => main.Market = cfg);
         }

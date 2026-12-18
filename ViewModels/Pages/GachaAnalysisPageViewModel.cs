@@ -25,6 +25,7 @@ namespace TrustSP.ViewModels.Pages
         private readonly IGachaCaptureService _captureService;
         private readonly ILogService _logService;
         private readonly IDispatcherService _dispatcherService;
+        private readonly IFileDialogService _fileDialogService;
 
         private CancellationTokenSource? _sessionCts;
 
@@ -66,11 +67,13 @@ namespace TrustSP.ViewModels.Pages
         public GachaAnalysisPageViewModel(
             IGachaCaptureService captureService,
             ILogService logService,
-            IDispatcherService dispatcherService)
+            IDispatcherService dispatcherService,
+            IFileDialogService fileDialogService)
         {
             _captureService = captureService;
             _logService = logService;
             _dispatcherService = dispatcherService;
+            _fileDialogService = fileDialogService;
 
             // 服务事件全部经 IDispatcherService 切回 UI 线程（红线2）
             _captureService.EngineInfoChanged += info =>
@@ -248,12 +251,10 @@ namespace TrustSP.ViewModels.Pages
             }
             try
             {
-                var dialog = new Microsoft.Win32.SaveFileDialog
-                {
-                    Filter = "JSON|*.json",
-                    FileName = $"抽卡记录_{DateTime.Now:yyyyMMdd_HHmmss}.json"
-                };
-                if (dialog.ShowDialog() != true) return;
+                // 保存路径由对话框服务给出，取消时为 null；文件名同样带上导出时间，便于区分多次导出
+                string? exportPath = _fileDialogService.PickSaveFile(
+                    "JSON|*.json", $"抽卡记录_{DateTime.Now:yyyyMMdd_HHmmss}.json");
+                if (exportPath == null) return;
 
                 var payload = new
                 {
@@ -266,10 +267,10 @@ namespace TrustSP.ViewModels.Pages
                     },
                     nte = new { list = Records }
                 };
-                File.WriteAllText(dialog.FileName,
+                File.WriteAllText(exportPath,
                     JsonSerializer.Serialize(payload, new JsonSerializerOptions { WriteIndented = true }));
-                StatusText = $"已导出 {Records.Count} 条 → {dialog.FileName}";
-                _logService.LogInfo($"[抽卡] 已导出 {Records.Count} 条记录 → {dialog.FileName}");
+                StatusText = $"已导出 {Records.Count} 条 → {exportPath}";
+                _logService.LogInfo($"[抽卡] 已导出 {Records.Count} 条记录 → {exportPath}");
             }
             catch (Exception ex)
             {

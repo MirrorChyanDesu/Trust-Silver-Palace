@@ -150,8 +150,7 @@ namespace TrustSP.ViewModels.Pages
         private void DownloadFont()
         {
             var vm = new FontDownloadWindowViewModel(_fontDownloadService);
-            var win = new FontDownloadWindow(vm, _logService);
-            win.ShowDialog();
+            _windowService.ShowFontDownloadDialog(vm, _logService);
             RefreshFonts();
         }
 
@@ -233,7 +232,7 @@ namespace TrustSP.ViewModels.Pages
                 return;
             }
 
-            var vm = new CheckUpdateWindowViewModel(result, _updateService, _configService, _dialogService);
+            var vm = new CheckUpdateWindowViewModel(result, _updateService, _configService, _dialogService, _windowService);
             _windowService.ShowUpdateWindow(vm);
         }
 

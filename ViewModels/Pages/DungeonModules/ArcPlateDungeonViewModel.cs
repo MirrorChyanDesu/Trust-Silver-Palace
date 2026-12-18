@@ -2,6 +2,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using TrustSP.Models.TaskConfigs;
 using TrustSP.Services.Dungeon;
+using TrustSP.Services;
 using TrustSP.Services.Interfaces;
 using TrustSP.ViewModels.Pages.TaskModules;
 
@@ -15,8 +16,8 @@ namespace TrustSP.ViewModels.Pages.DungeonModules
 
         private readonly ArcPlateDungeonFlow _flow;
 
-        public ArcPlateDungeonViewModel(IConfigService configService, ILogService logService, ArcPlateDungeonFlow flow)
-            : base(logService, configService, "弧盘突破材料")
+        public ArcPlateDungeonViewModel(IDispatcherService dispatcherService, TaskLaneCoordinator laneCoordinator, IConfigService configService, ILogService logService, ArcPlateDungeonFlow flow)
+            : base(logService, configService, dispatcherService, laneCoordinator, "弧盘突破材料")
         {
             Config = BindConfig(c => c.Dungeon, (main, cfg) => main.Dungeon = cfg);
             _flow = flow;

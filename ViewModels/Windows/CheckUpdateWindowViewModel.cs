@@ -17,6 +17,7 @@ namespace TrustSP.ViewModels
         private readonly UpdateService _updateService;
         private readonly IConfigService _configService;
         private readonly IDialogService _dialogService;
+        private readonly IWindowService _windowService;
         private readonly string _remoteVersion;
         private readonly string? _downloadUrl;
         private readonly string? _sha256;
@@ -36,7 +37,8 @@ namespace TrustSP.ViewModels
             UpdateCheckResult result,
             UpdateService updateService,
             IConfigService configService,
-            IDialogService dialogService)
+            IDialogService dialogService,
+            IWindowService windowService)
         {
             _remoteVersion = result.RemoteVersion;
             _downloadUrl = result.DownloadUrl;
@@ -44,6 +46,7 @@ namespace TrustSP.ViewModels
             _updateService = updateService;
             _configService = configService;
             _dialogService = dialogService;
+            _windowService = windowService;
 
             WindowTitle = $"TrustSP ! 发现新版本 {result.RemoteVersion}";
             string finalReleaseNote = result.ReleaseNote;
@@ -82,13 +85,10 @@ namespace TrustSP.ViewModels
         private async Task UpdateFromMirrorAsync()
         {
             // 1. 声明弹窗
-            var disclaimer = new MirrorDisclaimerWindow();
-            if (disclaimer.ShowDialog() != true) return;
+            if (!_windowService.ShowMirrorDisclaimerDialog()) return;
 
             // 2. CDK 输入弹窗
-            var input = new MirrorCdkInputDialog();
-            if (input.ShowDialog() != true) return;
-            string cdk = input.Cdk ?? string.Empty;
+            string? cdk = _windowService.ShowMirrorCdkInputDialog();
             if (string.IsNullOrWhiteSpace(cdk)) return;
 
             // 3. 调 Mirror酱 接口

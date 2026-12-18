@@ -16,6 +16,7 @@ namespace TrustSP.ViewModels.Dps
     {
         private readonly IDpsCoreService _core;
         private readonly DpsSettingsViewModel _settings;
+        private readonly IDispatcherService _dispatcherService;
 
         private DpsBattleSummaryDto? _lastSummary;
         private int _currentCharId;
@@ -91,10 +92,11 @@ namespace TrustSP.ViewModels.Dps
 
         public IRelayCommand CloseCommand { get; }
 
-        public DpsCharacterDetailViewModel(IDpsCoreService core, DpsSettingsViewModel settings)
+        public DpsCharacterDetailViewModel(IDpsCoreService core, DpsSettingsViewModel settings, IDispatcherService dispatcherService)
         {
             _core = core;
             _settings = settings;
+            _dispatcherService = dispatcherService;
             CloseCommand = new RelayCommand(() => CloseRequested?.Invoke());
 
             _core.BattleSummaryReceived += OnSummaryReceived;
@@ -105,12 +107,12 @@ namespace TrustSP.ViewModels.Dps
         public void Load(int charId)
         {
             _currentCharId = charId;
-            DpsDispatcher.Run(() => { if (_lastSummary != null) Rebuild(_lastSummary); });
+            DpsDispatcher.Run(_dispatcherService, () => { if (_lastSummary != null) Rebuild(_lastSummary); });
         }
 
         private void OnSummaryReceived(DpsBattleSummaryDto dto)
         {
-            DpsDispatcher.Run(() =>
+            DpsDispatcher.Run(_dispatcherService, () =>
             {
                 _lastSummary = dto;
                 if (_currentCharId > 0) Rebuild(dto);
@@ -119,7 +121,7 @@ namespace TrustSP.ViewModels.Dps
 
         private void OnDisplayChanged()
         {
-            DpsDispatcher.Run(() => { if (_lastSummary != null && _currentCharId > 0) Rebuild(_lastSummary); });
+            DpsDispatcher.Run(_dispatcherService, () => { if (_lastSummary != null && _currentCharId > 0) Rebuild(_lastSummary); });
         }
 
         private void Rebuild(DpsBattleSummaryDto dto)

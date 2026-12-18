@@ -25,6 +25,7 @@ namespace TrustSP.ViewModels.Pages
         private readonly IDialogService _dialogService;
         private readonly IWindowService _windowService;
         private readonly IDispatcherService _dispatcherService;
+        private readonly IFileDialogService _fileDialogService;
         private readonly IOcrService _ocrService;
         private readonly IClipboardService _clipboardService;
         private readonly IModelDownloadService _modelDownloadService;
@@ -57,6 +58,7 @@ namespace TrustSP.ViewModels.Pages
             IDialogService dialogService,
             IWindowService windowService,
             IDispatcherService dispatcherService,
+            IFileDialogService fileDialogService,
             INteInteractionService nteInteractionService,
             IOcrService ocrService,
             IClipboardService clipboardService,
@@ -73,6 +75,7 @@ namespace TrustSP.ViewModels.Pages
             _dialogService = dialogService;
             _windowService = windowService;
             _dispatcherService = dispatcherService;
+            _fileDialogService = fileDialogService;
             _nteInteractionService = nteInteractionService;
             _ocrService = ocrService;
             _clipboardService = clipboardService;

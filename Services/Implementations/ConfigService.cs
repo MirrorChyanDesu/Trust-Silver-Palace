@@ -11,7 +11,17 @@ namespace TrustSP.Services.Implementations
 {
     public class ConfigService : IConfigService
     {
+        private readonly ILogService _log;
+
         private readonly string _configPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "config.json");
+
+        // 配置损坏/写盘失败是用户最需要知道的事：此时界面上的设置全是默认值，
+        // 再自动落盘就会把真实配置覆盖掉。所以 ConfigService 必须持有日志服务把这件事报出来，
+        // 而不是写 Debug.WriteLine——那一行在 Release 版本里根本不存在。
+        public ConfigService(ILogService log)
+        {
+            _log = log;
+        }
 
         private static readonly object _loadLock = new object();
         private static readonly object _writeLock = new object();
@@ -44,7 +54,23 @@ namespace TrustSP.Services.Implementations
                 }
                 catch (Exception ex)
                 {
-                    System.Diagnostics.Debug.WriteLine($"[ConfigService] 读取配置失败: {ex.Message}");
+                    // 解析失败说明文件内容已损坏：原文件改名为 .corrupt 保留，而不是留在原地等下一次
+                    // 自动落盘把它覆盖掉。用户改好损坏的那一处后，把备份改回 config.json 即可恢复全部设置。
+                    string? backupPath = null;
+                    try
+                    {
+                        if (File.Exists(_configPath))
+                        {
+                            backupPath = _configPath + $".corrupt-{DateTime.Now:yyyyMMdd-HHmmss}";
+                            File.Move(_configPath, backupPath);
+                        }
+                    }
+                    catch (Exception moveEx)
+                    {
+                        _log.LogError($"[配置] 读取配置失败，且备份损坏文件也失败，请立即手动复制 config.json：{moveEx.Message}");
+                    }
+
+                    _log.LogError($"[配置] 读取配置失败，本次使用默认设置。原文件已备份到：{backupPath ?? "（无文件可备份）"} | 原因：{ex.Message}");
                 }
 
                 var fallback = new AppConfig();
@@ -125,7 +151,8 @@ namespace TrustSP.Services.Implementations
                 }
                 catch (Exception ex)
                 {
-                    System.Diagnostics.Debug.WriteLine($"[ConfigService] 保存配置失败: {ex.Message}");
+                    // 写盘失败意味着用户刚改的设置重启后会丢，必须让他当场看到，而不是以为已经保存
+                    _log.LogError($"[配置] 保存配置失败，本次修改重启后会丢失：{ex.Message}");
                 }
             }
         }

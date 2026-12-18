@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using TrustSP.Models.Dungeon.Routes;
 using TrustSP.Models.TaskConfigs;
 using TrustSP.Services.Dungeon;
+using TrustSP.Services;
 using TrustSP.Services.Interfaces;
 using TrustSP.ViewModels.Pages.TaskModules;
 
@@ -15,8 +16,8 @@ namespace TrustSP.ViewModels.Pages.DungeonModules
 
         private readonly HuntDungeonFlow _flow;
 
-        public HuntDungeonViewModel(IConfigService configService, ILogService logService, HuntDungeonFlow flow)
-            : base(logService, configService, "自动副本-异象追猎")
+        public HuntDungeonViewModel(IDispatcherService dispatcherService, TaskLaneCoordinator laneCoordinator, IConfigService configService, ILogService logService, HuntDungeonFlow flow)
+            : base(logService, configService, dispatcherService, laneCoordinator, "自动副本-异象追猎")
         {
             Config = BindConfig(c => c.Dungeon, (main, cfg) => main.Dungeon = cfg);
             _flow = flow;

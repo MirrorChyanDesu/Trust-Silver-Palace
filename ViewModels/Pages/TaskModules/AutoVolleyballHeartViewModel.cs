@@ -1,6 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 using TrustSP.Models.TaskConfigs;
+using TrustSP.Services;
 using TrustSP.Services.Interfaces;
 
 namespace TrustSP.ViewModels.Pages.TaskModules
@@ -9,8 +10,8 @@ namespace TrustSP.ViewModels.Pages.TaskModules
     {
         public AutoVolleyballHeartConfig Config { get; }
 
-        public AutoVolleyballHeartViewModel(IConfigService configService, ILogService logService)
-            : base(logService, configService, "排球之心")
+        public AutoVolleyballHeartViewModel(IDispatcherService dispatcherService, TaskLaneCoordinator laneCoordinator, IConfigService configService, ILogService logService)
+            : base(logService, configService, dispatcherService, laneCoordinator, "排球之心")
         {
             Config = BindConfig(c => c.VolleyballHeart, (main, cfg) => main.VolleyballHeart = cfg);
         }

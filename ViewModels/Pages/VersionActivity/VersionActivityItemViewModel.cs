@@ -25,17 +25,19 @@ namespace TrustSP.ViewModels.Pages.VersionActivity
             VersionActivityInfo info,
             bool isDetailEnabled,
             IVersionActivityStateService stateService,
-            ILogService logService)
+            ILogService logService,
+            SpearFishRunner? runner)
         {
             Info = info;
             IsDetailEnabled = isDetailEnabled;
             _stateService = stateService;
             _logService = logService;
 
-            // —— 批 4 接线：仅鱼获大作战绑定 Runner（不改变构造签名，内部自取 Singleton）——
+            // —— 批 4 接线：仅鱼获大作战绑定 Runner。Runner 由页面 VM 注入，
+            //    不再从全局容器里取：依赖写在构造函数签名里，无容器环境也能构造本类 ——
             if (IsFishingActivity(info))
             {
-                _runner = App.ServiceProvider?.GetService(typeof(SpearFishRunner)) as SpearFishRunner;
+                _runner = runner;
                 if (_runner != null)
                     _runner.PropertyChanged += OnRunnerPropertyChanged;
             }

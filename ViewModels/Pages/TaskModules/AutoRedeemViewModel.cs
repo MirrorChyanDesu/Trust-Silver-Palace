@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using TrustSP.Models.TaskConfigs;
 using TrustSP.Services.AutoRedeemCode;
+using TrustSP.Services;
 using TrustSP.Services.Interfaces;
 
 namespace TrustSP.ViewModels.Pages.TaskModules
@@ -21,8 +22,8 @@ namespace TrustSP.ViewModels.Pages.TaskModules
         /// <summary>任务配置（指向 AppConfig 内的兑换码配置实例，绑定与持久化共用同一对象）。</summary>
         public AutoRedeemConfig Config { get; }
 
-        public AutoRedeemViewModel(ILogService logService, IRedemptionService redemption, IConfigService configService)
-            : base(logService, configService, "自动兑换码")
+        public AutoRedeemViewModel(IDispatcherService dispatcherService, TaskLaneCoordinator laneCoordinator, ILogService logService, IRedemptionService redemption, IConfigService configService)
+            : base(logService, configService, dispatcherService, laneCoordinator, "自动兑换码")
         {
             _redemption = redemption;
             Config = BindConfig(c => c.AutoRedeem, (main, cfg) => main.AutoRedeem = cfg);
