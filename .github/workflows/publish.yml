@@ -21,10 +21,21 @@ jobs:
       NUGET_PACKAGES: ${{ github.workspace }}\.nuget\packages
 
     steps:
+      # 仓库使用 SHA-256 对象格式，actions/checkout 默认按 SHA-1 初始化会报
+      # "mismatched algorithms: client sha1; server sha256"，因此手动以 sha256 初始化并拉取
       - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+        shell: pwsh
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          git fetch --no-tags origin "+refs/heads/main:refs/remotes/origin/main" "+refs/tags/*:refs/tags/*"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ("${{ github.ref_type }}" -eq "tag") {
+            git checkout -f -B main "${{ github.sha }}"
+          } else {
+            git checkout -f -B main origin/main
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v4
@@ -135,4 +146,5 @@ jobs:
           git diff --cached --quiet; if ($LASTEXITCODE -eq 0) { Write-Host "notice.json 无变化"; exit 0 }
           git commit -m "chore: notice.json 更新到 v$env:VERSION"
           git pull --rebase origin main
-          git push origin HEAD:main
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push origin main
