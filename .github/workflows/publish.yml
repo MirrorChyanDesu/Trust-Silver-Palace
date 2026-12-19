@@ -108,17 +108,35 @@ jobs:
           "ZIP_SHA256=$hash" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           Write-Host "发布包: $zip ($([math]::Round((Get-Item $zip).Length / 1MB, 1)) MB) SHA256: $hash"
 
+      # 安装包 exe（Inno Setup，setup.iss 读取相对路径 publish\* 与 /DAppVersion）
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $candidates = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe")
+          $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if (-not $iscc) { throw "未找到 Inno Setup 编译器 ISCC.exe" }
+          & $iscc "/DAppVersion=$env:VERSION" "setup.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = "TrustSP_Setup_v$env:VERSION.exe"
+          Move-Item "installer\TrustSP-setup.exe" $exe -Force
+          Write-Host "安装包: $exe ($([math]::Round((Get-Item $exe).Length / 1MB, 1)) MB)"
+
       - name: Create GitHub Release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "v$env:VERSION"
+          $assets = @("TrustSP_v$env:VERSION.zip", "TrustSP_Setup_v$env:VERSION.exe")
           gh release view $tag 2>$null | Out-Null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload $tag "TrustSP_v$env:VERSION.zip" --clobber
+            gh release upload $tag @assets --clobber
           } else {
-            gh release create $tag "TrustSP_v$env:VERSION.zip" --title "TrustSP $tag" --generate-notes
+            gh release create $tag @assets --title "TrustSP $tag" --generate-notes
           }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
