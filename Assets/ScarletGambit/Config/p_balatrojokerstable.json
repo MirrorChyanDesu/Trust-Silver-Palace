@@ -1,0 +1,1901 @@
+{
+ "table": "P_BalatroJokersTable",
+ "source": "p_balatrojokerstable.data",
+ "row_count": 72,
+ "schema": "syntax = \"proto2\";message P_BalatroJokersTable{    /** åºå· */    optional uint32 ID = 1;    /** ç±»å */    optional int32 Type = 2;    /** åè´¨ */    optional uint32 Quality = 3;    /** ä¹°å¥ä»·æ ¼ï¼æ #éªç®#é­å°#å¤å½©#è´çï¼ */    repeated uint32 BuyPrice = 4;    /** åºå®ä»·æ ¼ï¼æ #éªç®#é­å°#å¤å½©#è´çï¼ */    repeated uint32 SellPrice = 5;    /** åæ°1 */    repeated bytes Param = 6;    /** åæ°2 */    repeated bytes Param1 = 7;    /** åç§° */    optional uint64 CardName = 8;    /** æè¿° */    optional uint64 DescID = 9;    /** èµæºè·¯å¾ */    optional bytes DescImgPath = 10;}message P_BalatroJokersTable_ARRAY {    repeated P_BalatroJokersTable items = 1;}",
+ "rows": [
+  {
+   "ID": 1,
+   "Type": 1,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "3"
+   ],
+   "CardName": 1691000011,
+   "DescID": 1691000012,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_GreedJoker.T_JokerCards_GreedJoker"
+  },
+  {
+   "ID": 2,
+   "Type": 2,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "3"
+   ],
+   "CardName": 1691000021,
+   "DescID": 1691000022,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_LustJoker.T_JokerCards_LustJoker"
+  },
+  {
+   "ID": 3,
+   "Type": 3,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "3"
+   ],
+   "CardName": 1691000031,
+   "DescID": 1691000032,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_WrathJoker.T_JokerCards_WrathJoker"
+  },
+  {
+   "ID": 4,
+   "Type": 4,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "3"
+   ],
+   "CardName": 1691000041,
+   "DescID": 1691000042,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_GluttonyJoker.T_JokerCards_GluttonyJoker"
+  },
+  {
+   "ID": 5,
+   "Type": 5,
+   "Quality": 1,
+   "BuyPrice": [
+    3,
+    5,
+    6,
+    8,
+    8
+   ],
+   "SellPrice": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "8"
+   ],
+   "CardName": 1691000051,
+   "DescID": 1691000052,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_JoyousJoker.T_JokerCards_JoyousJoker"
+  },
+  {
+   "ID": 6,
+   "Type": 6,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "12"
+   ],
+   "CardName": 1691000061,
+   "DescID": 1691000062,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_EccentricJoker.T_JokerCards_EccentricJoker"
+  },
+  {
+   "ID": 7,
+   "Type": 7,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "10"
+   ],
+   "CardName": 1691000071,
+   "DescID": 1691000072,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_LunaticJoker.T_JokerCards_LunaticJoker"
+  },
+  {
+   "ID": 8,
+   "Type": 8,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "12"
+   ],
+   "CardName": 1691000081,
+   "DescID": 1691000082,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_WildJoker.T_JokerCards_WildJoker"
+  },
+  {
+   "ID": 9,
+   "Type": 9,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "10"
+   ],
+   "CardName": 1691000091,
+   "DescID": 1691000092,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_ZanyJoker.T_JokerCards_ZanyJoker"
+  },
+  {
+   "ID": 10,
+   "Type": 10,
+   "Quality": 1,
+   "BuyPrice": [
+    3,
+    5,
+    6,
+    8,
+    8
+   ],
+   "SellPrice": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "50"
+   ],
+   "CardName": 1691000101,
+   "DescID": 1691000102,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_TreacherousJoker.T_JokerCards_TreacherousJoker"
+  },
+  {
+   "ID": 11,
+   "Type": 11,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "80"
+   ],
+   "CardName": 1691000111,
+   "DescID": 1691000112,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_CunningJoker.T_JokerCards_CunningJoker"
+  },
+  {
+   "ID": 12,
+   "Type": 12,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "60"
+   ],
+   "CardName": 1691000121,
+   "DescID": 1691000122,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_CleverJoker.T_JokerCards_CleverJoker"
+  },
+  {
+   "ID": 13,
+   "Type": 13,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "60"
+   ],
+   "CardName": 1691000131,
+   "DescID": 1691000132,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_InsidiousJoker.T_JokerCards_InsidiousJoker"
+  },
+  {
+   "ID": 14,
+   "Type": 14,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "60"
+   ],
+   "CardName": 1691000141,
+   "DescID": 1691000142,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_ShrewdJoker.T_JokerCards_ShrewdJoker"
+  },
+  {
+   "ID": 15,
+   "Type": 15,
+   "Quality": 1,
+   "BuyPrice": [
+    3,
+    5,
+    6,
+    8,
+    8
+   ],
+   "SellPrice": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "CardName": 1691000151,
+   "DescID": 1691000152,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Splash.T_JokerCards_Splash"
+  },
+  {
+   "ID": 16,
+   "Type": 50,
+   "Quality": 2,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "3"
+   ],
+   "Param1": [
+    "1",
+    "0.1",
+    "1"
+   ],
+   "CardName": 1691000161,
+   "DescID": 1691000162,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_UseItem.T_JokerCards_UseItem"
+  },
+  {
+   "ID": 17,
+   "Type": 17,
+   "Quality": 1,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "4"
+   ],
+   "CardName": 1691000171,
+   "DescID": 1691000172,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_GoldenJoker.T_JokerCards_GoldenJoker"
+  },
+  {
+   "ID": 18,
+   "Type": 18,
+   "Quality": 2,
+   "BuyPrice": [
+    7,
+    9,
+    10,
+    12,
+    12
+   ],
+   "SellPrice": [
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "CardName": 1691000181,
+   "DescID": 1691000182,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_FourFinger.T_JokerCards_FourFinger"
+  },
+  {
+   "ID": 19,
+   "Type": 19,
+   "Quality": 3,
+   "BuyPrice": [
+    8,
+    10,
+    11,
+    13,
+    13
+   ],
+   "SellPrice": [
+    4,
+    5,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "7"
+   ],
+   "Param1": [
+    "2"
+   ],
+   "CardName": 1691000191,
+   "DescID": 1691000192,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Tribe.T_JokerCards_Tribe"
+  },
+  {
+   "ID": 20,
+   "Type": 20,
+   "Quality": 2,
+   "BuyPrice": [
+    7,
+    9,
+    10,
+    12,
+    12
+   ],
+   "SellPrice": [
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "CardName": 1691000201,
+   "DescID": 1691000202,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_BlurredJoker.T_JokerCards_BlurredJoker"
+  },
+  {
+   "ID": 21,
+   "Type": 21,
+   "Quality": 2,
+   "BuyPrice": [
+    7,
+    9,
+    10,
+    12,
+    12
+   ],
+   "SellPrice": [
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "1",
+    "3"
+   ],
+   "CardName": 1691000211,
+   "DescID": 1691000212,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_HappyAndy.T_JokerCards_HappyAndy"
+  },
+  {
+   "ID": 22,
+   "Type": 51,
+   "Quality": 2,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "1",
+    "5",
+    "0"
+   ],
+   "CardName": 1691000221,
+   "DescID": 1691000222,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_King.T_JokerCards_King"
+  },
+  {
+   "ID": 23,
+   "Type": 52,
+   "Quality": 4,
+   "BuyPrice": [
+    8,
+    10,
+    11,
+    13,
+    13
+   ],
+   "SellPrice": [
+    4,
+    5,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "3",
+    "0.3",
+    "1"
+   ],
+   "CardName": 1691000231,
+   "DescID": 1691000232,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_DiscordGrow.T_JokerCards_DiscordGrow"
+  },
+  {
+   "ID": 24,
+   "Type": 24,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "25"
+   ],
+   "CardName": 1691000241,
+   "DescID": 1691000242,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_TheBanner.T_JokerCards_TheBanner"
+  },
+  {
+   "ID": 25,
+   "Type": 53,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "2",
+    "5"
+   ],
+   "CardName": 1691000251,
+   "DescID": 1691000252,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_DiscordMoney.T_JokerCards_DiscordMoney"
+  },
+  {
+   "ID": 26,
+   "Type": 27,
+   "Quality": 2,
+   "BuyPrice": [
+    8,
+    10,
+    11,
+    13,
+    13
+   ],
+   "SellPrice": [
+    4,
+    5,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "A",
+    "9",
+    "7",
+    "5",
+    "3"
+   ],
+   "Param1": [
+    "1"
+   ],
+   "CardName": 1691000261,
+   "DescID": 1691000262,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_FailedStandUp.T_JokerCards_FailedStandUp"
+  },
+  {
+   "ID": 27,
+   "Type": 27,
+   "Quality": 2,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "10",
+    "8",
+    "6",
+    "4",
+    "2"
+   ],
+   "Param1": [
+    "1"
+   ],
+   "CardName": 1691000271,
+   "DescID": 1691000272,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_FailedStandUp1.T_JokerCards_FailedStandUp1"
+  },
+  {
+   "ID": 28,
+   "Type": 28,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "8"
+   ],
+   "Param1": [
+    "15"
+   ],
+   "CardName": 1691000281,
+   "DescID": 1691000282,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_TheRunner.T_JokerCards_TheRunner"
+  },
+  {
+   "ID": 29,
+   "Type": 29,
+   "Quality": 2,
+   "BuyPrice": [
+    7,
+    9,
+    10,
+    12,
+    12
+   ],
+   "SellPrice": [
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "CardName": 1691000291,
+   "DescID": 1691000292,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Shortcut.T_JokerCards_Shortcut"
+  },
+  {
+   "ID": 30,
+   "Type": 30,
+   "Quality": 3,
+   "BuyPrice": [
+    8,
+    10,
+    11,
+    13,
+    13
+   ],
+   "SellPrice": [
+    4,
+    5,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "8"
+   ],
+   "Param1": [
+    "3"
+   ],
+   "CardName": 1691000301,
+   "DescID": 1691000302,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Order.T_JokerCards_Order"
+  },
+  {
+   "ID": 31,
+   "Type": 31,
+   "Quality": 3,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "CardName": 1691000311,
+   "DescID": 1691000312,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Vision.T_JokerCards_Vision"
+  },
+  {
+   "ID": 32,
+   "Type": 32,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "30"
+   ],
+   "CardName": 1691000321,
+   "DescID": 1691000322,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_HorrorFace.T_JokerCards_HorrorFace"
+  },
+  {
+   "ID": 33,
+   "Type": 54,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "6"
+   ],
+   "CardName": 1691000331,
+   "DescID": 1691000332,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_JQKMult.T_JokerCards_JQKMult"
+  },
+  {
+   "ID": 34,
+   "Type": 34,
+   "Quality": 3,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "1"
+   ],
+   "CardName": 1691000341,
+   "DescID": 1691000342,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_ComedyAndTragedy.T_JokerCards_ComedyAndTragedy"
+  },
+  {
+   "ID": 35,
+   "Type": 35,
+   "Quality": 4,
+   "BuyPrice": [
+    8,
+    10,
+    11,
+    13,
+    13
+   ],
+   "SellPrice": [
+    4,
+    5,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "K",
+    "Q"
+   ],
+   "Param1": [
+    "2"
+   ],
+   "CardName": 1691000351,
+   "DescID": 1691000352,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Triboulet.T_JokerCards_Triboulet"
+  },
+  {
+   "ID": 36,
+   "Type": 55,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "2",
+    "15"
+   ],
+   "CardName": 1691000361,
+   "DescID": 1691000362,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_DiscordMult.T_JokerCards_DiscordMult"
+  },
+  {
+   "ID": 37,
+   "Type": 37,
+   "Quality": 2,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "8"
+   ],
+   "Param1": [
+    "25"
+   ],
+   "CardName": 1691000371,
+   "DescID": 1691000372,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_StoneJoker.T_JokerCards_StoneJoker"
+  },
+  {
+   "ID": 38,
+   "Type": 38,
+   "Quality": 2,
+   "BuyPrice": [
+    7,
+    9,
+    10,
+    12,
+    12
+   ],
+   "SellPrice": [
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "1"
+   ],
+   "Param1": [
+    "0.2",
+    "1"
+   ],
+   "CardName": 1691000381,
+   "DescID": 1691000382,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Hologram.T_JokerCards_Hologram"
+  },
+  {
+   "ID": 39,
+   "Type": 39,
+   "Quality": 2,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "1"
+   ],
+   "CardName": 1691000391,
+   "DescID": 1691000392,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_MarbleJoker.T_JokerCards_MarbleJoker"
+  },
+  {
+   "ID": 40,
+   "Type": 40,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "3",
+    "0"
+   ],
+   "CardName": 1691000401,
+   "DescID": 1691000402,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_AbstractJoker.T_JokerCards_AbstractJoker"
+  },
+  {
+   "ID": 41,
+   "Type": 41,
+   "Quality": 2,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "2500"
+   ],
+   "CardName": 1691000411,
+   "DescID": 1691000412,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_SpaceJoker.T_JokerCards_SpaceJoker"
+  },
+  {
+   "ID": 42,
+   "Type": 42,
+   "Quality": 2,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "3"
+   ],
+   "CardName": 1691000421,
+   "DescID": 1691000422,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Acrobat.T_JokerCards_Acrobat"
+  },
+  {
+   "ID": 43,
+   "Type": 43,
+   "Quality": 2,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "1",
+    "0"
+   ],
+   "CardName": 1691000431,
+   "DescID": 1691000432,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Satellite.T_JokerCards_Satellite"
+  },
+  {
+   "ID": 44,
+   "Type": 44,
+   "Quality": 2,
+   "BuyPrice": [
+    7,
+    9,
+    10,
+    12,
+    12
+   ],
+   "SellPrice": [
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "2",
+    "0.15"
+   ],
+   "Param1": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "CardName": 1691000441,
+   "DescID": 1691000442,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_SteelJoker.T_JokerCards_SteelJoker"
+  },
+  {
+   "ID": 45,
+   "Type": 45,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "4"
+   ],
+   "CardName": 1691000451,
+   "DescID": 1691000452,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_EvenSteven.T_JokerCards_EvenSteven"
+  },
+  {
+   "ID": 46,
+   "Type": 46,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "A",
+    "9",
+    "7",
+    "5",
+    "3"
+   ],
+   "Param1": [
+    "31"
+   ],
+   "CardName": 1691000461,
+   "DescID": 1691000462,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_OddTodd.T_JokerCards_OddTodd"
+  },
+  {
+   "ID": 47,
+   "Type": 47,
+   "Quality": 2,
+   "BuyPrice": [
+    7,
+    9,
+    10,
+    12,
+    12
+   ],
+   "SellPrice": [
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "1",
+    "0.1",
+    "1"
+   ],
+   "CardName": 1691000471,
+   "DescID": 1691000472,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Vampire.T_JokerCards_Vampire"
+  },
+  {
+   "ID": 48,
+   "Type": 48,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "1"
+   ],
+   "CardName": 1691000481,
+   "DescID": 1691000482,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Juggler.T_JokerCards_Juggler"
+  },
+  {
+   "ID": 49,
+   "Type": 49,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "1"
+   ],
+   "CardName": 1691000491,
+   "DescID": 1691000492,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Drunkard.T_JokerCards_Drunkard"
+  },
+  {
+   "ID": 50,
+   "Type": 56,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "2",
+    "1"
+   ],
+   "CardName": 1691000501,
+   "DescID": 1691000502,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Doctor1.T_JokerCards_Doctor1"
+  },
+  {
+   "ID": 51,
+   "Type": 61,
+   "Quality": 2,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "2"
+   ],
+   "CardName": 1691000511,
+   "DescID": 1691000512,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_HandAllLevelMult.T_JokerCards_HandAllLevelMult"
+  },
+  {
+   "ID": 52,
+   "Type": 62,
+   "Quality": 2,
+   "BuyPrice": [
+    7,
+    9,
+    10,
+    12,
+    12
+   ],
+   "SellPrice": [
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "4",
+    "10",
+    "10"
+   ],
+   "CardName": 1691000521,
+   "DescID": 1691000522,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_HandLevelUp.T_JokerCards_HandLevelUp"
+  },
+  {
+   "ID": 53,
+   "Type": 63,
+   "Quality": 2,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "12",
+    "7"
+   ],
+   "CardName": 1691000531,
+   "DescID": 1691000532,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_SameHand.T_JokerCards_SameHand"
+  },
+  {
+   "ID": 54,
+   "Type": 65,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "11"
+   ],
+   "Param1": [
+    "8",
+    "0"
+   ],
+   "CardName": 1691000541,
+   "DescID": 1691000542,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_HandGrow.T_JokerCards_HandGrow"
+  },
+  {
+   "ID": 55,
+   "Type": 66,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "1",
+    "0.1",
+    "1",
+    "3"
+   ],
+   "CardName": 1691000551,
+   "DescID": 1691000552,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_OneTurnKill.T_JokerCards_OneTurnKill"
+  },
+  {
+   "ID": 56,
+   "Type": 68,
+   "Quality": 3,
+   "BuyPrice": [
+    8,
+    10,
+    11,
+    13,
+    13
+   ],
+   "SellPrice": [
+    4,
+    5,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "1",
+    "4",
+    "5"
+   ],
+   "CardName": 1691000561,
+   "DescID": 1691000562,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Poor1.T_JokerCards_Poor1"
+  },
+  {
+   "ID": 57,
+   "Type": 69,
+   "Quality": 3,
+   "BuyPrice": [
+    8,
+    10,
+    11,
+    13,
+    13
+   ],
+   "SellPrice": [
+    4,
+    5,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "12"
+   ],
+   "Param1": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "CardName": 1691000571,
+   "DescID": 1691000572,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_Magic.T_JokerCards_Magic"
+  },
+  {
+   "ID": 58,
+   "Type": 71,
+   "Quality": 4,
+   "BuyPrice": [
+    8,
+    10,
+    11,
+    13,
+    13
+   ],
+   "SellPrice": [
+    4,
+    5,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "1",
+    "20",
+    "20",
+    "0.1",
+    "1"
+   ],
+   "CardName": 1691000581,
+   "DescID": 1691000582,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_RefreshStronger2.T_JokerCards_RefreshStronger2"
+  },
+  {
+   "ID": 59,
+   "Type": 72,
+   "Quality": 2,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "1",
+    "15"
+   ],
+   "CardName": 1691000591,
+   "DescID": 1691000592,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_HandLevelChips.T_JokerCards_HandLevelChips"
+  },
+  {
+   "ID": 60,
+   "Type": 73,
+   "Quality": 1,
+   "BuyPrice": [
+    3,
+    5,
+    6,
+    8,
+    8
+   ],
+   "SellPrice": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "60"
+   ],
+   "CardName": 1691000601,
+   "DescID": 1691000602,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_UniqueRanks.T_JokerCards_UniqueRanks"
+  },
+  {
+   "ID": 61,
+   "Type": 74,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "3",
+    "50",
+    "50"
+   ],
+   "CardName": 1691000611,
+   "DescID": 1691000612,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_SuitStraight.T_JokerCards_SuitStraight"
+  },
+  {
+   "ID": 62,
+   "Type": 75,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "5",
+    "4",
+    "0"
+   ],
+   "CardName": 1691000621,
+   "DescID": 1691000622,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_FullHand.T_JokerCards_FullHand"
+  },
+  {
+   "ID": 63,
+   "Type": 76,
+   "Quality": 1,
+   "BuyPrice": [
+    4,
+    6,
+    7,
+    9,
+    9
+   ],
+   "SellPrice": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "2",
+    "15"
+   ],
+   "CardName": 1691000631,
+   "DescID": 1691000632,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_TwoCrads.T_JokerCards_TwoCrads"
+  },
+  {
+   "ID": 64,
+   "Type": 77,
+   "Quality": 1,
+   "BuyPrice": [
+    3,
+    5,
+    6,
+    8,
+    8
+   ],
+   "SellPrice": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "Param": [
+    "20"
+   ],
+   "CardName": 1691000641,
+   "DescID": 1691000642,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_SpareCards.T_JokerCards_SpareCards"
+  },
+  {
+   "ID": 65,
+   "Type": 78,
+   "Quality": 2,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "20",
+    "0"
+   ],
+   "CardName": 1691000651,
+   "DescID": 1691000652,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_CardDestruction.T_JokerCards_CardDestruction"
+  },
+  {
+   "ID": 66,
+   "Type": 79,
+   "Quality": 4,
+   "BuyPrice": [
+    8,
+    10,
+    11,
+    13,
+    13
+   ],
+   "SellPrice": [
+    4,
+    5,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "0.3",
+    "1"
+   ],
+   "CardName": 1691000661,
+   "DescID": 1691000662,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_FaceDestruction.T_JokerCards_FaceDestruction"
+  },
+  {
+   "ID": 67,
+   "Type": 80,
+   "Quality": 2,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "10"
+   ],
+   "CardName": 1691000671,
+   "DescID": 1691000672,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_ThinDeck.T_JokerCards_ThinDeck"
+  },
+  {
+   "ID": 68,
+   "Type": 81,
+   "Quality": 2,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "0.2",
+    "1"
+   ],
+   "CardName": 1691000681,
+   "DescID": 1691000682,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_LuckyTrigger.T_JokerCards_LuckyTrigger"
+  },
+  {
+   "ID": 69,
+   "Type": 82,
+   "Quality": 3,
+   "BuyPrice": [
+    8,
+    10,
+    11,
+    13,
+    13
+   ],
+   "SellPrice": [
+    4,
+    5,
+    5,
+    6,
+    6
+   ],
+   "Param": [
+    "0.3"
+   ],
+   "CardName": 1691000691,
+   "DescID": 1691000692,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_MarkVariety.T_JokerCards_MarkVariety"
+  },
+  {
+   "ID": 70,
+   "Type": 83,
+   "Quality": 2,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "2",
+    "1"
+   ],
+   "CardName": 1691000701,
+   "DescID": 1691000702,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_LagreHand.T_JokerCards_LagreHand"
+  },
+  {
+   "ID": 71,
+   "Type": 84,
+   "Quality": 2,
+   "BuyPrice": [
+    6,
+    8,
+    9,
+    11,
+    11
+   ],
+   "SellPrice": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "2",
+    "10",
+    "0"
+   ],
+   "CardName": 1691000711,
+   "DescID": 1691000712,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_SparePair.T_JokerCards_SparePair"
+  },
+  {
+   "ID": 72,
+   "Type": 85,
+   "Quality": 1,
+   "BuyPrice": [
+    5,
+    7,
+    8,
+    10,
+    10
+   ],
+   "SellPrice": [
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "Param": [
+    "3",
+    "2"
+   ],
+   "CardName": 1691000721,
+   "DescID": 1691000722,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/JokerCards/T_JokerCards_PlainCards.T_JokerCards_PlainCards"
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "table": "P_BalatroPVELevelTable",
+ "source": "p_balatropveleveltable.data",
+ "row_count": 23,
+ "schema": "syntax = \"proto2\";message P_BalatroPVELevelTable{    /** å³å¡ID */    optional uint32 ID = 1;    /** è§è²ID */    optional uint32 CharacterID = 2;    /** ç©æ³ID */    optional uint32 FieldID = 3;    /** å®ç¾éè¿BPå */    optional uint32 BestPoint = 4;    /** ç¯å¢ææ */    repeated int32 EffectID = 5;    /** å¯è£éææ¯éå·æ° */    optional uint32 TacticalEquipNum = 6;    /** å¥å±iconæ¾ç¤º(ID=æ°éï¼æ°éä¸º0åä¸æ¾ç¤ºæ°é) */    repeated bytes Reward = 7;    /** åç½®å³å¡ */    optional uint32 UnlockID = 8;    /** ææ¥ä¸­å¿ç­çº§ */    optional uint32 IntelCenterLevel = 9;    /** å©æ¢¦æ¨¡å¼å¼å§åå */    optional uint32 HellStartRoundIndex = 10;    /** é¾åº¦åç§° */    optional uint64 Name = 11;    /** é¾åº¦æè¿° */    optional uint64 Desc = 12;}message P_BalatroPVELevelTable_ARRAY {    repeated P_BalatroPVELevelTable items = 1;}",
+ "rows": [
+  {
+   "ID": 101,
+   "CharacterID": 1,
+   "FieldID": 101,
+   "BestPoint": 100,
+   "EffectID": [
+    0
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "11201003=3"
+   ],
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 0,
+   "Name": 1690000003
+  },
+  {
+   "ID": 102,
+   "CharacterID": 1,
+   "FieldID": 102,
+   "BestPoint": 100,
+   "EffectID": [
+    0
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "14300002=3"
+   ],
+   "UnlockID": 101,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 0,
+   "Name": 1690000004
+  },
+  {
+   "ID": 103,
+   "CharacterID": 1,
+   "FieldID": 103,
+   "BestPoint": 100,
+   "EffectID": [
+    0
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "12240001=3"
+   ],
+   "UnlockID": 102,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 0,
+   "Name": 1690000005
+  },
+  {
+   "ID": 104,
+   "CharacterID": 1,
+   "FieldID": 104,
+   "BestPoint": 160,
+   "EffectID": [
+    0
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "1=30000"
+   ],
+   "UnlockID": 103,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 13,
+   "Name": 1690000006,
+   "Desc": 1690000040
+  },
+  {
+   "ID": 105,
+   "CharacterID": 1,
+   "FieldID": 105,
+   "BestPoint": 160,
+   "EffectID": [
+    0
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "11201003=5"
+   ],
+   "UnlockID": 104,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 13,
+   "Name": 1690000007,
+   "Desc": 1690000041
+  },
+  {
+   "ID": 106,
+   "CharacterID": 1,
+   "FieldID": 106,
+   "BestPoint": 170,
+   "EffectID": [
+    0
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "14300002=5"
+   ],
+   "UnlockID": 105,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 13,
+   "Name": 1690000084,
+   "Desc": 1690000087
+  },
+  {
+   "ID": 107,
+   "CharacterID": 1,
+   "FieldID": 107,
+   "BestPoint": 190,
+   "EffectID": [
+    4
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "12240001=5"
+   ],
+   "UnlockID": 106,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 15,
+   "Name": 1690000085,
+   "Desc": 1690000088
+  },
+  {
+   "ID": 108,
+   "CharacterID": 1,
+   "FieldID": 108,
+   "BestPoint": 190,
+   "EffectID": [
+    4
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "1=50000"
+   ],
+   "UnlockID": 107,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 15,
+   "Name": 1690000086,
+   "Desc": 1690000089
+  },
+  {
+   "ID": 201,
+   "CharacterID": 2,
+   "FieldID": 201,
+   "BestPoint": 170,
+   "EffectID": [
+    0
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "11201003=3"
+   ],
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 13,
+   "Name": 1690000084,
+   "Desc": 1690000087
+  },
+  {
+   "ID": 202,
+   "CharacterID": 2,
+   "FieldID": 202,
+   "BestPoint": 190,
+   "EffectID": [
+    4
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "12240001=3"
+   ],
+   "UnlockID": 201,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 15,
+   "Name": 1690000085,
+   "Desc": 1690000088
+  },
+  {
+   "ID": 203,
+   "CharacterID": 2,
+   "FieldID": 203,
+   "BestPoint": 190,
+   "EffectID": [
+    4
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "1=30000"
+   ],
+   "UnlockID": 202,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 15,
+   "Name": 1690000086,
+   "Desc": 1690000089
+  },
+  {
+   "ID": 301,
+   "CharacterID": 3,
+   "FieldID": 301,
+   "BestPoint": 170,
+   "EffectID": [
+    0
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "11201003=3"
+   ],
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 13,
+   "Name": 1690000084,
+   "Desc": 1690000087
+  },
+  {
+   "ID": 302,
+   "CharacterID": 3,
+   "FieldID": 302,
+   "BestPoint": 190,
+   "EffectID": [
+    4
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "12240001=3"
+   ],
+   "UnlockID": 301,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 15,
+   "Name": 1690000085,
+   "Desc": 1690000088
+  },
+  {
+   "ID": 303,
+   "CharacterID": 3,
+   "FieldID": 303,
+   "BestPoint": 190,
+   "EffectID": [
+    4
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "1=30000"
+   ],
+   "UnlockID": 302,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 15,
+   "Name": 1690000086,
+   "Desc": 1690000089
+  },
+  {
+   "ID": 401,
+   "CharacterID": 4,
+   "FieldID": 401,
+   "BestPoint": 170,
+   "EffectID": [
+    0
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "11201003=3"
+   ],
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 13,
+   "Name": 1690000084,
+   "Desc": 1690000087
+  },
+  {
+   "ID": 402,
+   "CharacterID": 4,
+   "FieldID": 402,
+   "BestPoint": 190,
+   "EffectID": [
+    4
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "12240001=3"
+   ],
+   "UnlockID": 401,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 15,
+   "Name": 1690000085,
+   "Desc": 1690000088
+  },
+  {
+   "ID": 403,
+   "CharacterID": 4,
+   "FieldID": 403,
+   "BestPoint": 190,
+   "EffectID": [
+    4
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "1=30000"
+   ],
+   "UnlockID": 402,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 15,
+   "Name": 1690000086,
+   "Desc": 1690000089
+  },
+  {
+   "ID": 501,
+   "CharacterID": 5,
+   "FieldID": 501,
+   "BestPoint": 170,
+   "EffectID": [
+    0
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "11201003=3"
+   ],
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 13,
+   "Name": 1690000084,
+   "Desc": 1690000087
+  },
+  {
+   "ID": 502,
+   "CharacterID": 5,
+   "FieldID": 502,
+   "BestPoint": 190,
+   "EffectID": [
+    4
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "12240001=3"
+   ],
+   "UnlockID": 501,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 15,
+   "Name": 1690000085,
+   "Desc": 1690000088
+  },
+  {
+   "ID": 503,
+   "CharacterID": 5,
+   "FieldID": 503,
+   "BestPoint": 190,
+   "EffectID": [
+    4
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "1=30000"
+   ],
+   "UnlockID": 502,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 15,
+   "Name": 1690000086,
+   "Desc": 1690000089
+  },
+  {
+   "ID": 601,
+   "CharacterID": 6,
+   "FieldID": 601,
+   "BestPoint": 170,
+   "EffectID": [
+    0
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "11201003=3"
+   ],
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 13,
+   "Name": 1690000084,
+   "Desc": 1690000087
+  },
+  {
+   "ID": 602,
+   "CharacterID": 6,
+   "FieldID": 602,
+   "BestPoint": 190,
+   "EffectID": [
+    4
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "12240001=3"
+   ],
+   "UnlockID": 601,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 15,
+   "Name": 1690000085,
+   "Desc": 1690000088
+  },
+  {
+   "ID": 603,
+   "CharacterID": 6,
+   "FieldID": 603,
+   "BestPoint": 190,
+   "EffectID": [
+    4
+   ],
+   "TacticalEquipNum": 0,
+   "Reward": [
+    "770002=30",
+    "1=30000"
+   ],
+   "UnlockID": 602,
+   "IntelCenterLevel": 1,
+   "HellStartRoundIndex": 15,
+   "Name": 1690000086,
+   "Desc": 1690000089
+  }
+ ]
+}

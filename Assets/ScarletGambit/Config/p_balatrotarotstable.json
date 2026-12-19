@@ -1,0 +1,208 @@
+{
+ "table": "P_BalatroTarotsTable",
+ "source": "p_balatrotarotstable.data",
+ "row_count": 18,
+ "schema": "syntax = \"proto2\";message P_BalatroTarotsTable{    /** åºå· */    optional uint32 ID = 1;    /** ç±»å */    optional int32 Type = 2;    /** ä½¿ç¨æ°é */    optional uint32 UseCount = 3;    /** åæ°1 */    optional uint32 Param = 4;    /** åè´¨ */    optional uint32 Quality = 5;    /** ä¹°å¥ä»·æ ¼ */    optional uint32 BuyPrice = 6;    /** åºå®ä»·æ ¼ */    optional uint32 SellPrice = 7;    /** åç§° */    optional uint64 CardName = 8;    /** æè¿° */    optional uint64 DescID = 9;    /** èµæºè·¯å¾ */    optional bytes DescImgPath = 10;}message P_BalatroTarotsTable_ARRAY {    repeated P_BalatroTarotsTable items = 1;}",
+ "rows": [
+  {
+   "ID": 1,
+   "Type": 1,
+   "UseCount": 2,
+   "Quality": 3,
+   "BuyPrice": 3,
+   "SellPrice": 1,
+   "CardName": 1692000011,
+   "DescID": 1692000012,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheEmpress.T_TarotCards_TheEmpress"
+  },
+  {
+   "ID": 2,
+   "Type": 2,
+   "UseCount": 2,
+   "Quality": 3,
+   "BuyPrice": 3,
+   "SellPrice": 1,
+   "CardName": 1692000021,
+   "DescID": 1692000022,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheHierophant.T_TarotCards_TheHierophant"
+  },
+  {
+   "ID": 3,
+   "Type": 3,
+   "UseCount": 1,
+   "Quality": 3,
+   "BuyPrice": 3,
+   "SellPrice": 1,
+   "CardName": 1692000031,
+   "DescID": 1692000032,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheLovers.T_TarotCards_TheLovers"
+  },
+  {
+   "ID": 4,
+   "Type": 4,
+   "Quality": 3,
+   "BuyPrice": 4,
+   "SellPrice": 3,
+   "CardName": 1692000041,
+   "DescID": 1692000042,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheHermit.T_TarotCards_TheHermit"
+  },
+  {
+   "ID": 5,
+   "Type": 5,
+   "UseCount": 3,
+   "Quality": 3,
+   "BuyPrice": 2,
+   "SellPrice": 1,
+   "CardName": 1692000051,
+   "DescID": 1692000052,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheStar.T_TarotCards_TheStar"
+  },
+  {
+   "ID": 6,
+   "Type": 6,
+   "UseCount": 3,
+   "Quality": 3,
+   "BuyPrice": 2,
+   "SellPrice": 1,
+   "CardName": 1692000061,
+   "DescID": 1692000062,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheMoon.T_TarotCards_TheMoon"
+  },
+  {
+   "ID": 7,
+   "Type": 7,
+   "UseCount": 3,
+   "Quality": 3,
+   "BuyPrice": 2,
+   "SellPrice": 1,
+   "CardName": 1692000071,
+   "DescID": 1692000072,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheSun.T_TarotCards_TheSun"
+  },
+  {
+   "ID": 8,
+   "Type": 8,
+   "UseCount": 3,
+   "Quality": 3,
+   "BuyPrice": 2,
+   "SellPrice": 1,
+   "CardName": 1692000081,
+   "DescID": 1692000082,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheWorld.T_TarotCards_TheWorld"
+  },
+  {
+   "ID": 9,
+   "Type": 9,
+   "UseCount": 1,
+   "Quality": 3,
+   "BuyPrice": 3,
+   "SellPrice": 1,
+   "CardName": 1692000091,
+   "DescID": 1692000092,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheTower.T_TarotCards_TheTower"
+  },
+  {
+   "ID": 10,
+   "Type": 10,
+   "UseCount": 1,
+   "Quality": 3,
+   "BuyPrice": 3,
+   "SellPrice": 1,
+   "CardName": 1692000101,
+   "DescID": 1692000102,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheChariot.T_TarotCards_TheChariot"
+  },
+  {
+   "ID": 11,
+   "Type": 11,
+   "UseCount": 1,
+   "Quality": 3,
+   "BuyPrice": 3,
+   "SellPrice": 1,
+   "CardName": 1692000111,
+   "DescID": 1692000112,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheJustice.T_TarotCards_TheJustice"
+  },
+  {
+   "ID": 12,
+   "Type": 12,
+   "UseCount": 1,
+   "Quality": 3,
+   "BuyPrice": 3,
+   "SellPrice": 1,
+   "CardName": 1692000121,
+   "DescID": 1692000122,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_Devil.T_TarotCards_Devil"
+  },
+  {
+   "ID": 13,
+   "Type": 14,
+   "UseCount": 1,
+   "Param": 2,
+   "Quality": 3,
+   "BuyPrice": 5,
+   "SellPrice": 2,
+   "CardName": 1692000131,
+   "DescID": 1692000132,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheFoil.T_TarotCards_TheFoil"
+  },
+  {
+   "ID": 14,
+   "Type": 15,
+   "UseCount": 1,
+   "Param": 3,
+   "Quality": 3,
+   "BuyPrice": 6,
+   "SellPrice": 3,
+   "CardName": 1692000141,
+   "DescID": 1692000142,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheHolographic.T_TarotCards_TheHolographic"
+  },
+  {
+   "ID": 15,
+   "Type": 16,
+   "UseCount": 1,
+   "Param": 4,
+   "Quality": 3,
+   "BuyPrice": 7,
+   "SellPrice": 3,
+   "CardName": 1692000151,
+   "DescID": 1692000152,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_ThePolychrome.T_TarotCards_ThePolychrome"
+  },
+  {
+   "ID": 16,
+   "Type": 17,
+   "UseCount": 1,
+   "Quality": 3,
+   "BuyPrice": 5,
+   "SellPrice": 2,
+   "CardName": 1692000161,
+   "DescID": 1692000162
+  },
+  {
+   "ID": 17,
+   "Type": 13,
+   "UseCount": 1,
+   "Param": 7,
+   "Quality": 3,
+   "BuyPrice": 3,
+   "SellPrice": 1,
+   "CardName": 1692000171,
+   "DescID": 1692000172,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheMagic.T_TarotCards_TheMagic"
+  },
+  {
+   "ID": 18,
+   "Type": 19,
+   "UseCount": 2,
+   "Quality": 3,
+   "BuyPrice": 3,
+   "SellPrice": 1,
+   "CardName": 1692000181,
+   "DescID": 1692000182,
+   "DescImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/TarotCards/T_TarotCards_TheDestruct.T_TarotCards_TheDestruct"
+  }
+ ]
+}

@@ -29,6 +29,16 @@ namespace TrustSP.Services.AutoStory
         /// <summary>命中点击后的冷却：等界面响应画面刷新，避免同一处连点。</summary>
         private const int ClickCooldownMs = 500;
 
+        // ── 「没找到」DEBUG 限流 ──
+        // 未命中时三个按钮每帧都打「没有找到（分数）」，10Hz×3 会刷出 ~20 行/秒：
+        // 分数每帧小幅波动导致连发折叠（只叠完全相同行）失效，日志文件 96% 被 DEBUG 占满，
+        // 日志窗口 2000 条显示缓冲也被 DEBUG 挤爆、INFO 被挤出。这里改为每按钮至少隔
+        // MissLogMinIntervalMs 才打一条，仍保留「隔几秒看一次分数趋势」的诊断价值。
+        private const int MissLogMinIntervalMs = 3000;
+        private readonly object _missLogLock = new();
+        private readonly Dictionary<string, DateTime> _missLastLogUtc = new();
+        private DateTime _noFrameLastLogUtc = DateTime.MinValue;
+
         private sealed record StoryButton(string Name, string FileName, Rect Roi, string InfoText)
         {
             /// <summary>模板灰度图；文件缺失或读取失败时为 null（跳过匹配）。</summary>
@@ -142,7 +152,7 @@ namespace TrustSP.Services.AutoStory
                         using var frame = _automation.GetLatestFrame();
                         if (frame == null || frame.Empty())
                         {
-                            _log.LogDebug("[自动剧情] 暂无最新画面，没有找到");
+                            LogNoFrameLimited();
                             delayMs = 300;
                         }
                         else
@@ -173,7 +183,7 @@ namespace TrustSP.Services.AutoStory
 
                 if (!MatchOne(frame, b.Roi, tpl, out double score, out int cx, out int cy))
                 {
-                    _log.LogDebug($"[自动剧情] {b.Name} 没有找到（最高 {score:F2}）");
+                    LogMissLimited(b.Name, score);
                     continue;
                 }
 
@@ -188,6 +198,36 @@ namespace TrustSP.Services.AutoStory
                 return true;
             }
             return false;
+        }
+
+        /// <summary>
+        /// 记录一次「没找到」，带限流：同一按钮两次记录之间至少隔 MissLogMinIntervalMs。
+        /// 分数每帧都在小幅波动，不限流会刷出 ~20 行/秒，把日志窗口缓冲和文件都淹掉；
+        /// 限流后仍能看到分数趋势（每按钮每 3 秒一条），命中时的日志不受影响（走独立 INFO/Debug）。
+        /// </summary>
+        private void LogMissLimited(string name, double score)
+        {
+            DateTime now = DateTime.UtcNow;
+            lock (_missLogLock)
+            {
+                if (_missLastLogUtc.TryGetValue(name, out var last) &&
+                    (now - last).TotalMilliseconds < MissLogMinIntervalMs)
+                    return;
+                _missLastLogUtc[name] = now;
+            }
+            _log.LogDebug($"[自动剧情] {name} 没有找到（最高 {score:F2}）");
+        }
+
+        /// <summary>「暂无最新画面」同样限流：引擎刚启动、首帧未到时每 300ms 打一次，也会刷屏。</summary>
+        private void LogNoFrameLimited()
+        {
+            DateTime now = DateTime.UtcNow;
+            lock (_missLogLock)
+            {
+                if ((now - _noFrameLastLogUtc).TotalMilliseconds < MissLogMinIntervalMs) return;
+                _noFrameLastLogUtc = now;
+            }
+            _log.LogDebug("[自动剧情] 暂无最新画面，没有找到");
         }
 
         /// <summary>在 ROI 内匹配单张模板。命中时返回模板中心（1080P 逻辑坐标）。</summary>

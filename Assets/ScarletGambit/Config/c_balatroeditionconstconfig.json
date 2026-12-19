@@ -1,0 +1,40 @@
+{
+ "table": "C_BalatroEditionConstConfig",
+ "source": "c_balatroeditionconstconfig.data",
+ "row_count": 4,
+ "schema": "syntax = \"proto2\";message C_BalatroEditionConstConfig{    /** å¯ä¸èªå¢ID */    optional uint32 ID = 1;    /** é® */    optional bytes Key = 2;    /** å¼ */    repeated bytes Value = 3;}message C_BalatroEditionConstConfig_ARRAY {    repeated C_BalatroEditionConstConfig items = 1;}",
+ "rows": [
+  {
+   "ID": 1,
+   "Key": "Foil",
+   "Value": [
+    "/Game/UI/VX/Icon/BalatroSpecial/Material/Vessel/MI_UI_Balatro_Vessel_H_01.MI_UI_Balatro_Vessel_H_01",
+    "/Game/UI/VX/Icon/BalatroSpecial/Material/Vessel/MI_UI_Balatro_Vessel_V_01.MI_UI_Balatro_Vessel_V_01"
+   ]
+  },
+  {
+   "ID": 2,
+   "Key": "Holographic",
+   "Value": [
+    "/Game/UI/VX/Icon/BalatroSpecial/Material/Scrub/MI_UI_Balatro_Scrub_H_01.MI_UI_Balatro_Scrub_H_01",
+    "/Game/UI/VX/Icon/BalatroSpecial/Material/Scrub/MI_UI_Balatro_Scrub_V_01.MI_UI_Balatro_Scrub_V_01"
+   ]
+  },
+  {
+   "ID": 3,
+   "Key": "Polychrome",
+   "Value": [
+    "/Game/UI/VX/Icon/BalatroSpecial/Material/Glass/MI_UI_Balatro_Glass_H_01.MI_UI_Balatro_Glass_H_01",
+    "/Game/UI/VX/Icon/BalatroSpecial/Material/Glass/MI_UI_Balatro_Glass_V_01.MI_UI_Balatro_Glass_V_01"
+   ]
+  },
+  {
+   "ID": 4,
+   "Key": "Negative",
+   "Value": [
+    "/Game/UI/VX/Icon/BalatroSpecial/Material/Laser/MI_UI_Balatro_Laser_H_01.MI_UI_Balatro_Laser_H_01",
+    "/Game/UI/VX/Icon/BalatroSpecial/Material/Laser/MI_UI_Balatro_Laser_V_01.MI_UI_Balatro_Laser_V_01"
+   ]
+  }
+ ]
+}

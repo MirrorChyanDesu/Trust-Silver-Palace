@@ -1,0 +1,89 @@
+<UserControl x:Class="TrustSP.Views.Pages.VersionActivity.ScarletGambit.ScarletGambitView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             mc:Ignorable="d"
+             d:DesignHeight="620" d:DesignWidth="920"
+             Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}">
+
+    <!-- 红藤秘弈行内展开设置：自动出牌状态 / 策略决策 / 对账与日志。
+         启动与运行都由 AutomationViewModel → RoundCoordinator 负责，View 只做绑定展示。 -->
+    <StackPanel Margin="16,10,16,14">
+        <DockPanel LastChildFill="True" Margin="0,0,0,8">
+            <TextBlock Text="红藤秘弈 · 自动出牌" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding EngineLabel}" Opacity="0.65" Margin="14,0,0,0" VerticalAlignment="Center" />
+        </DockPanel>
+
+        <WrapPanel Margin="0,0,0,10">
+            <Button Content="开始" Command="{Binding StartCommand}" IsEnabled="{Binding CanStart}" Padding="14,5" Margin="0,0,8,6" />
+            <Button Content="{Binding PauseButtonText}" Command="{Binding PauseResumeCommand}" IsEnabled="{Binding CanPause}" Padding="14,5" Margin="0,0,8,6" />
+            <Button Content="停止" Command="{Binding StopCommand}" IsEnabled="{Binding CanStop}" Padding="14,5" Margin="0,0,8,6" />
+            <Button Content="单步" Command="{Binding StepCommand}" IsEnabled="{Binding CanStep}" Padding="14,5" Margin="0,0,8,6" />
+            <Button Content="重置账本" Command="{Binding ResetCommand}" Padding="14,5" Margin="0,0,8,6" />
+            <Button Content="清空日志" Command="{Binding ClearLogsCommand}" Padding="14,5" Margin="0,0,8,6" />
+        </WrapPanel>
+
+        <!-- 回合与进度 -->
+        <Border BorderThickness="1" CornerRadius="6" Padding="12,10" BorderBrush="#33888888" Margin="0,0,0,10">
+            <StackPanel>
+                <WrapPanel>
+                    <TextBlock Text="状态：" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding StatusText}" Margin="0,0,20,0" />
+                    <TextBlock Text="{Binding Round.RoundText}" Margin="0,0,20,0" />
+                    <TextBlock Text="{Binding Round.LimitText}" />
+                </WrapPanel>
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="累计分 / 目标分：" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Round.ScoreText}" FontSize="15" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="尚需分数：" FontWeight="SemiBold" Margin="16,0,0,0" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="0" Grid.Column="3" Text="{Binding Round.NeedText}" FontSize="15" VerticalAlignment="Center" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="剩余出牌次数：" FontWeight="SemiBold" Margin="0,6,0,0" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Round.HandsText}" FontSize="15" Margin="0,6,0,0" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="可达性：" FontWeight="SemiBold" Margin="16,6,0,0" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding Round.ReachabilityText}" Margin="0,6,0,0" VerticalAlignment="Center" />
+                </Grid>
+
+                <TextBlock Text="识别手牌：" FontWeight="SemiBold" Margin="0,10,0,0" />
+                <TextBlock Text="{Binding Round.HandText}" TextWrapping="Wrap" Margin="0,2,0,0" />
+
+                <TextBlock Text="最近决策：" FontWeight="SemiBold" Margin="0,10,0,0" />
+                <TextBlock Text="{Binding LastDecisionText}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                <TextBlock Text="{Binding Round.LastDecisionSummary}" TextWrapping="Wrap" Opacity="0.7" Margin="0,2,0,0" FontSize="12" />
+            </StackPanel>
+        </Border>
+
+        <!-- 最近一次决策追踪（可回放记录摘要） -->
+        <TextBlock Text="最近一次决策记录（候选前十 / 选择 / 对账）" FontWeight="SemiBold" Margin="0,0,0,4" />
+        <TextBox Text="{Binding LastTraceText, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True"
+                 Height="150" Margin="0,0,0,10" FontFamily="Consolas" FontSize="12"
+                 TextWrapping="NoWrap" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" />
+
+        <!-- 运行日志 -->
+        <TextBlock Text="运行日志（决策 / 执行 / 对账 / 异常）" FontWeight="SemiBold" Margin="0,0,0,4" />
+        <Border BorderThickness="1" CornerRadius="6" BorderBrush="#33888888" Height="240">
+            <ListBox ItemsSource="{Binding Logs}" BorderThickness="0" Background="Transparent"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" FontFamily="Consolas" FontSize="12">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+    </StackPanel>
+</UserControl>

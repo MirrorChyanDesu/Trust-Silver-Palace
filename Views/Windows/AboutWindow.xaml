@@ -28,14 +28,14 @@
                           FontTypography="Title"
                           Margin="0,0,0,16"/>
 
-            <ui:TextBlock Text="版本：V0.0.11"
+            <ui:TextBlock Text="版本：V1.0.0"
                           Margin="0,0,0,12"/>
 
             <TextBlock TextWrapping="Wrap" Margin="0,0,0,12">
                 <Run Text="项目地址："/>
-                <Hyperlink NavigateUri="https://github.com/TrustSP/TrustSP"
+                <Hyperlink NavigateUri="https://github.com/TrustNTE/Trust-Silver-Palace"
                            RequestNavigate="Hyperlink_OnRequestNavigate">
-                    https://github.com/TrustSP/TrustSP
+                    https://github.com/TrustNTE/Trust-Silver-Palace
                 </Hyperlink>
             </TextBlock>
 

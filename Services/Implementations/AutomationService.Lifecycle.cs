@@ -90,6 +90,8 @@ namespace TrustSP.Services
             try { _idleGuardCts.Cancel(); } catch { }
             try { _cts?.Cancel(); } catch { }
             try { _dispatchCts?.Cancel(); } catch { }
+            // 软件退出：不管引擎线程是否来得及收尾，都先把游戏窗口还原（幂等）
+            try { _gameService.RestoreGameWindow(); } catch { }
         }
 
         public void WaitForExit(int timeoutMs)

@@ -112,8 +112,6 @@ namespace TrustSP.Services.Implementations
             // 2) 嵌套任务配置对象（独立 ObservableObject，改动不冒泡，逐个挂）
             object?[] nested =
             {
-                config.Fishing, config.Music, config.Paw, config.Apartment,
-                config.Fountain, config.Market, config.Gift, config.VolleyballHeart,
                 config.Hunt, config.Pilgrimage, config.Dps, config.Dungeon,
                 config.DevTools, config.MapMatch, config.FishingCatchBattle
             };

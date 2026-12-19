@@ -48,6 +48,7 @@ namespace TrustSP.Services.Implementations
         private readonly WindowMessenger _windowMessenger;
         private readonly IInputService _inputService;
         private readonly ILogService _logService;
+        private readonly IConfigService _configService;
 
         /// <summary>串行化所有截图调用：ScreenCapturer 的引擎会话不支持并发 Capture，必须一张截完再截下一张。</summary>
         private readonly object _captureLock = new();
@@ -64,12 +65,15 @@ namespace TrustSP.Services.Implementations
         private long _costSumMs;
         private int _costCount;
 
-        public GameService(IInputService inputService, ILogService logService)
+        public GameService(IInputService inputService, ILogService logService, IConfigService configService)
         {
             _inputService = inputService;
             _logService = logService;
+            _configService = configService;
             _windowMessenger = new WindowMessenger();
             _screenCapturer.OnEngineLog = msg => _logService.LogCapture(msg);
+            // 上次程序被强杀、没来得及还原游戏窗口：启动时补还原
+            Services.Game.WindowMode.WindowModeManager.TryRepairOnStartup(msg => _logService.LogInfo(msg));
         }
 
         public async Task<bool> AutoLaunchGameAsync(string? configuredLauncherPath, CancellationToken token)
@@ -155,8 +159,73 @@ namespace TrustSP.Services.Implementations
             }
             _logService.LogInfo($"[截图引擎] 本次启用 {ScreenCapturer.DescribeEngine(captureMode)}");
 
+            // 启动时窗口模式：记录游戏原始窗口状态，再把游戏缩放成所选分辨率（停止引擎时还原）
+            ApplyWindowMode(hWnd);
+
             _windowMessenger.SendActivateMessages(hWnd);
             _windowMessenger.StartKeepAlive(hWnd);
+        }
+
+        /// <summary>按配置把游戏切换为窗口模式并缩放到所选分辨率；开关关闭时不处理。</summary>
+        private void ApplyWindowMode(IntPtr hWnd)
+        {
+            try
+            {
+                var cfg = _configService.Load();
+                if (!cfg.WindowModeOnStart) return;
+                if (!Services.Game.WindowMode.WindowModeManager.TryParseResolution(cfg.WindowResolution, out int w, out int h))
+                {
+                    w = 1920; h = 1080;
+                }
+                Services.Game.WindowMode.WindowModeManager.Apply(hWnd, w, h, msg => _logService.LogInfo(msg), cfg.RestoreWindowOnStop);
+            }
+            catch (Exception ex)
+            {
+                _logService.LogWarning($"[窗口模式] 切换失败：{ex.GetType().Name}: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// 停止截图引擎 / 退出软件时的收尾：按「游戏窗口分辨率设置」决定是否还原游戏窗口。
+        /// 还原窗口大小 → 还原成启动前的状态；保持窗口大小 → 不还原，只丢弃记录。
+        /// 没有记录时不做任何事，可重复调用。
+        /// </summary>
+        public void RestoreGameWindow()
+        {
+            if (!_configService.Load().RestoreWindowOnStop)
+            {
+                Services.Game.WindowMode.WindowModeManager.Forget(msg => _logService.LogInfo(msg));
+                return;
+            }
+            Services.Game.WindowMode.WindowModeManager.Restore(msg => _logService.LogInfo(msg));
+        }
+
+        /// <summary>
+        /// 运行中修改窗口模式开关 / 分辨率后立即生效（无需重启截图引擎）：
+        /// 开关关闭 → 立即还原游戏窗口；开关开启 → 立即按新分辨率缩放（原始窗口记录保持不变）。
+        /// 引擎未运行时只保存配置，下次启动引擎时生效。
+        /// </summary>
+        public void UpdateWindowMode()
+        {
+            IntPtr hwnd;
+            lock (_captureLock) hwnd = _currentHwnd;
+            if (hwnd == IntPtr.Zero) return;   // 引擎未运行：配置已保存，下次启动引擎时生效
+            try
+            {
+                var cfg = _configService.Load();
+                if (!cfg.WindowModeOnStart)
+                {
+                    // 运行中关闭开关 = 用户明确要求不再管理窗口：无论是否设置「保持窗口大小」，都立即还原
+                    Services.Game.WindowMode.WindowModeManager.Restore(msg => _logService.LogInfo(msg));
+                    _logService.LogInfo("[窗口模式] 开关已关闭，游戏窗口已还原为原始状态");
+                    return;
+                }
+                ApplyWindowMode(hwnd);
+            }
+            catch (Exception ex)
+            {
+                _logService.LogWarning($"[窗口模式] 运行中调整失败：{ex.GetType().Name}: {ex.Message}");
+            }
         }
 
         /// <summary>
@@ -289,11 +358,12 @@ namespace TrustSP.Services.Implementations
             }
         }
 
-        /// <summary>解绑：清掉窗口句柄，之后 CaptureFrame() 返回空；保活消息停止。</summary>
+        /// <summary>解绑：清掉窗口句柄，之后 CaptureFrame() 返回空；保活消息停止；游戏窗口还原为启动前的状态。</summary>
         public void StopCapture()
         {
             lock (_captureLock) _currentHwnd = IntPtr.Zero;
             _windowMessenger.StopKeepAlive();
+            RestoreGameWindow();
         }
 
         public void Click(IntPtr hWnd, int x, int y)

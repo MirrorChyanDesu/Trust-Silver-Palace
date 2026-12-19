@@ -1,0 +1,32 @@
+{
+ "table": "P_BalatroCardPackgeTable",
+ "source": "p_balatrocardpackgetable.data",
+ "row_count": 3,
+ "schema": "syntax = \"proto2\";message P_BalatroCardPackgeTable{    /** åºå· */    optional uint32 ID = 1;    /** å¡åID */    optional uint32 CardID = 2;    /** æè½ID */    optional uint32 DropID = 3;    /** æ½åæ°é */    optional uint32 DropNum = 4;    /** è·å¾æ°é */    optional uint32 RewardNum = 5;    /** ä»·æ ¼ */    optional uint32 Price = 6;}message P_BalatroCardPackgeTable_ARRAY {    repeated P_BalatroCardPackgeTable items = 1;}",
+ "rows": [
+  {
+   "ID": 1,
+   "CardID": 1001,
+   "DropID": 1,
+   "DropNum": 3,
+   "RewardNum": 1,
+   "Price": 6
+  },
+  {
+   "ID": 2,
+   "CardID": 1002,
+   "DropID": 1,
+   "DropNum": 5,
+   "RewardNum": 2,
+   "Price": 8
+  },
+  {
+   "ID": 3,
+   "CardID": 1003,
+   "DropID": 2,
+   "DropNum": 6,
+   "RewardNum": 1,
+   "Price": 10
+  }
+ ]
+}

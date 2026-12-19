@@ -62,6 +62,9 @@ namespace TrustSP.Services
         /// <summary>运行中切换截图引擎（设置页下拉框热切换入口）：立即生效，无需重启截图引擎。</summary>
         public void UpdateCaptureMode(string? rawMode) => _gameService.UpdateCaptureMode(rawMode);
 
+        /// <summary>运行中修改「启动时窗口模式」开关或分辨率：立即缩放 / 还原游戏窗口，无需重启截图引擎。</summary>
+        public void UpdateWindowMode() => _gameService.UpdateWindowMode();
+
         // ===== 预览延迟统计：「截图时刻 → 预览窗口显示时刻」，心跳日志输出平均/最大值 =====
         private long _previewLatencySumMs;
         private long _previewLatencyMaxMs;

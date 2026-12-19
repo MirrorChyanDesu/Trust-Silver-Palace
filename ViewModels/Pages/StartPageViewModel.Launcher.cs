@@ -13,6 +13,14 @@ namespace TrustSP.ViewModels.Pages
             if (!string.IsNullOrEmpty(picked)) GamePath = picked;
         }
 
+        /// <summary>直启自动推导失败时的兜底：手动选择游戏本体 Shipping.exe（选完立即刷新推导结果并保存）。</summary>
+        [RelayCommand]
+        private void BrowseDirectGameExe()
+        {
+            string? picked = _fileDialogService.PickOpenFile("可执行文件 (*.exe)|*.exe", title: $"请选择游戏本体 {GameConstants.GameExe}");
+            if (!string.IsNullOrEmpty(picked)) DirectGameExePath = picked;
+        }
+
         [RelayCommand]
         private void AutoDetectGamePath()
         {

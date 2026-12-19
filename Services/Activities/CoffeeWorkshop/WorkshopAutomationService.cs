@@ -67,6 +67,10 @@ namespace TrustSP.Services.Activities.CoffeeWorkshop
         private const int QteDoneNoBarFrames = 12; // 已做过 QTE / 跳过控火后：条没出现即结束(~0.9s)
         private const int QteHardMaxMs = 8000;     // 单段 QTE 外层硬上限
         private const int FrothWaitMs = 6000;      // 含雪顶的单等打发条的时间上限(ms)，进段有过场
+        // 疑似结束确认窗(ms)：「两色消失/打发页消失」后先等这么久，等完成卡片或下一位客人来认账才判本单结束。
+        // 依据：10fps 采样下「换段过渡」也会让色带消失 2~5 帧（实测 0.2~0.5s，日志里 10 次过渡有 5 次已数到 2/3），
+        // 以前 3 帧就 FinishRound → 把换段当成本单结束 → 后面读到同一张单 →「不是豆杯页」→ 归位失败 → 停机（2026-12-19 14:25 / 15:03）。
+        private const int FrothEndConfirmMs = 900;
         private const int EntryTimeoutMs = 90000;  // 入口等待硬上限(ms)：按钮识别不到/点了不进场都自动报错停止
         private const int SettleTimeoutMs = 90000; // 结算等待硬上限(ms)：弹窗遮挡/模板缺失不无限轮询
 
@@ -84,6 +88,8 @@ namespace TrustSP.Services.Activities.CoffeeWorkshop
         private bool _orderNeedHeat;
         private bool _orderNeedFroth;
         private DateTime _lastFrothPressUtc = DateTime.MinValue;
+        private bool _frothEndPending;              // 疑似结束（两色消失/打发页消失/下一位客人命中）→ 进确认窗等认账，不立刻判本单结束
+        private long _frothEndPendingTick;          // 进确认窗的时刻（单调时钟）
 
         // ── 结算检测（节流 + 双确认）──
         private int _settleProbeTick;
@@ -455,6 +461,27 @@ namespace TrustSP.Services.Activities.CoffeeWorkshop
                             _qteProbeFrames = 0;
                             return 300;
                         }
+                        // QTE 现场自愈：画面还停在控火/打发页（色带、判定条、工序图标任一在）→ 说明这一单其实没做完，
+                        // 只是上一段被误判结束。此时绝不能点重置（整单作废），切回对应阶段接着做完即可。
+                        string? qteStage = DetectQteStage(frame, frameGray);
+                        if (qteStage != null)
+                        {
+                            _beanPageRetry = 0;
+                            if (qteStage == "froth")
+                            {
+                                Info("[流程] 当前仍在打发牛奶页（识别到打发条/打发页/订单图标 Order_Froth）→ 不重置，切回打发阶段继续");
+                                ResetFrothState();
+                                _stage = WorkshopStage.Froth;
+                            }
+                            else
+                            {
+                                Info("[流程] 当前仍在控火页（识别到判定条/控火页/订单图标 Order_Heat）→ 不重置，切回控火阶段继续");
+                                _qteEntered = false; _qteWatchMs = 0; _qteProbeFrames = 0;
+                                ResetFrothState();
+                                _stage = WorkshopStage.Heat;
+                            }
+                            return 100;
+                        }
                         _beanPageRetry++;
                         if (_beanPageRetry > 2)
                         {
@@ -634,19 +661,56 @@ namespace TrustSP.Services.Activities.CoffeeWorkshop
             // 真实时钟（Environment.TickCount64 差值）：原 +=60 是假时钟，实机每帧 100~200ms，门槛会晚触发
             _frothStageMs = (int)Math.Min(int.MaxValue, Environment.TickCount64 - _frothStageStartTick);
 
-            // 0) 先读色带：同一 ROI [1261,285,1292,779] 里 判断RGB efcf8a 与控制RGB fff5c4 上下滑动；
-            //    两者在 ROI 里都消失 = 打发牛奶结束（主判据）。
+            // 0) 先读色带：同一 ROI [1261,285,1292,779] 里 判断RGB efcf8a 与控制RGB fff5c4 上下滑动。
+            //    两色消失只是「疑似结束」：换段过渡也会消失 2~5 帧（见 FrothEndConfirmMs 注释），先进确认窗等认账。
             var r = _froth.Read(frame);
             bool anyColor = r.JudgeFound || r.PointerFound;
-            if (anyColor) { _frothSeenBar = true; _frothGoneFrames = 0; }
+
+            // ── 疑似结束确认窗：等「完成卡片 / 下一位客人」认账才算真结束；色带或打发页重现 = 换段，继续打发 ──
+            if (_frothEndPending)
+            {
+                if (FinishCupHit(frame) || NewCustomerInOrderBar(frame) || _froth.NextCustomerVisible(frame))
+                {
+                    long waited = Environment.TickCount64 - _frothEndPendingTick;
+                    FinishRound($"确认结束：完成卡片/下一位客人已出现（疑似结束后 {waited}ms 认账，共按了 {_frothPressCount} 次空格）");
+                    return 200;
+                }
+                if (anyColor || FrothPageVisible(frame, frameGray))
+                {
+                    Info($"[打发] 确认窗内{(anyColor ? "色带" : "打发页")}重现 → 刚才的消失是换段过渡，不是结束 → 复位计数继续打发");
+                    _frothEndPending = false;
+                    _frothGoneFrames = 0;
+                    _frothPageGoneHits = 0;
+                    _nextCustomerHits = 0;
+                    // 不 return：本帧落到下面照常处理（两色重合就按空格）
+                }
+                else if (Environment.TickCount64 - _frothEndPendingTick >= FrothEndConfirmMs)
+                {
+                    FinishRound($"确认窗 {FrothEndConfirmMs}ms 内既没完成卡片/下一位客人、色带/打发页也没重现 → 打发牛奶结束（刚按了 {_frothPressCount} 次空格）");
+                    return 200;
+                }
+                else
+                {
+                    return 60;
+                }
+            }
+
+            if (anyColor)
+            {
+                _frothSeenBar = true;
+                _frothGoneFrames = 0;
+                // 条回来了，之前的"结束判据"计数也一并清零：旧代码不清零，计数会攒着，条重现后凑满 3 帧照样误判「打发页模板消失→结束」。
+                _frothPageGoneHits = 0;
+                _nextCustomerHits = 0;
+            }
             else if (_frothSeenBar)
             {
                 _frothGoneFrames++;
                 Debug($"[打发] 两色都消失：连续 {_frothGoneFrames}/3 帧（曾见条=是）");
                 if (_frothGoneFrames >= 3)
                 {
-                    FinishRound($"判断RGB(efcf8a)与控制RGB(fff5c4)都消失 → 打发牛奶结束（刚按了 {_frothPressCount} 次空格）");
-                    return 200;
+                    BeginFrothEndPending($"两色都消失（连续 {_frothGoneFrames} 帧，刚按了 {_frothPressCount} 次空格）");
+                    return 60;
                 }
             }
 
@@ -672,10 +736,10 @@ namespace TrustSP.Services.Activities.CoffeeWorkshop
                     Debug($"[打发] 结束判据：订单栏豆={nextByOrderBar} 打发页消失={nextByPage}（连续 {_frothPageGoneHits}/3 帧）");
                     if (_frothPageGoneHits >= 3)
                     {
-                        FinishRound(nextByOrderBar
-                            ? "订单栏豆模板出现（下一位客人已到）→ 打发牛奶结束，回读单"
-                            : "打发页模板消失（FrothMilk 不在）→ 打发牛奶结束，回读单");
-                        return 200;
+                        BeginFrothEndPending(nextByOrderBar
+                            ? "订单栏豆模板出现（下一位客人已到）"
+                            : "打发页模板消失（FrothMilk 不在）");
+                        return 60;
                     }
                 }
                 else _frothPageGoneHits = 0;
@@ -687,8 +751,8 @@ namespace TrustSP.Services.Activities.CoffeeWorkshop
                 _nextCustomerHits++;
                 if (_nextCustomerHits >= 3)
                 {
-                    FinishRound($"识别到下一位客人（CoffeeBean 连续 {_nextCustomerHits} 帧命中）");
-                    return 200;
+                    BeginFrothEndPending($"识别到下一位客人（CoffeeBean 连续 {_nextCustomerHits} 帧命中）");
+                    return 60;
                 }
             }
             else _nextCustomerHits = 0;
@@ -785,6 +849,19 @@ namespace TrustSP.Services.Activities.CoffeeWorkshop
             _stage = WorkshopStage.ReadingOrder;
         }
 
+        /// <summary>
+        /// 打发「疑似结束」→ 进确认窗（不立刻 FinishRound）。
+        /// 理由：色带消失既可能是本单做完，也可能只是命中后换段过渡（条短暂隐藏再出现）；
+        /// 等完成卡片/下一位客人认账才判结束，色带或打发页重现则判换段并复位计数继续打发。
+        /// </summary>
+        private void BeginFrothEndPending(string why)
+        {
+            if (_frothEndPending) return;
+            _frothEndPending = true;
+            _frothEndPendingTick = Environment.TickCount64;
+            Info($"[打发] 疑似结束：{why} → 进确认窗 {FrothEndConfirmMs}ms 等完成卡片/下一位客人认账");
+        }
+
         private void ResetFrothState()
         {
             _frothStageStartTick = Environment.TickCount64;
@@ -797,6 +874,8 @@ namespace TrustSP.Services.Activities.CoffeeWorkshop
             _frothSeenBar = false;
             _frothGoneFrames = 0;
             _lastFrothPressUtc = DateTime.MinValue;
+            _frothEndPending = false;
+            _frothEndPendingTick = 0;
         }
 
         /// <summary>取模板：自动兼容 _btu 后缀（图集里 Pot_btu / FrothMilk_btu 归到键 Pot / FrothMilk）。</summary>
@@ -872,6 +951,25 @@ namespace TrustSP.Services.Activities.CoffeeWorkshop
 
         private bool OrderIconsKnown()
             => GetTplsAny("Order_Heat", false).Count > 0 && GetTplsAny("Order_Froth", false).Count > 0;
+
+        /// <summary>
+        /// 画面是否还停在 QTE 页（打发/控火）：MakeCup 判「不是豆杯第一页」时先认一下现场。
+        /// 场景：打发阶段把换段过渡误判成结束 → 回读单仍是同一张单 → MakeCup 发现不在豆杯页；此时若去点重置，
+        /// 整单会被从头作废，而正确做法是切回 QTE 阶段接着做完。
+        /// 顺序：先看实时 UI（色带 / 判定条 / 页面模板，最直接），再看订单栏工序图标（Order_Froth/Order_Heat 工序进行中才亮）。
+        /// 命中返回 "froth" / "heat"，都不是返回 null。
+        /// </summary>
+        private string? DetectQteStage(Mat frame, Mat? frameGray)
+        {
+            var fr = _froth.Read(frame);
+            if (fr.JudgeFound || fr.PointerFound) return "froth";
+            if (FrothPageVisible(frame, frameGray)) return "froth";
+            if (OrderIconsKnown() && MatchTplInRect(frame, "Order_Froth", new[] { 442, 924, 543, 1023 }, 0.78, frameGray: frameGray)) return "froth";
+            if (_heat.HasQteGauge(frame, Debug)) return "heat";
+            if (HeatPageVisible(frame, frameGray)) return "heat";
+            if (OrderIconsKnown() && MatchTplInRect(frame, "Order_Heat", new[] { 307, 919, 411, 1024 }, 0.78, frameGray: frameGray)) return "heat";
+            return null;
+        }
 
         /// <summary>是否已换到新一位客人：完成卡片 finish_cup_Tea 出现，或订单栏豆子 ≠ 当前正在做的这单的豆。
         /// 注意不能只看"订单栏有没有豆"——正在做的这一单豆一直在订单栏第一位，会误判。</summary>
@@ -1445,15 +1543,20 @@ namespace TrustSP.Services.Activities.CoffeeWorkshop
 
         /// <summary>
         /// 归位两步走（2026-12-15 用户标定）：
-        ///   ① 点重置↺（找图优先，找不到才用标定中心 478,966）；
-        ///   ② 重置后必然弹出「重新制作」→ 找图点它中心，这才真正回到第一位客人。
+        ///   ① 点重置↺（找图命中 ≥0.80 才点）；
+        ///   ② 重置后必然弹出「重新制作」→ 找图命中 ≥0.80 才点它中心，这才真正回到第一位客人。
         /// 只点重置不点重新制作，会一直停在弹窗上，状态机却以为已经回豆杯页。
+        /// 收严理由（2026-12-19）：全天 16 条归位找图记录得分全是 0.24~0.38（0 次成功命中），
+        /// 之前命中不了就按标定中心硬点——但归位几乎都是在「按钮不在画面上」的失败现场触发的，
+        /// 标定中心在那些画面上什么都没有，白点还可能误触别的按钮。现在只有模板/配置真缺失才走标定中心，
+        /// 按钮不在画面上就什么都不点；归位不成功由调用方的重试计数（_beanPageRetry / _verifyFailRounds）兜底报错停。
         /// </summary>
         private void ClickResetAndRemake(string action)
         {
             // ① 重置↺
             var reset = RoiCatalog.Roi.ResetButton;
             bool clickedReset = false;
+            bool resetFallback = false;   // 仅"配置/模板缺项"才允许标定中心兜底；识别低分不等于缺项，不兜底
             using (var frame = _automation.GetLatestFrame())
             {
                 if (frame != null && !frame.Empty())
@@ -1461,24 +1564,41 @@ namespace TrustSP.Services.Activities.CoffeeWorkshop
                     var tpls = _templates.Get("Reset");
                     var roi = reset.Rect != null && reset.Rect.Length >= 4 ? AroundRect(reset.Rect, frame, 60) : (Rect?)null;
                     if (tpls.Count == 0)
+                    {
+                        resetFallback = true;
                         Debug("[找图] 重置↺：图集里没有 Reset 模板 → 走标定中心");
+                    }
                     else if (roi == null)
+                    {
+                        resetFallback = true;
                         Debug("[找图] 重置↺：roi.resetButton.rect 缺失 → 走标定中心");
+                    }
                     else if (PanelVerificationService.LocateInFrame(frame, tpls, false, roi.Value, out var rr, out double sc, out double sca))
                     {
                         Debug($"[找图] 重置↺：得分 {sc:F3} @尺度 {sca:F2} 框=({rr[0]},{rr[1]})-({rr[2]},{rr[3]})");
                         if (sc >= 0.80) { ClickCenter(rr, action + "·重置↺"); clickedReset = true; }
-                        else Debug($"[找图] 重置↺ 得分 {sc:F3} < 0.80 → 改用标定中心");
+                        else Debug($"[找图] 重置↺ 得分 {sc:F3} < 0.80 → 按钮不在画面上，不点（避免乱点）");
                     }
-                    else Debug("[找图] 重置↺：搜索区里没找到（可能按钮不在画面上）→ 改用标定中心");
+                    else Debug("[找图] 重置↺：搜索区里没找到（按钮不在画面上）→ 不点");
                 }
             }
-            if (!clickedReset) ClickResetButton(action + "·重置↺");
+            if (!clickedReset && resetFallback)
+            {
+                Debug("[找图] 重置↺：模板/配置缺项 → 按标定中心兜底");
+                ClickResetButton(action + "·重置↺");
+                clickedReset = true;
+            }
+            if (!clickedReset)
+            {
+                Debug($"[流程] {action}：重置↺ 没点到 → 不再处理「重新制作」");
+                return;
+            }
 
             // ② 重新制作
             Thread.Sleep(350);
             var rem = RoiCatalog.Roi.RemakeButton;
             bool clickedRemake = false;
+            bool remFallback = false;
             using (var frame2 = _automation.GetLatestFrame())
             {
                 if (frame2 != null && !frame2.Empty())
@@ -1486,21 +1606,27 @@ namespace TrustSP.Services.Activities.CoffeeWorkshop
                     var tpls2 = _templates.Get("Remake");
                     var roi2 = rem.Rect != null && rem.Rect.Length >= 4 ? AroundRect(rem.Rect, frame2, 70) : (Rect?)null;
                     if (tpls2.Count == 0)
+                    {
+                        remFallback = true;
                         Debug("[找图] 重新制作：图集里没有 Remake 模板 → 走标定中心");
+                    }
                     else if (roi2 == null)
+                    {
+                        remFallback = true;
                         Debug("[找图] 重新制作：roi.remakeButton.rect 缺失 → 走标定中心");
+                    }
                     else if (PanelVerificationService.LocateInFrame(frame2, tpls2, false, roi2.Value, out var r2, out double sc2, out double sca2))
                     {
                         Debug($"[找图] 重新制作：得分 {sc2:F3} @尺度 {sca2:F2} 框=({r2[0]},{r2[1]})-({r2[2]},{r2[3]})");
                         if (sc2 >= 0.80) { ClickCenter(r2, "重新制作·回第一位客人"); clickedRemake = true; }
-                        else Debug($"[找图] 重新制作 得分 {sc2:F3} < 0.80 → 改用标定中心");
+                        else Debug($"[找图] 重新制作 得分 {sc2:F3} < 0.80 → 按钮不在画面上，不点（避免乱点）");
                     }
-                    else Debug("[找图] 重新制作：搜索区里没找到 → 改用标定中心");
+                    else Debug("[找图] 重新制作：搜索区里没找到（按钮不在画面上）→ 不点");
                 }
             }
-            if (!clickedRemake)
+            if (!clickedRemake && remFallback && rem.Rect != null && rem.Rect.Length >= 4)
             {
-                Debug($"[流程] 重新制作 没找到图 → 按标定中心点 ({rem.Click?[0]},{rem.Click?[1]})（兜底）");
+                Debug($"[流程] 重新制作：模板/配置缺项 → 按标定中心兜底点 ({rem.Click?[0]},{rem.Click?[1]})");
                 ClickCenter(rem.Rect, "重新制作·回第一位客人");
             }
             Thread.Sleep(300);

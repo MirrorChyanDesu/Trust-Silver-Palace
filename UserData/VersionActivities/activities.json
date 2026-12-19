@@ -11,6 +11,17 @@
       "tags": [ "钓鱼" ],
       "sortOrder": 1,
       "enabled": true
+    },
+    {
+      "id": "scarlet-gambit",
+      "title": "红藤秘弈",
+      "version": "1.5",
+      "stage": "Current",
+      "route": "ScarletGambit",
+      "description": "自动出牌：识别手牌后由策略选择得分最高的合法组合，围绕回合目标分完成出牌",
+      "tags": [ "卡牌" ],
+      "sortOrder": 2,
+      "enabled": true
     }
   ]
 }

@@ -1,12 +1,13 @@
 {
-  "version": "0.0.11",
+  "version": "1.0.0",
   "gray": 100,
-  "release_note": "目前只支持 GitHub 下载。常驻活动仅开放超强音和自动钓鱼，其他功能尚未完成。",
-  "download_url_template": "https://github.com/TrustSP/TrustSP/releases/download/v{version}/TrustSP_v{version}.zip",
+  "release_note": "当前发布版本",
+  "download_url_template": "https://github.com/TrustNTE/Trust-Silver-Palace/releases/download/v{version}/TrustSP_v{version}.zip",
   "download_urls": {
-    "github": "https://github.com/TrustSP/TrustSP/releases/download/v{version}/TrustSP_v{version}.zip"
+    "github": "https://github.com/TrustNTE/Trust-Silver-Palace/releases/download/v{version}/TrustSP_v{version}.zip"
   },
   "sha256": {
-    "0.0.11": "4d5173d83886fb6ff90e69ccfd339631f852c615ba98831b3048831c49eac6c1"
+    "0.0.11": "4d5173d83886fb6ff90e69ccfd339631f852c615ba98831b3048831c49eac6c1",
+    "1.0.0": ""
   }
 }

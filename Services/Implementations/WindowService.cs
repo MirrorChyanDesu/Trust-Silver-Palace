@@ -19,10 +19,8 @@ namespace TrustSP.Services.Implementations
         private PipWindow? _pipWindow;
         private OverlayWindow? _overlayWindow;
         private IEnumerable<TrustSP.Views.Controls.LogEntryLevel>? _maskAllowedLevels; // 遮罩级别过滤缓存（窗口未建时先记住）
-        private AutoMusicDebugWindow? _autoMusicDebugWindow;
         private MapMatchDebugWindow? _mapMatchDebugWindow;
         private MinimapPreviewWindow? _minimapPreviewWindow;
-        private AutoFishingPreviewWindow? _autoFishingPreviewWindow;
 
         public WindowService(IClipboardService clipboardService)
         {
@@ -285,24 +283,6 @@ namespace TrustSP.Services.Implementations
             if (_hotkeyHintWindow != null) _hotkeyHintWindow.Opacity = opacity;
         }
 
-        public void ShowAutoMusicDebugWindow(object dataContext)
-        {
-            if (_autoMusicDebugWindow == null || !_autoMusicDebugWindow.IsVisible)
-            {
-                _autoMusicDebugWindow = new AutoMusicDebugWindow
-                {
-                    DataContext = dataContext,
-                    Owner = Application.Current.MainWindow
-                };
-                // 用户点右上角X关闭时，也恢复主界面
-                _autoMusicDebugWindow.Closed += (s, e) => { _autoMusicDebugWindow = null; RestoreMainWindowFocus(); };
-                _autoMusicDebugWindow.Show();
-            }
-            else
-            {
-                _autoMusicDebugWindow.Activate();
-            }
-        }
 
         public void ShowStartErrorWindow()
         {
@@ -374,33 +354,7 @@ namespace TrustSP.Services.Implementations
             RestoreMainWindowFocus();
         }
 
-        public Window? ShowAutoFishingPreviewWindow(AutoFishingPreviewViewModel viewModel)
-        {
-            if (_autoFishingPreviewWindow == null || !_autoFishingPreviewWindow.IsVisible)
-            {
-                _autoFishingPreviewWindow = new AutoFishingPreviewWindow
-                {
-                    DataContext = viewModel,
-                    Owner = Application.Current.MainWindow
-                };
-                // 用户点右上角X关闭时，也恢复主界面
-                _autoFishingPreviewWindow.Closed += (s, e) => { _autoFishingPreviewWindow = null; RestoreMainWindowFocus(); };
-                _autoFishingPreviewWindow.Show();
-                return _autoFishingPreviewWindow;
-            }
-            else
-            {
-                _autoFishingPreviewWindow.Activate();
-                return _autoFishingPreviewWindow;
-            }
-        }
 
-        public void CloseAutoFishingPreviewWindow()
-        {
-            _autoFishingPreviewWindow?.Close();
-            _autoFishingPreviewWindow = null;
-            RestoreMainWindowFocus();
-        }
 
         public bool ShowMirrorDisclaimerDialog() => new MirrorDisclaimerWindow().ShowDialog() == true;
 

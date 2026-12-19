@@ -1,0 +1,64 @@
+{
+ "table": "P_BalatroShopTable",
+ "source": "p_balatroshoptable.data",
+ "row_count": 7,
+ "schema": "syntax = \"proto2\";message P_BalatroShopTable{    /** åºå· */    optional uint32 ID = 1;    /** ååºID */    optional uint32 ShopID = 2;    /** æ§½ä½1æè½ç»ID */    optional uint32 Slot1DropId = 3;    /** æ§½ä½2æè½ç»ID */    optional uint32 Slot2DropId = 4;    /** æ§½ä½3æè½ç»ID */    optional uint32 Slot3DropId = 5;    /** æ§½ä½4æè½ç»ID */    optional uint32 Slot4DropId = 6;}message P_BalatroShopTable_ARRAY {    repeated P_BalatroShopTable items = 1;}",
+ "rows": [
+  {
+   "ID": 1,
+   "ShopID": 100,
+   "Slot1DropId": 10001,
+   "Slot2DropId": 10001,
+   "Slot3DropId": 102,
+   "Slot4DropId": 103
+  },
+  {
+   "ID": 2,
+   "ShopID": 106,
+   "Slot1DropId": 10601,
+   "Slot2DropId": 10601,
+   "Slot3DropId": 102,
+   "Slot4DropId": 103
+  },
+  {
+   "ID": 3,
+   "ShopID": 107,
+   "Slot1DropId": 10701,
+   "Slot2DropId": 10701,
+   "Slot3DropId": 102,
+   "Slot4DropId": 103
+  },
+  {
+   "ID": 4,
+   "ShopID": 108,
+   "Slot1DropId": 10801,
+   "Slot2DropId": 10801,
+   "Slot3DropId": 102,
+   "Slot4DropId": 103
+  },
+  {
+   "ID": 5,
+   "ShopID": 300,
+   "Slot1DropId": 301,
+   "Slot2DropId": 10001,
+   "Slot3DropId": 102,
+   "Slot4DropId": 103
+  },
+  {
+   "ID": 6,
+   "ShopID": 400,
+   "Slot1DropId": 10001,
+   "Slot2DropId": 10001,
+   "Slot3DropId": 402,
+   "Slot4DropId": 103
+  },
+  {
+   "ID": 7,
+   "ShopID": 500,
+   "Slot1DropId": 501,
+   "Slot2DropId": 502,
+   "Slot3DropId": 102,
+   "Slot4DropId": 103
+  }
+ ]
+}

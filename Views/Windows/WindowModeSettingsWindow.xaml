@@ -1,0 +1,84 @@
+<ui:FluentWindow x:Class="TrustSP.Views.Windows.WindowModeSettingsWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:helpers="clr-namespace:TrustSP.Helpers"
+                 Title="{helpers:Trans '游戏窗口分辨率设置'}"
+                 Width="520" Height="340"
+                 WindowStartupLocation="CenterScreen"
+                 ResizeMode="NoResize"
+                 WindowBackdropType="Mica"
+                 ExtendsContentIntoTitleBar="True"
+                 Icon="/Assets/titlelogo.ico"
+                 Background="{ui:ThemeResource ApplicationBackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="{helpers:Trans '游戏窗口分辨率设置'}" ShowMaximize="False" ShowMinimize="False" ShowClose="True">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="/Assets/titlelogo.ico" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <Grid Grid.Row="1" Margin="24,6,24,22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- 说明 -->
+            <ui:TextBlock Grid.Row="0" FontTypography="Body" TextWrapping="Wrap"
+                          Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}"
+                          Text="{helpers:Trans '停止截图引擎或退出软件时，游戏窗口是否还原成调整前的大小'}" />
+
+            <!-- 选项 1：保持窗口大小 -->
+            <ui:Card Grid.Row="1" Margin="0,12,0,0" Padding="16,12"
+                     HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="KeepRadio" GroupName="WindowRestoreMode" VerticalAlignment="Center" Checked="OnKeepChecked"
+                                 Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}" Cursor="Hand" MinWidth="20" />
+                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                        <ui:TextBlock FontTypography="Body" FontWeight="SemiBold"
+                                      Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}"
+                                      Text="{helpers:Trans '保持窗口大小'}" />
+                        <ui:TextBlock FontTypography="Caption" Margin="0,2,0,0" TextWrapping="Wrap"
+                                      Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}"
+                                      Text="{helpers:Trans '设置窗口大小后，停止程序不还原窗口大小'}" />
+                    </StackPanel>
+                </StackPanel>
+            </ui:Card>
+
+            <!-- 选项 2：恢复窗口大小（默认） -->
+            <ui:Card Grid.Row="2" Margin="0,8,0,0" Padding="16,12"
+                     HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="RestoreRadio" GroupName="WindowRestoreMode" VerticalAlignment="Center" IsChecked="True" Checked="OnRestoreChecked"
+                                 Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}" Cursor="Hand" MinWidth="20" />
+                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                        <ui:TextBlock FontTypography="Body" FontWeight="SemiBold"
+                                      Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}"
+                                      Text="{helpers:Trans '恢复窗口大小'}" />
+                        <ui:TextBlock FontTypography="Caption" Margin="0,2,0,0" TextWrapping="Wrap"
+                                      Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}"
+                                      Text="{helpers:Trans '设置窗口大小后，停止程序还原窗口大小'}" />
+                    </StackPanel>
+                </StackPanel>
+            </ui:Card>
+
+            <!-- 提示 -->
+            <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="2,0,0,0">
+                <ui:SymbolIcon Symbol="Lightbulb24" FontSize="16" VerticalAlignment="Center"
+                               Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}" />
+                <ui:TextBlock Margin="8,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap"
+                              Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}"
+                              Text="{helpers:Trans '游戏内可以恢复原始比例'}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>

@@ -1,0 +1,114 @@
+<UserControl x:Class="TrustSP.Views.Pages.CommunityPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:helpers="clr-namespace:TrustSP.Helpers"
+             mc:Ignorable="d"
+             d:DesignHeight="634" d:DesignWidth="840"
+             Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}">
+
+    <UserControl.Resources>
+        <!-- 群卡片容器：不整卡可点，因此用 Border 而不是 Button。
+             颜色全部引用 DynamicResource 主题画刷，深浅色主题自动适配。 -->
+        <Style x:Key="GroupCard" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="16,14" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+
+        <!-- 群序号徽标（Q1 ...）：主题强调色底 + 反色文字 -->
+        <Style x:Key="IndexBadge" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="7,1" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="32,20,28,12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- 页头：标题 + 副标题（一键加群统一放在下方群卡片右侧，与「复制群号」同一行） -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+            <ui:TextBlock Text="{helpers:Trans '交流社区'}"
+                          FontSize="20" FontWeight="Bold"
+                          Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <ui:TextBlock Text="{helpers:Trans '遇到问题或想聊天，欢迎加入官方 QQ 群'}"
+                          FontSize="12" Margin="0,4,0,0"
+                          Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <!-- 群数据与 Assets/Docs/Web/Nte_QQGroup.html 保持一致：目前仅一个官方群（1140863015）；
+                     复制按钮的 Tag 为纯群号（写入剪贴板），增删群时同步改序号徽标、名称、群号文本与 Tag；
+                     卡片右侧「复制群号」「加入QQ群」两个按钮放在同一行 -->
+                <Border Style="{StaticResource GroupCard}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Width="46" Height="46" CornerRadius="10"
+                                Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                            <ui:SymbolIcon Symbol="PeopleCommunity24" FontSize="20"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                        </Border>
+
+                        <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Style="{StaticResource IndexBadge}" Margin="0,0,8,0">
+                                    <ui:TextBlock Text="Q1" FontSize="11" FontWeight="SemiBold"
+                                                  Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+                                </Border>
+                                <ui:TextBlock Text="{helpers:Trans '官方一群'}"
+                                              FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"
+                                              Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <ui:SymbolIcon Symbol="People24" FontSize="13" VerticalAlignment="Center"
+                                               Margin="0,0,5,0"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                <ui:TextBlock Text="1140 863 015" FontSize="13" VerticalAlignment="Center"
+                                              Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- 同一行两个操作：复制群号 + 加入QQ群 -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <ui:Button Appearance="Secondary" VerticalAlignment="Center"
+                                       MinWidth="108" Margin="0,0,8,0"
+                                       Content="{helpers:Trans '复制群号'}"
+                                       Tag="1140863015"
+                                       Click="CopyGroupNumber_Click">
+                                <ui:Button.Icon>
+                                    <ui:SymbolIcon Symbol="Copy24" FontSize="14" />
+                                </ui:Button.Icon>
+                            </ui:Button>
+                            <ui:Button Appearance="Primary" VerticalAlignment="Center"
+                                       MinWidth="108"
+                                       Content="{helpers:Trans '加入QQ群'}"
+                                       Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                       Click="JoinQQGroup_Click">
+                                <ui:Button.Icon>
+                                    <ui:SymbolIcon Symbol="PeopleCommunity24" FontSize="14" />
+                                </ui:Button.Icon>
+                            </ui:Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

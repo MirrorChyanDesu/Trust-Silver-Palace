@@ -16,17 +16,9 @@ namespace TrustSP.Models
         // 常驻活动模块配置
         // 这里的配置项会在玩家点击对应的任务卡片时生效
         // ==========================================
-        public AutoFishingConfig Fishing { get; set; } = new();           // 自动钓鱼配置（包含键位、卖鱼买饵等）
-        public AutoMusicConfig Music { get; set; } = new();               // 自动音游配置（判定阈值、键位D F J K等）
-        public AutoPawConfig Paw { get; set; } = new();                   // 自动粉爪配置
-        public AutoApartmentConfig Apartment { get; set; } = new();       // 自动公寓配置（体力、副本挑战等）
-        public AutoFountainConfig Fountain { get; set; } = new();         // 喷泉签到配置
-        public AutoMarketConfig Market { get; set; } = new();             // 福荫集市配置
-        public AutoGiftConfig Gift { get; set; } = new();                 // 羁绊礼物配置（送谁、送几个）
-        public AutoVolleyballHeartConfig VolleyballHeart { get; set; } = new(); // 排球之心配置
         public AutoHuntConfig Hunt { get; set; } = new();                 // 异象追猎配置（体力、目标Boss）
         public AutoPilgrimageConfig Pilgrimage { get; set; } = new();     // 异象巡礼配置
-        public AutoRedeemConfig AutoRedeem { get; set; } = new();         // 自动兑换码配置（兑换码列表、坐标等）
+        public AutoRedeemConfig AutoRedeem { get; set; } = new();        // 自动兑换码配置（兑换码列表、坐标等；供兑换码窗口/一键兑换使用）
         public AutoDungeonConfig Dungeon { get; set; } = new();           // 自动副本配置
         public MapMatchConfig MapMatch { get; set; } = new();             // 地图追踪配置（小地图取值圆心/半径、采样保存）
         public PositionCaptureConfig PositionCapture { get; set; } = new();
@@ -56,6 +48,15 @@ namespace TrustSP.Models
         /// <summary>画中画窗口显示位置 (0=左下 1=右下 2=左上 3=右上)，默认右下角。</summary>
         [ObservableProperty]
         private int _pipPosition = 1;
+        /// <summary>启动截图引擎时，是否把游戏切换为窗口模式并缩放到所选分辨率（停止引擎/退出软件时还原原始窗口）。默认启用。</summary>
+        [ObservableProperty]
+        private bool _windowModeOnStart = true;
+        /// <summary>窗口模式下游戏客户区分辨率（文本如 "1920×1080"，16:9 档位）。默认 1920×1080。</summary>
+        [ObservableProperty]
+        private string _windowResolution = "1920×1080";
+        /// <summary>停止截图引擎 / 退出软件时是否把游戏窗口还原成调整前的大小。false = 保持窗口大小不还原。默认 true（还原）。</summary>
+        [ObservableProperty]
+        private bool _restoreWindowOnStop = true;
         /// <summary>录制页录制模式（持久化用户上次选择）。枚举序列化为字符串，调整枚举顺序不破坏旧配置。</summary>
         [ObservableProperty]
         private RecordMode _recordMode = RecordMode.MacroOnly;
@@ -132,7 +133,17 @@ namespace TrustSP.Models
         // ==========================================
         // 游戏守护配置
         // ==========================================
-        [ObservableProperty] private bool _autoUpdateGame = true;             // 启动器检测到更新时，是否自动更新游戏
+        /// <summary>
+        /// 启动方式：Launcher=唤醒官方启动器（默认，兼容旧配置）；Direct=免启动器直启。
+        /// 默认 Launcher 保证老用户升级后行为不变。
+        /// </summary>
+        [ObservableProperty] private string _launchMode = TrustSP.Helpers.GameConstants.LaunchModeLauncher;
+        /// <summary>
+        /// 直启用的游戏本体（Shipping.exe）手动兜底路径：仅在启动器目录附近自动推导失败时才需要填，
+        /// 留空时始终走自动推导。用于应对启动器与游戏本体装在不同位置的极端情况。
+        /// </summary>
+        [ObservableProperty] private string _directGameExePath = string.Empty;
+        [ObservableProperty] private bool _autoUpdateGame = true;             // 启动器检测到更新时，是否自动更新游戏（直启模式下语义：直启失败回退启动器时是否自动更新）
         [ObservableProperty] private bool _autoEnterGame = true;              // 更新完成后，是否自动点击“进入游戏”
         [ObservableProperty] private bool _autoReconnectEnabled = true;       // 掉线时，是否自动点击重连
         [ObservableProperty] private bool _autoRestartOnCrash = true;         // 游戏闪退时，是否自动重启游戏

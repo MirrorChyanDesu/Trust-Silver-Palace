@@ -9,6 +9,7 @@ using System.Windows;
 using TrustSP.Helpers;
 using TrustSP.Models;
 using TrustSP.Services;
+using TrustSP.Services.Game;
 using TrustSP.Services.Implementations;
 using TrustSP.Services.Interfaces;
 
@@ -45,6 +46,24 @@ namespace TrustSP.ViewModels.Pages
         [ObservableProperty] private bool _isBackgroundMode = false;
         [ObservableProperty] private string _gamePath = string.Empty;
         [ObservableProperty] private string _triggerInterval = "50";
+
+        // ==========================================
+        // 启动方式（游戏守护配置）
+        // Launcher = 启动器启动（默认，原有流程）；Direct = 免启动器直启
+        // ==========================================
+        [ObservableProperty] private string _launchMode = GameConstants.LaunchModeLauncher;
+        // 直启用的游戏本体手动兜底路径：仅自动推导失败时才需要填，留空始终走自动推导
+        [ObservableProperty] private string _directGameExePath = string.Empty;
+        // 直接模式下路径框下方展示的推导结果（成功=绿色路径，失败=黄色提示 + 选择按钮）
+        [ObservableProperty] private string _directShippingExePreview = string.Empty;
+
+        public bool IsDirectLaunchMode => string.Equals(LaunchMode, GameConstants.LaunchModeDirect, StringComparison.OrdinalIgnoreCase);
+        // 各行的显隐：两条并排属性，XAML 直接绑定 Visibility，省去多层转换器
+        public Visibility LauncherOptionsVisibility => IsDirectLaunchMode ? Visibility.Collapsed : Visibility.Visible;
+        public Visibility DirectOptionsVisibility => IsDirectLaunchMode ? Visibility.Visible : Visibility.Collapsed;
+        public Visibility DirectShippingFoundVisibility => IsDirectLaunchMode && _directShippingFound ? Visibility.Visible : Visibility.Collapsed;
+        public Visibility DirectShippingMissingVisibility => IsDirectLaunchMode && !_directShippingFound ? Visibility.Visible : Visibility.Collapsed;
+        private bool _directShippingFound;
 
         // 定时刷日志的 Timer
         private readonly System.Threading.Timer _logFlushTimer;
@@ -98,6 +117,10 @@ namespace TrustSP.ViewModels.Pages
             StartGameTogether = _config.StartGameTogether;
             AutoUpdateGame = _config.AutoUpdateGame;
             AutoEnterGame = _config.AutoEnterGame;
+            // 旧配置没有这两个字段，反序列化后分别是默认值 Launcher / 空串 → 老用户行为不变
+            LaunchMode = _config.LaunchMode == GameConstants.LaunchModeDirect
+                ? GameConstants.LaunchModeDirect : GameConstants.LaunchModeLauncher;
+            DirectGameExePath = _config.DirectGameExePath ?? string.Empty;
             IsBackgroundMode = _config.IsBackgroundMode;
             MaskOpacity = _config.MaskOpacity;
             MaskTextOpacity = _config.MaskTextOpacity;
@@ -154,6 +177,7 @@ namespace TrustSP.ViewModels.Pages
             _logFlushTimer = new System.Threading.Timer(_ => FlushLogs(), null, 200, 200);
             // 初始化完毕，关掉防抖锁
             _isInitializing = false;
+            RefreshDirectShippingExePreview();
 
         }
 
@@ -266,6 +290,8 @@ namespace TrustSP.ViewModels.Pages
             config.StartGameTogether = this.StartGameTogether;
             config.AutoUpdateGame = this.AutoUpdateGame;
             config.AutoEnterGame = this.AutoEnterGame;
+            config.LaunchMode = this.LaunchMode;
+            config.DirectGameExePath = this.DirectGameExePath ?? string.Empty;
             config.IsBackgroundMode = this.IsBackgroundMode;
             config.MaskOpacity = this.MaskOpacity;
             config.MaskTextOpacity = this.MaskTextOpacity;
@@ -286,15 +312,61 @@ namespace TrustSP.ViewModels.Pages
             config.StartCaptureWithEngine = SelectedCaptureWithEngine == "启用";
             config.PipEnabled = IsPipEnabled;
             config.PipPosition = SelectedPipPositionIndex;
+            config.WindowModeOnStart = IsWindowModeEnabled;
+            config.WindowResolution = SelectedWindowResolution;
+            config.RestoreWindowOnStop = _config.RestoreWindowOnStop;
             _configService.Save(config);
         }
 
         // if (!_isInitializing) 守卫
-        partial void OnGamePathChanged(string value) { if (!_isInitializing) SaveCurrentConfig(); }
+        partial void OnGamePathChanged(string value)
+        {
+            if (!_isInitializing) SaveCurrentConfig();
+            RefreshDirectShippingExePreview();
+        }
         partial void OnTriggerIntervalChanged(string value) { if (!_isInitializing) SaveCurrentConfig(); }
         partial void OnStartGameTogetherChanged(bool value) { if (!_isInitializing) SaveCurrentConfig(); }
         partial void OnAutoUpdateGameChanged(bool value) { if (!_isInitializing) SaveCurrentConfig(); }
         partial void OnAutoEnterGameChanged(bool value) { if (!_isInitializing) SaveCurrentConfig(); }
+        partial void OnLaunchModeChanged(string value)
+        {
+            if (!_isInitializing) SaveCurrentConfig();
+            OnPropertyChanged(nameof(IsDirectLaunchMode));
+            OnPropertyChanged(nameof(LauncherOptionsVisibility));
+            OnPropertyChanged(nameof(DirectOptionsVisibility));
+            RefreshDirectShippingExePreview();
+        }
+        partial void OnDirectGameExePathChanged(string value)
+        {
+            if (!_isInitializing) SaveCurrentConfig();
+            RefreshDirectShippingExePreview();
+        }
+
+        /// <summary>
+        /// 刷新直启模式下路径框下方的本体推导结果：
+        /// 启动器路径无效时与启动流程一致，先回退注册表探测，保证界面显示与真正直启用的是同一条路径。
+        /// </summary>
+        private void RefreshDirectShippingExePreview()
+        {
+            if (!IsDirectLaunchMode)
+            {
+                _directShippingFound = false;
+                OnPropertyChanged(nameof(DirectShippingFoundVisibility));
+                OnPropertyChanged(nameof(DirectShippingMissingVisibility));
+                return;
+            }
+
+            string? launcherPath = GamePath;
+            if (string.IsNullOrWhiteSpace(launcherPath) || !System.IO.File.Exists(launcherPath))
+                launcherPath = RegistryHelper.FindLauncherPath();
+
+            _directShippingFound = DirectLaunchService.TryResolveShippingExe(launcherPath, DirectGameExePath, out string exe, out string why);
+            DirectShippingExePreview = _directShippingFound
+                ? $"→ 推导出的游戏本体：{exe}"
+                : $"未找到游戏本体：{why}，请点右侧手动选择 {GameConstants.GameExe}";
+            OnPropertyChanged(nameof(DirectShippingFoundVisibility));
+            OnPropertyChanged(nameof(DirectShippingMissingVisibility));
+        }
         partial void OnIsBackgroundModeChanged(bool value) { if (!_isInitializing) SaveCurrentConfig(); }
         partial void OnIsRunningChanged(bool value) => OnPropertyChanged(nameof(PreviewPlaceholderVisibility));
 

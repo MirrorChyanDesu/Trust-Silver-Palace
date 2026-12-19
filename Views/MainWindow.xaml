@@ -127,12 +127,6 @@
                         <ui:SymbolIcon Symbol="Trophy24" />
                     </ui:NavigationViewItem.Icon>
                 </ui:NavigationViewItem>
-                <!-- 常驻活动：点击后提示加班制作中 -->
-                <ui:NavigationViewItem Content="{helpers:Trans '常驻活动'}" Tag="WipTaskSettings" Click="WipNavItem_Click">
-                    <ui:NavigationViewItem.Icon>
-                        <ui:SymbolIcon Symbol="TaskListSquareLtr24" />
-                    </ui:NavigationViewItem.Icon>
-                </ui:NavigationViewItem>
 
                 <ui:NavigationViewItem Content="{helpers:Trans '万能事务'}" TargetPageType="{x:Type pages:UniversalTasksView}">
                     <ui:NavigationViewItem.Icon>
@@ -183,6 +177,27 @@
                     <ui:NavigationViewItem.Icon>
                         <ui:SymbolIcon Symbol="Flash24" />
                     </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+
+                <!-- 社区：二级菜单，含友情链接与交流社区两个页面 -->
+                <ui:NavigationViewItem Content="{helpers:Trans '社区'}" Tag="None" Cursor="Hand">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:SymbolIcon Symbol="PeopleCommunity24" />
+                    </ui:NavigationViewItem.Icon>
+
+                    <ui:NavigationViewItem.MenuItems>
+                        <ui:NavigationViewItem Content="{helpers:Trans '友情链接'}" TargetPageType="{x:Type pages:CommunityLinksPage}">
+                            <ui:NavigationViewItem.Icon>
+                                <ui:SymbolIcon Symbol="Link24" />
+                            </ui:NavigationViewItem.Icon>
+                        </ui:NavigationViewItem>
+
+                        <ui:NavigationViewItem Content="{helpers:Trans '交流社区'}" TargetPageType="{x:Type pages:CommunityPage}">
+                            <ui:NavigationViewItem.Icon>
+                                <ui:SymbolIcon Symbol="Chat24" />
+                            </ui:NavigationViewItem.Icon>
+                        </ui:NavigationViewItem>
+                    </ui:NavigationViewItem.MenuItems>
                 </ui:NavigationViewItem>
 
                 <!-- 全局功能搜索：搜索框 + 编号结果列表，点击结果跳转到对应功能 -->

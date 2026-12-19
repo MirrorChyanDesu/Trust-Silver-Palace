@@ -51,6 +51,7 @@ namespace TrustSP.Services
         private readonly NteGameStateTemplateService _tpl;
         private readonly ScreenCapturer _screen = new();
         private readonly NteRenderContextManager _renderCtx;
+        private readonly DirectLaunchService _directLaunch = new();   // 免启动器直启：复现启动器握手直接拉游戏本体
 
         public SupervisorState State { get; private set; } = SupervisorState.Idle;
         public event Action<SupervisorState>? OnStateChanged;
@@ -115,6 +116,11 @@ namespace TrustSP.Services
             SetState(SupervisorState.Launching);
             _inGameConfirmed = false;
 
+            // 免启动器直启模式下，进入首屏和回退启动器都按“自动进入”处理：
+            // 界面里直启模式已隐藏「自动进入游戏」开关，直启本身的目的就是一口气进到首屏。
+            bool directMode = string.Equals(config.LaunchMode, GameConstants.LaunchModeDirect, StringComparison.OrdinalIgnoreCase);
+            bool autoEnterGame = directMode || config.AutoEnterGame;
+
             if (GameRunning())
             {
                 _log.Log("游戏已在运行，跳过启动器流程。");
@@ -125,11 +131,37 @@ namespace TrustSP.Services
                     _latestGameHwnd = hwnd0; SetState(SupervisorState.Running);
                     // 玩家可能是自己点的“进入游戏”：同样要接上首屏监听
                     // （确认框 / 标题 Logo / CLICK TO START / 已在游戏内，全靠它按当前画面判断）
-                    if (config.AutoEnterGame)
+                    if (autoEnterGame)
                         _ = ClickToStartIfPresentAsync(hwnd0, config, token);
                     return hwnd0;
                 }
                 _log.LogWarning("检测到游戏进程但一直没等到游戏窗口，转去唤醒启动器…");
+            }
+
+            // ---------- 免启动器直启 ----------
+            // 成功：直接拿到游戏窗口，接首屏监听返回，完全不经过启动器。
+            // 失败（路径推导不出 / 进程提前退出 / 30 秒无窗口）：记日志后继续往下走原有启动器流程，
+            // 由启动器负责基础包大版本更新和进入游戏。
+            if (directMode)
+            {
+                string? directLauncherPath = config.GamePath;
+                if (string.IsNullOrWhiteSpace(directLauncherPath) || !File.Exists(directLauncherPath))
+                    directLauncherPath = RegistryHelper.FindLauncherPath();
+
+                _log.Log("[直启] 启动方式=免启动器直启，尝试直接启动游戏本体…");
+                var direct = await _directLaunch.LaunchAsync(directLauncherPath, config.DirectGameExePath, _log, token);
+                if (token.IsCancellationRequested) return IntPtr.Zero;
+
+                if (direct.Success && direct.Hwnd != IntPtr.Zero)
+                {
+                    _latestGameHwnd = direct.Hwnd;
+                    SetState(SupervisorState.Running);
+                    _log.Log("[直启] 游戏窗口已就绪，接首屏流程（标题 Logo → CLICK TO START）");
+                    _ = ClickToStartIfPresentAsync(direct.Hwnd, config, token);
+                    return direct.Hwnd;
+                }
+
+                _log.LogWarning($"[直启] 失败（{direct.Reason}），回退到启动器流程（含基础包更新）…");
             }
 
             if (_btnTpl.Count == 0)
@@ -218,7 +250,7 @@ namespace TrustSP.Services
                     if (gh != IntPtr.Zero) { _latestGameHwnd = gh; SetState(SupervisorState.Running); _log.LogInfo("[监管器] 游戏窗口已就绪"); }
 
                     // UE5 首屏是 “CLICK TO START” 提示，不点它就一直停在标题花屏界面
-                    if (gh != IntPtr.Zero && config.AutoEnterGame)
+                    if (gh != IntPtr.Zero && autoEnterGame)
                         _ = ClickToStartIfPresentAsync(gh, config, token);   // 不阻塞：引擎照常启动，后台等提示出现再点
 
                     return gh;
@@ -291,7 +323,7 @@ namespace TrustSP.Services
                     }
                     else if (startHit is Rect st)
                     {
-                        if (!config.AutoEnterGame)
+                        if (!autoEnterGame)
                         {
                             if ((DateTime.Now - _lastIdleLog).TotalSeconds > 10)
                             {
@@ -456,7 +488,7 @@ namespace TrustSP.Services
                         _inGameConfirmed = true;
                         _restartCount = 0;
                         SetState(SupervisorState.Running);
-                        _log.Log($"[游戏首屏][{_router.CurrentDrive.ToConfigString()}]识别到 {inGameBy}，已经在游戏内，停止首屏流程（不再置顶）");
+                        _log.Log($"[游戏首屏] 识别到玩家UID（{inGameBy}），游戏本体已启动，跳转实时触发");
                         await ResumePendingTasksAsync(config);
                         return;
                     }

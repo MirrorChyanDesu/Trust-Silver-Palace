@@ -30,15 +30,14 @@ namespace TrustSP.Tests
     }
 
     [Fact]
-    public void Fish_FindsBothFishingAndCatchBattle()
+    public void Fish_FindsFishingCatchBattleActivity()
     {
         var service = CreateService();
 
         var (items, total) = service.Search("鱼");
 
-        Assert.Equal(2, total);
-        Assert.Contains(items, e => e.Id == "task.fishing");
-        Assert.Contains(items, e => e.Id == "activity:fishing-catch-battle");
+        Assert.Equal(1, total);
+        Assert.Equal("activity:fishing-catch-battle", items[0].Id);
     }
 
     [Fact]
@@ -46,11 +45,12 @@ namespace TrustSP.Tests
     {
         var service = CreateService();
 
-        var (items, total) = service.Search("钓鱼 挂机");
+        var (items, total) = service.Search("OCR 识别");
 
         Assert.Equal(1, total);
-        Assert.Equal("task.fishing", items[0].Id);
-        Assert.Equal(0, service.Search("钓鱼 音游").Total);    }
+        Assert.Equal("start.ocr", items[0].Id);
+        Assert.Equal(0, service.Search("OCR 钓鱼").Total);
+    }
 
     [Fact]
     public void MatchIsCaseInsensitive_AndSortsNameHitsFirst()

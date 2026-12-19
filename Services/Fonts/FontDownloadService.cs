@@ -16,7 +16,7 @@ namespace TrustSP.Services.Fonts
     {
         // GitHub Release 资产直链（releases/download/...），不是 releases/tag/... 网页链接
         private const string DownloadUrl =
-            "https://github.com/TrustSP/TrustSP/releases/download/Fonts_v0.0.01/fonts_V0.0.1.zip";
+            "https://github.com/TrustNTE/Trust-Silver-Palace/releases/download/Fonts_v0.0.01/fonts_V0.0.1.zip";
 
         // 字体包 SHA256（下载后校验；以后更新字体包时同步改这里）
         private const string ExpectedSha256 =

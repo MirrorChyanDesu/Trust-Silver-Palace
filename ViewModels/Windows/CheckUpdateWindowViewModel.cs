@@ -172,7 +172,8 @@ namespace TrustSP.ViewModels
                 if (System.IO.File.Exists(htmlPath))
                     Process.Start(new ProcessStartInfo(htmlPath) { UseShellExecute = true });
                 else
-                    Process.Start(new ProcessStartInfo("https://qm.qq.com/q/ZiqhFvJio2") { UseShellExecute = true });
+                    // 兜底链接与交流社区页保持一致：官方加群链接（1140863015 群）
+                    Process.Start(new ProcessStartInfo("https://qm.qq.com/q/LOFjdqvQI2") { UseShellExecute = true });
             }
             catch (Exception ex)
             {

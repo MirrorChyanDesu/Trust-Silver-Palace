@@ -1,0 +1,6308 @@
+{
+ "table": "P_BalatroPVEFieldTable",
+ "source": "p_balatropvefieldtable.data",
+ "row_count": 484,
+ "schema": "syntax = \"proto2\";message P_BalatroPVEFieldTable{    /** åºå· */    optional uint32 ID = 1;    /** å³å¡ID */    optional uint32 FieldID = 2;    /** åååºå· */    optional uint32 RoundIndex = 3;    /** å¯¹æNPCèµæº */    repeated uint32 NPCResources = 4;    /** ç®æ ç§¯å */    optional uint32 GoalPoint = 5;    /** æèå¥å± */    optional uint32 RewardID = 6;    /** ååç»æåè¿å¥çååºID */    optional uint32 ShopID = 7;    /** å¤å·å¥å±é¢åæ¬¡æ° */    optional uint32 RepeatedDropNum = 8;    /** æä»¤ç»éªæ°é */    optional uint32 BattlePassExpNum = 9;    /** é¦æ¬¡è¿å¥ååºID */    optional uint32 FirstShopID = 10;    /** é¦æ¬¡è¿å¥çç»ID */    optional uint32 DecKID = 11;}message P_BalatroPVEFieldTable_ARRAY {    repeated P_BalatroPVEFieldTable items = 1;}",
+ "rows": [
+  {
+   "ID": 10101,
+   "FieldID": 101,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 120,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 0,
+   "BattlePassExpNum": 0,
+   "FirstShopID": 300,
+   "DecKID": 101
+  },
+  {
+   "ID": 10102,
+   "FieldID": 101,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 20,
+   "FirstShopID": 400,
+   "DecKID": 102
+  },
+  {
+   "ID": 10103,
+   "FieldID": 101,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 40,
+   "FirstShopID": 500,
+   "DecKID": 103
+  },
+  {
+   "ID": 10104,
+   "FieldID": 101,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1000,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 60,
+   "DecKID": 104
+  },
+  {
+   "ID": 10105,
+   "FieldID": 101,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1500,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 80,
+   "DecKID": 105
+  },
+  {
+   "ID": 10106,
+   "FieldID": 101,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2000,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 10201,
+   "FieldID": 102,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 0,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 10202,
+   "FieldID": 102,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 10203,
+   "FieldID": 102,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 10204,
+   "FieldID": 102,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1000,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 10205,
+   "FieldID": 102,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1500,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 10206,
+   "FieldID": 102,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2000,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 10207,
+   "FieldID": 102,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3000,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 5,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 10208,
+   "FieldID": 102,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 4500,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 10301,
+   "FieldID": 103,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 0,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 10302,
+   "FieldID": 103,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 10303,
+   "FieldID": 103,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 10304,
+   "FieldID": 103,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1000,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 10305,
+   "FieldID": 103,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1500,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 10306,
+   "FieldID": 103,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2000,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 10307,
+   "FieldID": 103,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3000,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 5,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 10308,
+   "FieldID": 103,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 4500,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 10309,
+   "FieldID": 103,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 6000,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 10310,
+   "FieldID": 103,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 4,
+   "ShopID": 100,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 10401,
+   "FieldID": 104,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 10402,
+   "FieldID": 104,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 10403,
+   "FieldID": 104,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 10404,
+   "FieldID": 104,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 10405,
+   "FieldID": 104,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1500,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 5,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 10406,
+   "FieldID": 104,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 10407,
+   "FieldID": 104,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 10408,
+   "FieldID": 104,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 4500,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 10409,
+   "FieldID": 104,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 6000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 10410,
+   "FieldID": 104,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 11,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 10411,
+   "FieldID": 104,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 10500,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 13,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 10412,
+   "FieldID": 104,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 14000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 15,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 10413,
+   "FieldID": 104,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 125
+  },
+  {
+   "ID": 10414,
+   "FieldID": 104,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 24000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 17,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 10415,
+   "FieldID": 104,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 32000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 135
+  },
+  {
+   "ID": 10416,
+   "FieldID": 104,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 35000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 19,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 10417,
+   "FieldID": 104,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 52500,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 10418,
+   "FieldID": 104,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 70000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 10419,
+   "FieldID": 104,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 75000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 10420,
+   "FieldID": 104,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 112500,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 10501,
+   "FieldID": 105,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 10502,
+   "FieldID": 105,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 10503,
+   "FieldID": 105,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 10504,
+   "FieldID": 105,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1100,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 10505,
+   "FieldID": 105,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1650,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 5,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 10506,
+   "FieldID": 105,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2200,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 10507,
+   "FieldID": 105,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3500,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 10508,
+   "FieldID": 105,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 5250,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 10509,
+   "FieldID": 105,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 10510,
+   "FieldID": 105,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 11,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 10511,
+   "FieldID": 105,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 12000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 13,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 10512,
+   "FieldID": 105,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 15,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 10513,
+   "FieldID": 105,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 125
+  },
+  {
+   "ID": 10514,
+   "FieldID": 105,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 30000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 17,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 10515,
+   "FieldID": 105,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 40000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 135
+  },
+  {
+   "ID": 10516,
+   "FieldID": 105,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 43000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 19,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 10517,
+   "FieldID": 105,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 64500,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 10518,
+   "FieldID": 105,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 86000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 10519,
+   "FieldID": 105,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 95000,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 10520,
+   "FieldID": 105,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 142500,
+   "RewardID": 3,
+   "ShopID": 100,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 10601,
+   "FieldID": 106,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 10602,
+   "FieldID": 106,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 10603,
+   "FieldID": 106,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 10604,
+   "FieldID": 106,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1100,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 10605,
+   "FieldID": 106,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1650,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 5,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 10606,
+   "FieldID": 106,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2200,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 10607,
+   "FieldID": 106,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 10608,
+   "FieldID": 106,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 5250,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 10609,
+   "FieldID": 106,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 10610,
+   "FieldID": 106,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 11,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 10611,
+   "FieldID": 106,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 12000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 13,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 10612,
+   "FieldID": 106,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 15,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 10613,
+   "FieldID": 106,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 125
+  },
+  {
+   "ID": 10614,
+   "FieldID": 106,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 30000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 17,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 10615,
+   "FieldID": 106,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 40000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 135
+  },
+  {
+   "ID": 10616,
+   "FieldID": 106,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 43000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 19,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 10617,
+   "FieldID": 106,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 64500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 10618,
+   "FieldID": 106,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 86000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 10619,
+   "FieldID": 106,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 95000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 10620,
+   "FieldID": 106,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 142500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 10621,
+   "FieldID": 106,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 190000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 10622,
+   "FieldID": 106,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 210000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 10701,
+   "FieldID": 107,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 10702,
+   "FieldID": 107,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 10703,
+   "FieldID": 107,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 10704,
+   "FieldID": 107,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1100,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 10705,
+   "FieldID": 107,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1650,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 10706,
+   "FieldID": 107,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2200,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 10707,
+   "FieldID": 107,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 10708,
+   "FieldID": 107,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 5250,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 10709,
+   "FieldID": 107,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 10710,
+   "FieldID": 107,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 10711,
+   "FieldID": 107,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 12000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 10712,
+   "FieldID": 107,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 10713,
+   "FieldID": 107,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 10714,
+   "FieldID": 107,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 30000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 10715,
+   "FieldID": 107,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 40000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 10716,
+   "FieldID": 107,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 43000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 10717,
+   "FieldID": 107,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 64500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 10718,
+   "FieldID": 107,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 86000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 10719,
+   "FieldID": 107,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 95000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 10720,
+   "FieldID": 107,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 142500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 10721,
+   "FieldID": 107,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 190000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 175
+  },
+  {
+   "ID": 10722,
+   "FieldID": 107,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 210000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 180
+  },
+  {
+   "ID": 10723,
+   "FieldID": 107,
+   "RoundIndex": 23,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 315000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 34,
+   "BattlePassExpNum": 185
+  },
+  {
+   "ID": 10724,
+   "FieldID": 107,
+   "RoundIndex": 24,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 420000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 36,
+   "BattlePassExpNum": 190
+  },
+  {
+   "ID": 10801,
+   "FieldID": 108,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 10802,
+   "FieldID": 108,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 10803,
+   "FieldID": 108,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 10804,
+   "FieldID": 108,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1500,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 10805,
+   "FieldID": 108,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2250,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 10806,
+   "FieldID": 108,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 10807,
+   "FieldID": 108,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 4000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 10808,
+   "FieldID": 108,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 6000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 10809,
+   "FieldID": 108,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 10810,
+   "FieldID": 108,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 10000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 10811,
+   "FieldID": 108,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 15000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 10812,
+   "FieldID": 108,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 10813,
+   "FieldID": 108,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 25000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 10814,
+   "FieldID": 108,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 37500,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 10815,
+   "FieldID": 108,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 50000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 10816,
+   "FieldID": 108,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 60000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 10817,
+   "FieldID": 108,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 90000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 10818,
+   "FieldID": 108,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 120000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 10819,
+   "FieldID": 108,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 110000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 10820,
+   "FieldID": 108,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 165000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 10821,
+   "FieldID": 108,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 220000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 175
+  },
+  {
+   "ID": 10822,
+   "FieldID": 108,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 230000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 180
+  },
+  {
+   "ID": 10823,
+   "FieldID": 108,
+   "RoundIndex": 23,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 345000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 34,
+   "BattlePassExpNum": 185
+  },
+  {
+   "ID": 10824,
+   "FieldID": 108,
+   "RoundIndex": 24,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 460000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 36,
+   "BattlePassExpNum": 190
+  },
+  {
+   "ID": 20101,
+   "FieldID": 201,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 20102,
+   "FieldID": 201,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 20103,
+   "FieldID": 201,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 20104,
+   "FieldID": 201,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1100,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 20105,
+   "FieldID": 201,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1650,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 20106,
+   "FieldID": 201,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2200,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 20107,
+   "FieldID": 201,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 20108,
+   "FieldID": 201,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 5250,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 20109,
+   "FieldID": 201,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 20110,
+   "FieldID": 201,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 20111,
+   "FieldID": 201,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 12000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 20112,
+   "FieldID": 201,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 20113,
+   "FieldID": 201,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 125
+  },
+  {
+   "ID": 20114,
+   "FieldID": 201,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 30000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 20115,
+   "FieldID": 201,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 40000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 135
+  },
+  {
+   "ID": 20116,
+   "FieldID": 201,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 43000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 20117,
+   "FieldID": 201,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 64500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 20118,
+   "FieldID": 201,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 86000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 20119,
+   "FieldID": 201,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 95000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 20120,
+   "FieldID": 201,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 142500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 20121,
+   "FieldID": 201,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 190000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 20122,
+   "FieldID": 201,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 210000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 20201,
+   "FieldID": 202,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 20202,
+   "FieldID": 202,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 20203,
+   "FieldID": 202,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 20204,
+   "FieldID": 202,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1100,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 20205,
+   "FieldID": 202,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1650,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 20206,
+   "FieldID": 202,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2200,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 20207,
+   "FieldID": 202,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 20208,
+   "FieldID": 202,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 5250,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 20209,
+   "FieldID": 202,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 20210,
+   "FieldID": 202,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 20211,
+   "FieldID": 202,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 12000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 20212,
+   "FieldID": 202,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 20213,
+   "FieldID": 202,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 20214,
+   "FieldID": 202,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 30000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 20215,
+   "FieldID": 202,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 40000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 20216,
+   "FieldID": 202,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 43000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 20217,
+   "FieldID": 202,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 64500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 20218,
+   "FieldID": 202,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 86000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 20219,
+   "FieldID": 202,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 95000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 20220,
+   "FieldID": 202,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 142500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 20221,
+   "FieldID": 202,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 190000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 175
+  },
+  {
+   "ID": 20222,
+   "FieldID": 202,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 210000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 180
+  },
+  {
+   "ID": 20223,
+   "FieldID": 202,
+   "RoundIndex": 23,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 315000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 34,
+   "BattlePassExpNum": 185
+  },
+  {
+   "ID": 20224,
+   "FieldID": 202,
+   "RoundIndex": 24,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 420000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 36,
+   "BattlePassExpNum": 190
+  },
+  {
+   "ID": 20301,
+   "FieldID": 203,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 20302,
+   "FieldID": 203,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 20303,
+   "FieldID": 203,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 20304,
+   "FieldID": 203,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1500,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 20305,
+   "FieldID": 203,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2250,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 20306,
+   "FieldID": 203,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 20307,
+   "FieldID": 203,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 4000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 20308,
+   "FieldID": 203,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 6000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 20309,
+   "FieldID": 203,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 20310,
+   "FieldID": 203,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 10000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 20311,
+   "FieldID": 203,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 15000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 20312,
+   "FieldID": 203,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 20313,
+   "FieldID": 203,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 25000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 20314,
+   "FieldID": 203,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 37500,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 20315,
+   "FieldID": 203,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 50000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 20316,
+   "FieldID": 203,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 60000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 20317,
+   "FieldID": 203,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 90000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 20318,
+   "FieldID": 203,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 120000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 20319,
+   "FieldID": 203,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 110000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 20320,
+   "FieldID": 203,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 165000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 20321,
+   "FieldID": 203,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 220000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 175
+  },
+  {
+   "ID": 20322,
+   "FieldID": 203,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 230000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 180
+  },
+  {
+   "ID": 20323,
+   "FieldID": 203,
+   "RoundIndex": 23,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 345000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 34,
+   "BattlePassExpNum": 185
+  },
+  {
+   "ID": 20324,
+   "FieldID": 203,
+   "RoundIndex": 24,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 460000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 36,
+   "BattlePassExpNum": 190
+  },
+  {
+   "ID": 30101,
+   "FieldID": 301,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 30102,
+   "FieldID": 301,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 30103,
+   "FieldID": 301,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 30104,
+   "FieldID": 301,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1100,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 30105,
+   "FieldID": 301,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1650,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 30106,
+   "FieldID": 301,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2200,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 30107,
+   "FieldID": 301,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 30108,
+   "FieldID": 301,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 5250,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 30109,
+   "FieldID": 301,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 30110,
+   "FieldID": 301,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 30111,
+   "FieldID": 301,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 12000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 30112,
+   "FieldID": 301,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 30113,
+   "FieldID": 301,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 125
+  },
+  {
+   "ID": 30114,
+   "FieldID": 301,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 30000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 30115,
+   "FieldID": 301,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 40000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 135
+  },
+  {
+   "ID": 30116,
+   "FieldID": 301,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 43000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 30117,
+   "FieldID": 301,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 64500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 30118,
+   "FieldID": 301,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 86000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 30119,
+   "FieldID": 301,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 95000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 30120,
+   "FieldID": 301,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 142500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 30121,
+   "FieldID": 301,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 190000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 30122,
+   "FieldID": 301,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 210000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 30201,
+   "FieldID": 302,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 30202,
+   "FieldID": 302,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 30203,
+   "FieldID": 302,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 30204,
+   "FieldID": 302,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1100,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 30205,
+   "FieldID": 302,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1650,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 30206,
+   "FieldID": 302,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2200,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 30207,
+   "FieldID": 302,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 30208,
+   "FieldID": 302,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 5250,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 30209,
+   "FieldID": 302,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 30210,
+   "FieldID": 302,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 30211,
+   "FieldID": 302,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 12000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 30212,
+   "FieldID": 302,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 30213,
+   "FieldID": 302,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 30214,
+   "FieldID": 302,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 30000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 30215,
+   "FieldID": 302,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 40000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 30216,
+   "FieldID": 302,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 43000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 30217,
+   "FieldID": 302,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 64500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 30218,
+   "FieldID": 302,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 86000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 30219,
+   "FieldID": 302,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 95000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 30220,
+   "FieldID": 302,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 142500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 30221,
+   "FieldID": 302,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 190000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 175
+  },
+  {
+   "ID": 30222,
+   "FieldID": 302,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 210000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 180
+  },
+  {
+   "ID": 30223,
+   "FieldID": 302,
+   "RoundIndex": 23,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 315000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 34,
+   "BattlePassExpNum": 185
+  },
+  {
+   "ID": 30224,
+   "FieldID": 302,
+   "RoundIndex": 24,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 420000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 36,
+   "BattlePassExpNum": 190
+  },
+  {
+   "ID": 30301,
+   "FieldID": 303,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 30302,
+   "FieldID": 303,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 30303,
+   "FieldID": 303,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 30304,
+   "FieldID": 303,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1500,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 30305,
+   "FieldID": 303,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2250,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 30306,
+   "FieldID": 303,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 30307,
+   "FieldID": 303,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 4000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 30308,
+   "FieldID": 303,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 6000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 30309,
+   "FieldID": 303,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 30310,
+   "FieldID": 303,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 10000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 30311,
+   "FieldID": 303,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 15000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 30312,
+   "FieldID": 303,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 30313,
+   "FieldID": 303,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 25000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 30314,
+   "FieldID": 303,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 37500,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 30315,
+   "FieldID": 303,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 50000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 30316,
+   "FieldID": 303,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 60000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 30317,
+   "FieldID": 303,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 90000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 30318,
+   "FieldID": 303,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 120000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 30319,
+   "FieldID": 303,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 110000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 30320,
+   "FieldID": 303,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 165000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 30321,
+   "FieldID": 303,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 220000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 175
+  },
+  {
+   "ID": 30322,
+   "FieldID": 303,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 230000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 180
+  },
+  {
+   "ID": 30323,
+   "FieldID": 303,
+   "RoundIndex": 23,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 345000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 34,
+   "BattlePassExpNum": 185
+  },
+  {
+   "ID": 30324,
+   "FieldID": 303,
+   "RoundIndex": 24,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 460000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 36,
+   "BattlePassExpNum": 190
+  },
+  {
+   "ID": 40101,
+   "FieldID": 401,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 40102,
+   "FieldID": 401,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 40103,
+   "FieldID": 401,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 40104,
+   "FieldID": 401,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1100,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 40105,
+   "FieldID": 401,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1650,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 40106,
+   "FieldID": 401,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2200,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 40107,
+   "FieldID": 401,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 40108,
+   "FieldID": 401,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 5250,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 40109,
+   "FieldID": 401,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 40110,
+   "FieldID": 401,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 40111,
+   "FieldID": 401,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 12000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 40112,
+   "FieldID": 401,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 40113,
+   "FieldID": 401,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 125
+  },
+  {
+   "ID": 40114,
+   "FieldID": 401,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 30000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 40115,
+   "FieldID": 401,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 40000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 135
+  },
+  {
+   "ID": 40116,
+   "FieldID": 401,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 43000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 40117,
+   "FieldID": 401,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 64500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 40118,
+   "FieldID": 401,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 86000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 40119,
+   "FieldID": 401,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 95000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 40120,
+   "FieldID": 401,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 142500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 40121,
+   "FieldID": 401,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 190000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 40122,
+   "FieldID": 401,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 210000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 40201,
+   "FieldID": 402,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 40202,
+   "FieldID": 402,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 40203,
+   "FieldID": 402,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 40204,
+   "FieldID": 402,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1100,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 40205,
+   "FieldID": 402,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1650,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 40206,
+   "FieldID": 402,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2200,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 40207,
+   "FieldID": 402,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 40208,
+   "FieldID": 402,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 5250,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 40209,
+   "FieldID": 402,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 40210,
+   "FieldID": 402,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 40211,
+   "FieldID": 402,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 12000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 40212,
+   "FieldID": 402,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 40213,
+   "FieldID": 402,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 40214,
+   "FieldID": 402,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 30000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 40215,
+   "FieldID": 402,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 40000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 40216,
+   "FieldID": 402,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 43000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 40217,
+   "FieldID": 402,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 64500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 40218,
+   "FieldID": 402,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 86000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 40219,
+   "FieldID": 402,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 95000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 40220,
+   "FieldID": 402,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 142500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 40221,
+   "FieldID": 402,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 190000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 175
+  },
+  {
+   "ID": 40222,
+   "FieldID": 402,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 210000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 180
+  },
+  {
+   "ID": 40223,
+   "FieldID": 402,
+   "RoundIndex": 23,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 315000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 34,
+   "BattlePassExpNum": 185
+  },
+  {
+   "ID": 40224,
+   "FieldID": 402,
+   "RoundIndex": 24,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 420000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 36,
+   "BattlePassExpNum": 190
+  },
+  {
+   "ID": 40301,
+   "FieldID": 403,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 40302,
+   "FieldID": 403,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 40303,
+   "FieldID": 403,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 40304,
+   "FieldID": 403,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1500,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 40305,
+   "FieldID": 403,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2250,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 40306,
+   "FieldID": 403,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 40307,
+   "FieldID": 403,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 4000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 40308,
+   "FieldID": 403,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 6000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 40309,
+   "FieldID": 403,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 40310,
+   "FieldID": 403,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 10000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 40311,
+   "FieldID": 403,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 15000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 40312,
+   "FieldID": 403,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 40313,
+   "FieldID": 403,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 25000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 40314,
+   "FieldID": 403,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 37500,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 40315,
+   "FieldID": 403,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 50000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 40316,
+   "FieldID": 403,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 60000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 40317,
+   "FieldID": 403,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 90000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 40318,
+   "FieldID": 403,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 120000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 40319,
+   "FieldID": 403,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 110000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 40320,
+   "FieldID": 403,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 165000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 40321,
+   "FieldID": 403,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 220000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 175
+  },
+  {
+   "ID": 40322,
+   "FieldID": 403,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 230000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 180
+  },
+  {
+   "ID": 40323,
+   "FieldID": 403,
+   "RoundIndex": 23,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 345000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 34,
+   "BattlePassExpNum": 185
+  },
+  {
+   "ID": 40324,
+   "FieldID": 403,
+   "RoundIndex": 24,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 460000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 36,
+   "BattlePassExpNum": 190
+  },
+  {
+   "ID": 50101,
+   "FieldID": 501,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 50102,
+   "FieldID": 501,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 50103,
+   "FieldID": 501,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 50104,
+   "FieldID": 501,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1100,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 50105,
+   "FieldID": 501,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1650,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 50106,
+   "FieldID": 501,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2200,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 50107,
+   "FieldID": 501,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 50108,
+   "FieldID": 501,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 5250,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 50109,
+   "FieldID": 501,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 50110,
+   "FieldID": 501,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 50111,
+   "FieldID": 501,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 12000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 50112,
+   "FieldID": 501,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 50113,
+   "FieldID": 501,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 125
+  },
+  {
+   "ID": 50114,
+   "FieldID": 501,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 30000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 50115,
+   "FieldID": 501,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 40000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 135
+  },
+  {
+   "ID": 50116,
+   "FieldID": 501,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 43000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 50117,
+   "FieldID": 501,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 64500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 50118,
+   "FieldID": 501,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 86000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 50119,
+   "FieldID": 501,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 95000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 50120,
+   "FieldID": 501,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 142500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 50121,
+   "FieldID": 501,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 190000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 50122,
+   "FieldID": 501,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 210000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 50201,
+   "FieldID": 502,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 50202,
+   "FieldID": 502,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 50203,
+   "FieldID": 502,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 50204,
+   "FieldID": 502,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1100,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 50205,
+   "FieldID": 502,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1650,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 50206,
+   "FieldID": 502,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2200,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 50207,
+   "FieldID": 502,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 50208,
+   "FieldID": 502,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 5250,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 50209,
+   "FieldID": 502,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 50210,
+   "FieldID": 502,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 50211,
+   "FieldID": 502,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 12000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 50212,
+   "FieldID": 502,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 50213,
+   "FieldID": 502,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 50214,
+   "FieldID": 502,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 30000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 50215,
+   "FieldID": 502,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 40000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 50216,
+   "FieldID": 502,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 43000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 50217,
+   "FieldID": 502,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 64500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 50218,
+   "FieldID": 502,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 86000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 50219,
+   "FieldID": 502,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 95000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 50220,
+   "FieldID": 502,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 142500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 50221,
+   "FieldID": 502,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 190000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 175
+  },
+  {
+   "ID": 50222,
+   "FieldID": 502,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 210000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 180
+  },
+  {
+   "ID": 50223,
+   "FieldID": 502,
+   "RoundIndex": 23,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 315000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 34,
+   "BattlePassExpNum": 185
+  },
+  {
+   "ID": 50224,
+   "FieldID": 502,
+   "RoundIndex": 24,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 420000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 36,
+   "BattlePassExpNum": 190
+  },
+  {
+   "ID": 50301,
+   "FieldID": 503,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 50302,
+   "FieldID": 503,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 50303,
+   "FieldID": 503,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 50304,
+   "FieldID": 503,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1500,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 50305,
+   "FieldID": 503,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2250,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 50306,
+   "FieldID": 503,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 50307,
+   "FieldID": 503,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 4000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 50308,
+   "FieldID": 503,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 6000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 50309,
+   "FieldID": 503,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 50310,
+   "FieldID": 503,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 10000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 50311,
+   "FieldID": 503,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 15000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 50312,
+   "FieldID": 503,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 50313,
+   "FieldID": 503,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 25000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 50314,
+   "FieldID": 503,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 37500,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 50315,
+   "FieldID": 503,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 50000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 50316,
+   "FieldID": 503,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 60000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 50317,
+   "FieldID": 503,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 90000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 50318,
+   "FieldID": 503,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 120000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 50319,
+   "FieldID": 503,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 110000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 50320,
+   "FieldID": 503,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 165000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 50321,
+   "FieldID": 503,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 220000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 175
+  },
+  {
+   "ID": 50322,
+   "FieldID": 503,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 230000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 180
+  },
+  {
+   "ID": 50323,
+   "FieldID": 503,
+   "RoundIndex": 23,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 345000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 34,
+   "BattlePassExpNum": 185
+  },
+  {
+   "ID": 50324,
+   "FieldID": 503,
+   "RoundIndex": 24,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 460000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 36,
+   "BattlePassExpNum": 190
+  },
+  {
+   "ID": 60101,
+   "FieldID": 601,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 60102,
+   "FieldID": 601,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 60103,
+   "FieldID": 601,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 60104,
+   "FieldID": 601,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1100,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 60105,
+   "FieldID": 601,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1650,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 60106,
+   "FieldID": 601,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2200,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 60107,
+   "FieldID": 601,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 60108,
+   "FieldID": 601,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 5250,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 60109,
+   "FieldID": 601,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 60110,
+   "FieldID": 601,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 60111,
+   "FieldID": 601,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 12000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 60112,
+   "FieldID": 601,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 60113,
+   "FieldID": 601,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 125
+  },
+  {
+   "ID": 60114,
+   "FieldID": 601,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 30000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 60115,
+   "FieldID": 601,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 40000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 135
+  },
+  {
+   "ID": 60116,
+   "FieldID": 601,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 43000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 60117,
+   "FieldID": 601,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 64500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 60118,
+   "FieldID": 601,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 86000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 60119,
+   "FieldID": 601,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 95000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 60120,
+   "FieldID": 601,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 142500,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 60121,
+   "FieldID": 601,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 190000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 60122,
+   "FieldID": 601,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 210000,
+   "RewardID": 3,
+   "ShopID": 106,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 60201,
+   "FieldID": 602,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 60202,
+   "FieldID": 602,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 60203,
+   "FieldID": 602,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 60204,
+   "FieldID": 602,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1100,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 60205,
+   "FieldID": 602,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1650,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 60206,
+   "FieldID": 602,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2200,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 60207,
+   "FieldID": 602,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 60208,
+   "FieldID": 602,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 5250,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 60209,
+   "FieldID": 602,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 7000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 60210,
+   "FieldID": 602,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 60211,
+   "FieldID": 602,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 12000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 60212,
+   "FieldID": 602,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 16000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 60213,
+   "FieldID": 602,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 60214,
+   "FieldID": 602,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 30000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 60215,
+   "FieldID": 602,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 40000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 60216,
+   "FieldID": 602,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 43000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 60217,
+   "FieldID": 602,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 64500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 60218,
+   "FieldID": 602,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 86000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 60219,
+   "FieldID": 602,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 95000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 60220,
+   "FieldID": 602,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 142500,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 60221,
+   "FieldID": 602,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 190000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 175
+  },
+  {
+   "ID": 60222,
+   "FieldID": 602,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 210000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 180
+  },
+  {
+   "ID": 60223,
+   "FieldID": 602,
+   "RoundIndex": 23,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 315000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 34,
+   "BattlePassExpNum": 185
+  },
+  {
+   "ID": 60224,
+   "FieldID": 602,
+   "RoundIndex": 24,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 420000,
+   "RewardID": 3,
+   "ShopID": 107,
+   "RepeatedDropNum": 36,
+   "BattlePassExpNum": 190
+  },
+  {
+   "ID": 60301,
+   "FieldID": 603,
+   "RoundIndex": 1,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 150,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 1,
+   "BattlePassExpNum": 10
+  },
+  {
+   "ID": 60302,
+   "FieldID": 603,
+   "RoundIndex": 2,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 225,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 2,
+   "BattlePassExpNum": 20
+  },
+  {
+   "ID": 60303,
+   "FieldID": 603,
+   "RoundIndex": 3,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 300,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 3,
+   "BattlePassExpNum": 30
+  },
+  {
+   "ID": 60304,
+   "FieldID": 603,
+   "RoundIndex": 4,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 1500,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 4,
+   "BattlePassExpNum": 40
+  },
+  {
+   "ID": 60305,
+   "FieldID": 603,
+   "RoundIndex": 5,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 2250,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 6,
+   "BattlePassExpNum": 50
+  },
+  {
+   "ID": 60306,
+   "FieldID": 603,
+   "RoundIndex": 6,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 3000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 7,
+   "BattlePassExpNum": 60
+  },
+  {
+   "ID": 60307,
+   "FieldID": 603,
+   "RoundIndex": 7,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 4000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 8,
+   "BattlePassExpNum": 70
+  },
+  {
+   "ID": 60308,
+   "FieldID": 603,
+   "RoundIndex": 8,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 6000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 9,
+   "BattlePassExpNum": 80
+  },
+  {
+   "ID": 60309,
+   "FieldID": 603,
+   "RoundIndex": 9,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 8000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 10,
+   "BattlePassExpNum": 90
+  },
+  {
+   "ID": 60310,
+   "FieldID": 603,
+   "RoundIndex": 10,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 10000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 12,
+   "BattlePassExpNum": 100
+  },
+  {
+   "ID": 60311,
+   "FieldID": 603,
+   "RoundIndex": 11,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 15000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 14,
+   "BattlePassExpNum": 110
+  },
+  {
+   "ID": 60312,
+   "FieldID": 603,
+   "RoundIndex": 12,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 20000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 16,
+   "BattlePassExpNum": 120
+  },
+  {
+   "ID": 60313,
+   "FieldID": 603,
+   "RoundIndex": 13,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 25000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 18,
+   "BattlePassExpNum": 130
+  },
+  {
+   "ID": 60314,
+   "FieldID": 603,
+   "RoundIndex": 14,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 37500,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 20,
+   "BattlePassExpNum": 140
+  },
+  {
+   "ID": 60315,
+   "FieldID": 603,
+   "RoundIndex": 15,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 50000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 21,
+   "BattlePassExpNum": 145
+  },
+  {
+   "ID": 60316,
+   "FieldID": 603,
+   "RoundIndex": 16,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 60000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 22,
+   "BattlePassExpNum": 150
+  },
+  {
+   "ID": 60317,
+   "FieldID": 603,
+   "RoundIndex": 17,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 90000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 23,
+   "BattlePassExpNum": 155
+  },
+  {
+   "ID": 60318,
+   "FieldID": 603,
+   "RoundIndex": 18,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 120000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 24,
+   "BattlePassExpNum": 160
+  },
+  {
+   "ID": 60319,
+   "FieldID": 603,
+   "RoundIndex": 19,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 110000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 26,
+   "BattlePassExpNum": 165
+  },
+  {
+   "ID": 60320,
+   "FieldID": 603,
+   "RoundIndex": 20,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 165000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 28,
+   "BattlePassExpNum": 170
+  },
+  {
+   "ID": 60321,
+   "FieldID": 603,
+   "RoundIndex": 21,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 220000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 30,
+   "BattlePassExpNum": 175
+  },
+  {
+   "ID": 60322,
+   "FieldID": 603,
+   "RoundIndex": 22,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 230000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 32,
+   "BattlePassExpNum": 180
+  },
+  {
+   "ID": 60323,
+   "FieldID": 603,
+   "RoundIndex": 23,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 345000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 34,
+   "BattlePassExpNum": 185
+  },
+  {
+   "ID": 60324,
+   "FieldID": 603,
+   "RoundIndex": 24,
+   "NPCResources": [
+    11114701
+   ],
+   "GoalPoint": 460000,
+   "RewardID": 3,
+   "ShopID": 108,
+   "RepeatedDropNum": 36,
+   "BattlePassExpNum": 190
+  }
+ ]
+}

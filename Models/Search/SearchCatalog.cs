@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using TrustSP.ViewModels.Pages;
 using TrustSP.Views.Pages;
@@ -18,12 +18,10 @@ namespace TrustSP.Models.Search
     public static class SearchCatalog
     {
         private const string Start = "启动";
-        private const string Tasks = "常驻活动";
         private const string Dungeon = "自动副本";
         private const string Settings = "设置";
 
         private static readonly Type StartPage = typeof(StartPage);
-        private static readonly Type TaskSettingsPage = typeof(TaskSettingsPage);
         private static readonly Type AutoDungeonPage = typeof(AutoDungeonPage);
         private static readonly Type SettingsPage = typeof(SettingsPage);
 
@@ -95,62 +93,6 @@ namespace TrustSP.Models.Search
                 Id = "start.ocr", Name = "文字 OCR 测试", Location = Start, PageType = StartPage,
                 AnchorId = "start.ocr", IconName = "ScanText24",
                 Keywords = new[] { "ocr", "文字识别", "文字测试", "识别测试" }
-            },
-
-            // ── 常驻活动 ──
-            new SearchEntry
-            {
-                Id = "task.fishing", Name = "自动钓鱼", Location = Tasks, PageType = TaskSettingsPage,
-                AnchorId = "task.fishing", IconName = "Fish24",
-                Keywords = new[] { "钓鱼", "鱼", "抛竿", "鱼获", "自动传送", "挂机钓鱼", "fishing" }
-            },
-            new SearchEntry
-            {
-                Id = "task.music", Name = "自动音游", Location = Tasks, PageType = TaskSettingsPage,
-                AnchorId = "task.music", IconName = "MusicNote224",
-                Keywords = new[] { "音游", "音乐", "演奏", "自动演奏", "循环挑战" }
-            },
-            new SearchEntry
-            {
-                Id = "task.paw", Name = "自动粉爪", Location = Tasks, PageType = TaskSettingsPage,
-                AnchorId = "task.paw", IconName = "AnimalPawPrint24",
-                Keywords = new[] { "粉爪", "爪" }
-            },
-            new SearchEntry
-            {
-                Id = "task.apartment", Name = "自动公寓", Location = Tasks, PageType = TaskSettingsPage,
-                AnchorId = "task.apartment", IconName = "Home24",
-                Keywords = new[] { "公寓", "领取奖励", "公寓奖励", "日常" }
-            },
-            new SearchEntry
-            {
-                Id = "task.fountain", Name = "喷泉签到", Location = Tasks, PageType = TaskSettingsPage,
-                AnchorId = "task.fountain", IconName = "Water24",
-                Keywords = new[] { "喷泉", "签到", "许愿", "硬币", "捞硬币" }
-            },
-            new SearchEntry
-            {
-                Id = "task.market", Name = "福荫集市", Location = Tasks, PageType = TaskSettingsPage,
-                AnchorId = "task.market", IconName = "BuildingShop24",
-                Keywords = new[] { "集市", "福荫", "祈福", "市场" }
-            },
-            new SearchEntry
-            {
-                Id = "task.gift", Name = "羁绊礼物", Location = Tasks, PageType = TaskSettingsPage,
-                AnchorId = "task.gift", IconName = "Gift24",
-                Keywords = new[] { "礼物", "羁绊", "赠送礼物" }
-            },
-            new SearchEntry
-            {
-                Id = "task.volleyball", Name = "排球之心", Location = Tasks, PageType = TaskSettingsPage,
-                AnchorId = "task.volleyball", IconName = "Ball24",
-                Keywords = new[] { "排球", "排球挑战" }
-            },
-            new SearchEntry
-            {
-                Id = "task.redeem", Name = "自动兑换码", Location = Tasks, PageType = TaskSettingsPage,
-                AnchorId = "task.redeem", IconName = "Reward24",
-                Keywords = new[] { "兑换码", "兑换", "cdk", "redeem", "一键兑换" }
             },
 
             // ── 自动副本 ──

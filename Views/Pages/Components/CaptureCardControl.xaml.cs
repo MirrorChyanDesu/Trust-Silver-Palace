@@ -19,5 +19,11 @@ namespace TrustSP.Views.Pages.Components
         {
             DocViewerWindow.ShowDoc("截图画面预览与画中画", "capture-pip.md");
         }
+
+        /// <summary>「游戏窗口分辨率」行的「文档」按钮：窗口模式与分辨率缩放说明。</summary>
+        private void OpenWindowModeDoc_Click(object sender, RoutedEventArgs e)
+        {
+            DocViewerWindow.ShowDoc("游戏窗口分辨率", "window-mode.md");
+        }
     }
 }

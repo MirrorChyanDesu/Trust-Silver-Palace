@@ -1,0 +1,107 @@
+<UserControl x:Class="TrustSP.Views.Pages.CommunityLinksPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:helpers="clr-namespace:TrustSP.Helpers"
+             mc:Ignorable="d"
+             d:DesignHeight="634" d:DesignWidth="840"
+             Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}">
+
+    <UserControl.Resources>
+        <!-- 友链卡片：整张卡片即按钮，点击打开 Tag 里的地址。
+             颜色全部引用 DynamicResource 主题画刷，不写死色值，切换深/浅色主题时自动适配。 -->
+        <Style x:Key="LinkCard" TargetType="ui:Button">
+            <Setter Property="Width" Value="320" />
+            <Setter Property="Margin" Value="0,0,14,14" />
+            <Setter Property="Padding" Value="16,14" />
+            <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ui:Button">
+                        <Border x:Name="Root"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <!-- 悬停：底色提亮一档 + 强调色描边，提示整卡可点 -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="32,20,28,12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- 页头 -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+            <ui:TextBlock Text="{helpers:Trans '友情链接'}"
+                          FontSize="20" FontWeight="Bold"
+                          Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <ui:TextBlock Text="{helpers:Trans '感谢一路同行的伙伴们，点击卡片即可前往'}"
+                          FontSize="12" Margin="0,4,0,0"
+                          Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <!-- 目前仅一个友链：异环 TrustNTE；整卡可点，Tag 即跳转地址；
+                 将来新增友链时照这个卡片结构复制一条即可 -->
+            <WrapPanel>
+                <ui:Button Style="{StaticResource LinkCard}"
+                           Tag="https://github.com/TrustNTE/TrustNTE"
+                           ToolTip="https://github.com/TrustNTE/TrustNTE"
+                           Click="OpenLink_Click">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="44" Height="44" CornerRadius="10"
+                                Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                            <ui:SymbolIcon Symbol="Globe24" FontSize="20"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
+                            <ui:TextBlock Text="{helpers:Trans '异环TrustNTE'}"
+                                          FontSize="15" FontWeight="SemiBold"
+                                          TextTrimming="CharacterEllipsis"
+                                          Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                            <ui:TextBlock Text="{helpers:Trans '异环的自动化辅助工具，点击前往 GitHub 仓库'}"
+                                          FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"
+                                          Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <ui:SymbolIcon Grid.Column="2" Symbol="ArrowSquareUpRight24" FontSize="16"
+                                       VerticalAlignment="Top"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+                </ui:Button>
+            </WrapPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

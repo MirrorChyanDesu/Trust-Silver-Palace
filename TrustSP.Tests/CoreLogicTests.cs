@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using Xunit;
 using TrustSP.Helpers;
 using TrustSP.Models;
-using TrustSP.Models.TaskConfigs; //     用于 AutoMusicConfig
 using System.Text.RegularExpressions;
 
 namespace TrustSP.Tests
@@ -53,25 +52,6 @@ namespace TrustSP.Tests
 
             Assert.DoesNotContain("张三", safeLog);
             Assert.Contains("***", safeLog);
-        }
-
-        //     测试 5：自动音游配置解析与健壮性
-        [Fact]
-        public void AutoMusicConfig_ShouldHaveValidDefaultKeys()
-        {
-            var config = new AutoMusicConfig();
-
-            // 验证音游默认键位是否合法
-            Assert.Equal("D", config.KeyD);
-            Assert.Equal("F", config.KeyF);
-            Assert.Equal("J", config.KeyJ);
-            Assert.Equal("K", config.KeyK);
-
-            // 验证默认音符检测阈值是否在合理范围 (0 到 1 之间)
-            Assert.InRange(config.DarkTriggerRatio, 0.01, 1.0);
-
-            // 验证默认按住时间不可能是负数
-            Assert.True(config.KeyDownTimeMs > 0);
         }
     }
 }

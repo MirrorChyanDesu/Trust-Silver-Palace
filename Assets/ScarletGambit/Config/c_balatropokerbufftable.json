@@ -1,0 +1,104 @@
+{
+ "table": "C_BalatroPokerBuffTable",
+ "source": "c_balatropokerbufftable.data",
+ "row_count": 8,
+ "schema": "syntax = \"proto2\";message C_BalatroPokerBuffTable{    /** åºå· */    optional uint32 ID = 1;    /** ç±»å */    optional int32 Type = 2;    /** æ°å¼ */    repeated bytes Param = 3;    /** åç§° */    optional uint64 CaseName = 4;    /** æè¿° */    repeated uint64 DescID = 5;    /** èµæºè·¯å¾ */    optional bytes BuffImgPath = 6;    /** èµæºè·¯å¾ */    optional bytes MaterialPath = 7;}message C_BalatroPokerBuffTable_ARRAY {    repeated C_BalatroPokerBuffTable items = 1;}",
+ "rows": [
+  {
+   "ID": 1,
+   "Type": 2,
+   "Param": [
+    "30"
+   ],
+   "CaseName": 1694000011,
+   "DescID": [
+    1694000012
+   ],
+   "BuffImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/Buff/T_Buff_BonusCard.T_Buff_BonusCard"
+  },
+  {
+   "ID": 2,
+   "Type": 1,
+   "Param": [
+    "4"
+   ],
+   "CaseName": 1694000021,
+   "DescID": [
+    1694000022
+   ],
+   "BuffImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/Buff/T_Buff_MultCard.T_Buff_MultCard"
+  },
+  {
+   "ID": 3,
+   "Type": 3,
+   "CaseName": 1694000031,
+   "DescID": [
+    1694000032
+   ],
+   "BuffImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/Buff/T_Buff_WildCard.T_Buff_WildCard"
+  },
+  {
+   "ID": 4,
+   "Type": 4,
+   "Param": [
+    "2",
+    "25"
+   ],
+   "CaseName": 1694000041,
+   "DescID": [
+    1694000042
+   ],
+   "BuffImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/Buff/T_Buff_GlassCard.T_Buff_GlassCard"
+  },
+  {
+   "ID": 5,
+   "Type": 5,
+   "Param": [
+    "1.5"
+   ],
+   "CaseName": 1694000051,
+   "DescID": [
+    1694000052
+   ],
+   "BuffImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/Buff/T_Buff_SteelCard.T_Buff_SteelCard"
+  },
+  {
+   "ID": 6,
+   "Type": 6,
+   "Param": [
+    "3"
+   ],
+   "CaseName": 1694000061,
+   "DescID": [
+    1694000062
+   ],
+   "BuffImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/Buff/T_Buff_GoldCard.T_Buff_GoldCard"
+  },
+  {
+   "ID": 7,
+   "Type": 7,
+   "Param": [
+    "2000=20",
+    "700=20"
+   ],
+   "CaseName": 1694000071,
+   "DescID": [
+    1694000072,
+    1694001072
+   ],
+   "BuffImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/Buff/T_Buff_LuckyCard.T_Buff_LuckyCard"
+  },
+  {
+   "ID": 8,
+   "Type": 8,
+   "Param": [
+    "50"
+   ],
+   "CaseName": 1694000081,
+   "DescID": [
+    1694000082
+   ],
+   "MaterialPath": "/Game/UI/VX/Icon/BalatroSpecial/Material/SilverLiquid/MI_UI_Balatro_SilverLiquid_V_01.MI_UI_Balatro_SilverLiquid_V_01"
+  }
+ ]
+}

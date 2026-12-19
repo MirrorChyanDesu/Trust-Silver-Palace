@@ -50,6 +50,14 @@ namespace TrustSP.ViewModels.Pages
         private DispatcherTimer? _pipTimer;
         private const int PipShowDelayMs = 500;
 
+        // ================= 启动时窗口模式 =================
+        // 启动截图引擎时把游戏切换为窗口模式并缩放到所选分辨率；停止引擎/退出软件时还原原始窗口。
+        public string[] WindowResolutionOptions { get; } = { "1280×720", "1600×900", "1920×1080", "2560×1440", "3840×2160", "7680×4320" };
+        public const string DefaultWindowResolution = "1920×1080";
+
+        [ObservableProperty] private bool _isWindowModeEnabled = true;
+        [ObservableProperty] private string _selectedWindowResolution = DefaultWindowResolution;
+
         /// <summary>预览帧是否有人看：预览窗口或画中画任一在显示时，引擎才需要生成预览帧。</summary>
         private bool PreviewDemand => ShowPreviewWindow || _pipVisible;
 
@@ -69,6 +77,12 @@ namespace TrustSP.ViewModels.Pages
             // 画中画：恢复开关与显示位置
             IsPipEnabled = _config.PipEnabled;
             SelectedPipPositionIndex = Math.Clamp(_config.PipPosition, 0, 3);
+
+            // 启动时窗口模式：恢复开关与分辨率（非法/旧配置回退默认 1920×1080）
+            IsWindowModeEnabled = _config.WindowModeOnStart;
+            SelectedWindowResolution = Array.IndexOf(WindowResolutionOptions, _config.WindowResolution) >= 0
+                ? _config.WindowResolution : DefaultWindowResolution;
+            _config.WindowResolution = SelectedWindowResolution;
             _pipTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
             _pipTimer.Tick += (_, _) => UpdatePipVisibility();
             _pipTimer.Start();
@@ -206,6 +220,43 @@ namespace TrustSP.ViewModels.Pages
                 : "[设置] 画中画窗口已关闭");
             if (!value) SetPipVisible(false);
             SaveCurrentConfig();
+        }
+
+        partial void OnIsWindowModeEnabledChanged(bool value)
+        {
+            if (_isInitializing) return;
+            _logService.Log(value
+                ? $"[设置] 游戏窗口分辨率：已开启（{SelectedWindowResolution}）"
+                : "[设置] 游戏窗口分辨率：已关闭");
+            SaveCurrentConfig();
+            // 引擎运行中：立即生效（开启 → 立即缩放；关闭 → 立即还原游戏窗口）
+            if (IsRunning && _automationService.CurrentHwnd != IntPtr.Zero) _automationService.UpdateWindowMode();
+        }
+
+        partial void OnSelectedWindowResolutionChanged(string value)
+        {
+            if (_isInitializing) return;
+            if (Array.IndexOf(WindowResolutionOptions, value) < 0) value = DefaultWindowResolution;
+            if (IsRunning && IsWindowModeEnabled && _automationService.CurrentHwnd != IntPtr.Zero)
+                _logService.Log($"[设置] 窗口模式分辨率：{value}（已立即生效）");
+            else
+                _logService.Log($"[设置] 窗口模式分辨率：{value}（下次启动截图引擎时生效）");
+            SaveCurrentConfig();
+            if (IsRunning && _automationService.CurrentHwnd != IntPtr.Zero) _automationService.UpdateWindowMode();
+        }
+
+        /// <summary>「游戏窗口分辨率」行的设置（螺丝）按钮：选择停止截图引擎时是否还原游戏窗口。</summary>
+        [RelayCommand]
+        private void ShowWindowModeSettings()
+        {
+            Views.Windows.WindowModeSettingsWindow.ShowInstance(_config.RestoreWindowOnStop, restore =>
+            {
+                _config.RestoreWindowOnStop = restore;
+                SaveCurrentConfig();
+                _logService.Log(restore
+                    ? "[设置] 游戏窗口分辨率设置：停止截图引擎或退出软件时恢复窗口大小"
+                    : "[设置] 游戏窗口分辨率设置：停止截图引擎或退出软件时保持窗口大小（不还原）");
+            });
         }
 
         partial void OnSelectedPipPositionIndexChanged(int value)

@@ -41,7 +41,6 @@ namespace TrustSP.Services.Interfaces
         double UpdateHotkeyHintPosition(int x, int y, int width);
         /// <summary>设置提示遮罩整体透明度（游戏在前台为 1，否则为 0）。</summary>
         void SetHotkeyHintOpacity(double opacity);
-        void ShowAutoMusicDebugWindow(object dataContext);
         void ShowAboutWindow();
 
         void ShowStartErrorWindow();
@@ -50,8 +49,6 @@ namespace TrustSP.Services.Interfaces
         void ShowMinimapPreviewWindow(MinimapPreviewWindowViewModel viewModel);
         void CloseMinimapPreviewWindow();
 
-        Window? ShowAutoFishingPreviewWindow(AutoFishingPreviewViewModel viewModel);
-        void CloseAutoFishingPreviewWindow();
 
         // ===== 以下四项原先由 ViewModel 直接 new 窗口：窗口类型一改，VM 就要跟着改构造参数，
         //       而且 VM 一旦弹出真窗口就无法在无界面环境下测试。现统一收口到这里 =====

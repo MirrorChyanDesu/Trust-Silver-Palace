@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
@@ -39,19 +39,6 @@ namespace TrustSP.Services.Implementations
             var versionActivity = new HotKeySettingModel("版本活动");
             versionActivity.Children.Add(Item("FishingCatchBattle", "鱼获大作战", () => _dispatcherService.BeginInvoke(ToggleFishingCatchBattle)));
             HotKeys.Add(versionActivity);
-
-            // ── 常驻活动（按下 = 没跑就启 / 跑着就停） ──
-            var task = new HotKeySettingModel("常驻活动");
-            AddTask(task, "Fishing", "自动钓鱼", () => LazyGet<AutoFishingViewModel>());
-            AddTask(task, "Music", "自动音游", () => LazyGet<AutoMusicViewModel>());
-            AddTask(task, "Paw", "自动粉爪", () => LazyGet<AutoPawViewModel>());
-            AddTask(task, "Apartment", "自动公寓", () => LazyGet<AutoApartmentViewModel>());
-            AddTask(task, "Fountain", "喷泉签到", () => LazyGet<AutoFountainViewModel>());
-            AddTask(task, "Market", "福荫集市", () => LazyGet<AutoMarketViewModel>());
-            AddTask(task, "Gift", "羁绊礼物", () => LazyGet<AutoGiftViewModel>());
-            AddTask(task, "Volleyball", "排球之心", () => LazyGet<AutoVolleyballHeartViewModel>());
-            AddTask(task, "Redeem", "自动兑换码", () => LazyGet<AutoRedeemViewModel>());
-            HotKeys.Add(task);
 
             // ── 自动副本（按下 = 没跑就启 / 跑着就停） ──
             var dungeon = new HotKeySettingModel("自动副本");

@@ -1,0 +1,74 @@
+{
+ "table": "P_BalatroPlayerTable",
+ "source": "p_balatroplayertable.data",
+ "row_count": 6,
+ "schema": "syntax = \"proto2\";message P_BalatroPlayerTable{    /** è§è²ID */    optional uint32 ID = 1;    /** ææ¥ä¸­å¿ç­çº§ */    optional uint32 IntelCenterLevel = 2;    /** è§£éåç½®å³å¡ */    optional uint32 LevelDiff = 3;    /** çç»ææ */    optional int32 Effect = 4;    /** ææåæ° */    repeated bytes EffectParam = 5;    /** å½åçæ¬æ¯å¦å±ç¤º */    optional bool IsOpen = 6;    /** æºå³ID */    optional uint32 PuzzleID = 7;    /** æ±é¢ç¸æºæ²çº¿ID */    optional uint32 CylinderCameraID = 8;}message P_BalatroPlayerTable_ARRAY {    repeated P_BalatroPlayerTable items = 1;}",
+ "rows": [
+  {
+   "ID": 1,
+   "Effect": 1,
+   "EffectParam": [
+    "10"
+   ],
+   "IsOpen": 1,
+   "PuzzleID": 11114701,
+   "CylinderCameraID": 11114701
+  },
+  {
+   "ID": 2,
+   "LevelDiff": 105,
+   "Effect": 2,
+   "EffectParam": [
+    "1",
+    "1"
+   ],
+   "IsOpen": 1,
+   "PuzzleID": 11114702,
+   "CylinderCameraID": 11114701
+  },
+  {
+   "ID": 3,
+   "IntelCenterLevel": 4,
+   "LevelDiff": 105,
+   "Effect": 3,
+   "IsOpen": 1,
+   "PuzzleID": 11114703,
+   "CylinderCameraID": 11114701
+  },
+  {
+   "ID": 4,
+   "IntelCenterLevel": 5,
+   "LevelDiff": 105,
+   "Effect": 4,
+   "EffectParam": [
+    "1",
+    "1"
+   ],
+   "IsOpen": 1,
+   "PuzzleID": 11114704,
+   "CylinderCameraID": 11114701
+  },
+  {
+   "ID": 5,
+   "IntelCenterLevel": 6,
+   "LevelDiff": 105,
+   "Effect": 5,
+   "EffectParam": [
+    "2",
+    "1"
+   ],
+   "IsOpen": 1,
+   "PuzzleID": 11114705,
+   "CylinderCameraID": 11114701
+  },
+  {
+   "ID": 6,
+   "IntelCenterLevel": 8,
+   "LevelDiff": 105,
+   "Effect": 6,
+   "IsOpen": 1,
+   "PuzzleID": 11114706,
+   "CylinderCameraID": 11114701
+  }
+ ]
+}

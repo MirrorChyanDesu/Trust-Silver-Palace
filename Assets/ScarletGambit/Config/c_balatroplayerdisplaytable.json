@@ -1,0 +1,127 @@
+{
+ "table": "C_BalatroPlayerDisplayTable",
+ "source": "c_balatroplayerdisplaytable.data",
+ "row_count": 6,
+ "schema": "syntax = \"proto2\";message C_BalatroPlayerDisplayTable{    /** å¯¹åº P_BalatroPlayerTable.ID */    optional uint32 ID = 1;    /** å¯¹åº C_CharacterClientTable.ID */    optional uint32 CharacterID = 2;    /** è§è²éåæåºï¼ååº */    optional uint32 Sort = 3;    /** çç»æè½åç§° */    optional uint64 EffectName = 4;    /** çç»æè½è¯´æï¼å¯ç»å EffectParam æ ¼å¼å */    optional uint64 EffectDesc = 5;    /** æªè§£éæ¡ä»¶è¯´æ */    optional uint64 UnlockDesc = 6;    /** ä¸å±çç»èé¢ */    optional bytes DeckBackIcon = 7;    /** ç»ç®çé¢å¤´åèµæº */    optional bytes BalatroHeadIcon = 8;    /** è§è²éæ©çé¢åè¡¨ç«ç»èµæº */    optional bytes EntrancePortraitIcon = 9;    /** ç«ç»èæ¯ */    optional bytes EntrancePortraitIconBg = 10;    /** æ°å­åºå·å¾ç */    optional bytes NumberIcon = 11;    /** è§è²éæ©çé¢åè¡¨ç«ç» */    optional bytes PortraitIcon = 12;    /** è§è²è¯­é³-å»¶è¿æ¯«ç§ï¼ç¹å»è§¦å#è¢«å¨è§¦åï¼å¬çï¼#ç©å®¶èå©è§¦å#ç©å®¶å¤±è´¥è§¦å */    repeated bytes Voice = 13;}message C_BalatroPlayerDisplayTable_ARRAY {    repeated C_BalatroPlayerDisplayTable items = 1;}",
+ "rows": [
+  {
+   "ID": 1,
+   "CharacterID": 1504,
+   "Sort": 1,
+   "EffectName": 1691200011,
+   "EffectDesc": 1691200012,
+   "DeckBackIcon": "/Game/UI/Common/Atlas/Icon/Balatro/CardBack/T_Balatro_DifficultySelect_CardBack_01.T_Balatro_DifficultySelect_CardBack_01",
+   "BalatroHeadIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Settlement/T_Balatro_DifficultySelect_Role_Avatar_01.T_Balatro_DifficultySelect_Role_Avatar_01",
+   "EntrancePortraitIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Role/T_Balatro_DifficultySelect_Role_01.T_Balatro_DifficultySelect_Role_01",
+   "EntrancePortraitIconBg": "/Game/UI/Common/Atlas/Icon/Balatro/RoleBg/T_Balatro_DifficultySelect_Role_Bg01.T_Balatro_DifficultySelect_Role_Bg01",
+   "NumberIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Number/T_Role_Number01.T_Role_Number01",
+   "PortraitIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Portrait/T_Balatro_DifficultySelect_Portrait_01.T_Balatro_DifficultySelect_Portrait_01",
+   "Voice": [
+    "18687-0",
+    "18688-0",
+    "18689-0",
+    "18690-0"
+   ]
+  },
+  {
+   "ID": 2,
+   "CharacterID": 1004,
+   "Sort": 2,
+   "EffectName": 1691200021,
+   "EffectDesc": 1691200022,
+   "UnlockDesc": 1690000176,
+   "DeckBackIcon": "/Game/UI/Common/Atlas/Icon/Balatro/CardBack/T_Balatro_DifficultySelect_CardBack_02.T_Balatro_DifficultySelect_CardBack_02",
+   "BalatroHeadIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Settlement/T_Balatro_DifficultySelect_Role_Avatar_02.T_Balatro_DifficultySelect_Role_Avatar_02",
+   "EntrancePortraitIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Role/T_Balatro_DifficultySelect_Role_02.T_Balatro_DifficultySelect_Role_02",
+   "EntrancePortraitIconBg": "/Game/UI/Common/Atlas/Icon/Balatro/RoleBg/T_Balatro_DifficultySelect_Role_Bg02.T_Balatro_DifficultySelect_Role_Bg02",
+   "NumberIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Number/T_Role_Number02.T_Role_Number02",
+   "PortraitIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Portrait/T_Balatro_DifficultySelect_Portrait_02.T_Balatro_DifficultySelect_Portrait_02",
+   "Voice": [
+    "18679-0",
+    "18680-0",
+    "18681-0",
+    "18682-0"
+   ]
+  },
+  {
+   "ID": 3,
+   "CharacterID": 1006,
+   "Sort": 3,
+   "EffectName": 1691200031,
+   "EffectDesc": 1691200032,
+   "UnlockDesc": 1690000177,
+   "DeckBackIcon": "/Game/UI/Common/Atlas/Icon/Balatro/CardBack/T_Balatro_DifficultySelect_CardBack_05.T_Balatro_DifficultySelect_CardBack_05",
+   "BalatroHeadIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Settlement/T_Balatro_DifficultySelect_Role_Avatar_05.T_Balatro_DifficultySelect_Role_Avatar_05",
+   "EntrancePortraitIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Role/T_Balatro_DifficultySelect_Role_05.T_Balatro_DifficultySelect_Role_05",
+   "EntrancePortraitIconBg": "/Game/UI/Common/Atlas/Icon/Balatro/RoleBg/T_Balatro_DifficultySelect_Role_Bg05.T_Balatro_DifficultySelect_Role_Bg05",
+   "NumberIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Number/T_Role_Number03.T_Role_Number03",
+   "PortraitIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Portrait/T_Balatro_DifficultySelect_Portrait_05.T_Balatro_DifficultySelect_Portrait_05",
+   "Voice": [
+    "18683-0",
+    "18684-0",
+    "18685-0",
+    "18686-0"
+   ]
+  },
+  {
+   "ID": 4,
+   "CharacterID": 1008,
+   "Sort": 4,
+   "EffectName": 1691200041,
+   "EffectDesc": 1691200042,
+   "UnlockDesc": 1690000178,
+   "DeckBackIcon": "/Game/UI/Common/Atlas/Icon/Balatro/CardBack/T_Balatro_DifficultySelect_CardBack_06.T_Balatro_DifficultySelect_CardBack_06",
+   "BalatroHeadIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Settlement/T_Balatro_DifficultySelect_Role_Avatar_06.T_Balatro_DifficultySelect_Role_Avatar_06",
+   "EntrancePortraitIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Role/T_Balatro_DifficultySelect_Role_06.T_Balatro_DifficultySelect_Role_06",
+   "EntrancePortraitIconBg": "/Game/UI/Common/Atlas/Icon/Balatro/RoleBg/T_Balatro_DifficultySelect_Role_Bg06.T_Balatro_DifficultySelect_Role_Bg06",
+   "NumberIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Number/T_Role_Number04.T_Role_Number04",
+   "PortraitIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Portrait/T_Balatro_DifficultySelect_Portrait_06.T_Balatro_DifficultySelect_Portrait_06",
+   "Voice": [
+    "18695-0",
+    "18696-0",
+    "18697-0",
+    "18698-0"
+   ]
+  },
+  {
+   "ID": 5,
+   "CharacterID": 1007,
+   "Sort": 5,
+   "EffectName": 1691200051,
+   "EffectDesc": 1691200052,
+   "UnlockDesc": 1690000179,
+   "DeckBackIcon": "/Game/UI/Common/Atlas/Icon/Balatro/CardBack/T_Balatro_DifficultySelect_CardBack_03.T_Balatro_DifficultySelect_CardBack_03",
+   "BalatroHeadIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Settlement/T_Balatro_DifficultySelect_Role_Avatar_03.T_Balatro_DifficultySelect_Role_Avatar_03",
+   "EntrancePortraitIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Role/T_Balatro_DifficultySelect_Role_03.T_Balatro_DifficultySelect_Role_03",
+   "EntrancePortraitIconBg": "/Game/UI/Common/Atlas/Icon/Balatro/RoleBg/T_Balatro_DifficultySelect_Role_Bg03.T_Balatro_DifficultySelect_Role_Bg03",
+   "NumberIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Number/T_Role_Number05.T_Role_Number05",
+   "PortraitIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Portrait/T_Balatro_DifficultySelect_Portrait_03.T_Balatro_DifficultySelect_Portrait_03",
+   "Voice": [
+    "18691-0",
+    "18692-0",
+    "18693-0",
+    "18694-0"
+   ]
+  },
+  {
+   "ID": 6,
+   "CharacterID": 1502,
+   "Sort": 6,
+   "EffectName": 1691200061,
+   "EffectDesc": 1691200062,
+   "UnlockDesc": 1690000180,
+   "DeckBackIcon": "/Game/UI/Common/Atlas/Icon/Balatro/CardBack/T_Balatro_DifficultySelect_CardBack_07.T_Balatro_DifficultySelect_CardBack_07",
+   "BalatroHeadIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Settlement/T_Balatro_DifficultySelect_Role_Avatar_07.T_Balatro_DifficultySelect_Role_Avatar_07",
+   "EntrancePortraitIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Role/T_Balatro_DifficultySelect_Role_07.T_Balatro_DifficultySelect_Role_07",
+   "EntrancePortraitIconBg": "/Game/UI/Common/Atlas/Icon/Balatro/RoleBg/T_Balatro_DifficultySelect_Role_Bg07.T_Balatro_DifficultySelect_Role_Bg07",
+   "NumberIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Number/T_Role_Number06.T_Role_Number06",
+   "PortraitIcon": "/Game/UI/Common/Atlas/Icon/Balatro/Portrait/T_Balatro_DifficultySelect_Portrait_07.T_Balatro_DifficultySelect_Portrait_07",
+   "Voice": [
+    "18675-0",
+    "18676-0",
+    "18677-0",
+    "18678-0"
+   ]
+  }
+ ]
+}

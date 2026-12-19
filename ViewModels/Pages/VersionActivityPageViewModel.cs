@@ -43,6 +43,7 @@ namespace TrustSP.ViewModels.Pages
             new(StringComparer.OrdinalIgnoreCase)
             {
                 ["FishingCatchBattle"] = typeof(TrustSP.Views.Pages.VersionActivity.FishingCatchBattle.FishingCatchBattleView),
+                ["ScarletGambit"] = typeof(TrustSP.Views.Pages.VersionActivity.ScarletGambit.ScarletGambitView),
             };
 
         private readonly IVersionActivityCatalogService _catalogService;

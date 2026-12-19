@@ -34,6 +34,12 @@ namespace TrustSP.Services.Interfaces
 
         void ForceResizeTo1080p(IntPtr hwnd);
 
+        /// <summary>还原游戏窗口到启动截图引擎之前的状态（位置/大小/全屏）；没有记录时不做任何事，可重复调用。</summary>
+        void RestoreGameWindow();
+
+        /// <summary>运行中修改窗口模式开关 / 分辨率后立即生效；引擎未运行（未绑定窗口）时不做任何事。</summary>
+        void UpdateWindowMode();
+
         /// <summary>对指定窗口主动截一张原始帧（不改变当前绑定；调用方负责 Dispose）。</summary>
         Mat? CaptureWindowOf(IntPtr hWnd);
 

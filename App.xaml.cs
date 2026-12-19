@@ -12,7 +12,6 @@ using TrustSP.Services;
 using TrustSP.Services.AutoStory;
 using TrustSP.Services.Dps;
 using TrustSP.Services.Dps.LocalV2;
-using TrustSP.Services.Fishing;
 using TrustSP.Services.Implementations;
 using TrustSP.Services.Interfaces;
 using TrustSP.Services.Interfaces.Implementations;
@@ -22,10 +21,15 @@ using TrustSP.Services.SpearFish;
 using TrustSP.Services.VersionActivity;
 using TrustSP.ViewModels;
 using TrustSP.ViewModels.Pages;
+using TrustSP.Infrastructure.ScarletGambit;
+using TrustSP.Models.ScarletGambit;
+using TrustSP.Services.Activities.ScarletGambit;
 using TrustSP.ViewModels.Pages.VersionActivity.FishingCatchBattle;
+using TrustSP.ViewModels.Pages.VersionActivity.ScarletGambit;
 using TrustSP.Views;
 using TrustSP.Views.Pages;
 using TrustSP.Views.Pages.VersionActivity.FishingCatchBattle;
+using TrustSP.Views.Pages.VersionActivity.ScarletGambit;
 using Wpf.Ui;
 using Wpf.Ui.Appearance;
 using Wpf.Ui.DependencyInjection;
@@ -167,14 +171,37 @@ namespace TrustSP
                 services.AddSingleton(sp => sp.GetRequiredService<TrustSP.Services.Interfaces.IConfigService>().Load().FishingCatchBattle);
                 services.AddSingleton<SpearFishRunner>();
 
+                // 红藤秘弈（策略自动出牌，MVVM）：
+                // Model 只依赖纯数据与原始 16 份 JSON 配置；这里把基础设施接口绑定到模拟识别/状态读取/点击实现，
+                // 供 M3 离线闭环与页面演示使用，M4 接入真实截图/OCR/点击时仅替换这组接口实现，策略与流程编排不改。
+                services.AddSingleton<IScarletConfigRepository>(_ => new JsonScarletConfigRepository());
+                services.AddSingleton<ScarletStrategyOptions>();
+                services.AddSingleton<ScarletCoordinatorOptions>();
+                services.AddSingleton(sp => new PlayStrategyFacade(
+                    new ScarletScoreCalculator(sp.GetRequiredService<IScarletConfigRepository>().Current),
+                    sp.GetRequiredService<ScarletStrategyOptions>()));
+                services.AddSingleton(sp => new SimulatedScarletWorld(
+                    sp.GetRequiredService<IScarletConfigRepository>().Current,
+                    sp.GetRequiredService<ScarletStrategyOptions>()));
+                services.AddSingleton<IScarletHandCardRecognizer>(sp =>
+                    new SimulatedHandCardRecognizer(sp.GetRequiredService<SimulatedScarletWorld>()));
+                services.AddSingleton<IGameStateReader>(sp =>
+                    new SimulatedGameStateReader(sp.GetRequiredService<SimulatedScarletWorld>()));
+                services.AddSingleton<IPlayCardExecutor>(sp =>
+                    new SimulatedPlayCardExecutor(sp.GetRequiredService<SimulatedScarletWorld>()));
+                services.AddSingleton<IScarletStabilityWaiter, ImmediateStabilityWaiter>();
+                services.AddTransient<RoundCoordinator>();
 
                 // VM 区（Transient —— 页面关闭即释放，Dispose 已解绑事件，无泄漏）
                 services.AddTransient<VersionActivityPageViewModel>();
                 services.AddTransient<FishingCatchBattleViewModel>();
+                services.AddTransient<RoundViewModel>();
+                services.AddTransient<AutomationViewModel>();
 
                 // UI 视图区（Transient，与 StartPage 惯例一致）
                 services.AddTransient<VersionActivityPage>();
                 services.AddTransient<FishingCatchBattleView>();
+                services.AddTransient<ScarletGambitView>();
 
 
                 //环合检测(JS vision.HuanHe 数据源)
@@ -195,7 +222,6 @@ namespace TrustSP
 
 
                 // 图集与守护
-                services.AddSingleton<FishingTemplateService>();
                 services.AddSingleton<NteGameStateTemplateService>();
                 services.AddSingleton<NteMacroTemplateService>();
                 services.AddSingleton<GameSupervisorService>();
@@ -209,8 +235,6 @@ namespace TrustSP
                 services.AddSingleton<TrustSP.Services.Game.GameForegroundGate>();
 
                 // 钓鱼模块子服务
-                services.AddTransient<FishingBarController>();
-                services.AddTransient<AutoFishingPreviewRenderer>();
 
                 services.AddHttpClient<IRedeemCodeService, RedeemCodeService>();
                 services.AddSingleton<IRedeemWindowService, RedeemWindowService>();
@@ -242,7 +266,6 @@ namespace TrustSP
                 services.AddSingleton<IDpsWindowService, TrustSP.Services.Dps.DpsWindowService>();
 
 
-                services.AddSingleton<TaskSettingsPageViewModel>();
                 services.AddSingleton<AutoDungeonPageViewModel>();
                 services.AddSingleton<TrustSP.ViewModels.Pages.DungeonModules.DungeonSettingsViewModel>();
                 services.AddSingleton<TrustSP.ViewModels.Pages.DungeonModules.ExperienceDungeonViewModel>();
@@ -259,16 +282,7 @@ namespace TrustSP
                 services.AddSingleton<SearchPageViewModel>();
 
                 // Task Modules
-                services.AddSingleton<TrustSP.ViewModels.Pages.TaskModules.AutoFishingViewModel>();
                 services.AddSingleton<TrustSP.ViewModels.Pages.TaskModules.AutoHuntViewModel>();
-                services.AddSingleton<TrustSP.ViewModels.Pages.TaskModules.AutoRedeemViewModel>();
-                services.AddSingleton<TrustSP.ViewModels.Pages.TaskModules.AutoMusicViewModel>();
-                services.AddSingleton<TrustSP.ViewModels.Pages.TaskModules.AutoPawViewModel>();
-                services.AddSingleton<TrustSP.ViewModels.Pages.TaskModules.AutoApartmentViewModel>();
-                services.AddSingleton<TrustSP.ViewModels.Pages.TaskModules.AutoFountainViewModel>();
-                services.AddSingleton<TrustSP.ViewModels.Pages.TaskModules.AutoMarketViewModel>();
-                services.AddSingleton<TrustSP.ViewModels.Pages.TaskModules.AutoGiftViewModel>();
-                services.AddSingleton<TrustSP.ViewModels.Pages.TaskModules.AutoVolleyballHeartViewModel>();
                 services.AddSingleton<TrustSP.ViewModels.Pages.TaskModules.AutoPilgrimageViewModel>();
 
                 // UI 视图
@@ -276,7 +290,6 @@ namespace TrustSP
                 services.AddSingleton<INavigationService, NavigationService>();
                 services.AddTransient<StartPage>();
                 services.AddTransient<SettingsPage>();
-                services.AddTransient<TaskSettingsPage>();
                 services.AddTransient<AutoDungeonPage>();
                 // ═══ 万能事务（活动聚合）═══════════════════════════════
                 // 资源根：Assets/CoffeeWorkshop。RoiCatalog.Load 在 BuildServiceProvider 之后调用。
@@ -308,6 +321,8 @@ namespace TrustSP
                 services.AddSingleton<IHotKeyService, HotKeyService>();
                 services.AddTransient<HotKeySettingsPage>();
                 services.AddTransient<SearchPage>();
+                services.AddTransient<CommunityLinksPage>();        // 社区-友情链接页
+                services.AddTransient<CommunityPage>();             // 社区-交流社区页
 
                 // 一键兑换
                 services.AddSingleton<TrustSP.Services.AutoRedeemCode.RedemptionTemplateService>();
