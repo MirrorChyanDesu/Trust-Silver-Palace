@@ -1,0 +1,12 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- 本仓库对象格式为 SHA-256，提交哈希是 64 位十六进制；
+         .NET 10 SDK 默认启用的 Microsoft.SourceLink 只接受 40 位 SHA-1 提交哈希，
+         构建时会报 "The value of SourceRoot.RevisionId ... is not a valid commit hash" 并失败，故禁用。
+         同时不把提交哈希拼进 InformationalVersion，保持版本号干净。 -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+</Project>
